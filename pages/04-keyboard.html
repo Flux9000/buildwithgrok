@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -69,7 +69,7 @@
 <tr><td><kbd>Esc</kbd></td><td>Stop the current work / close some menus (see table below)</td></tr>
 <tr><td><kbd>Ctrl+N</kbd></td><td>Start a new empty session</td></tr>
 <tr><td><kbd>Ctrl+O</kbd></td><td>Toggle “always approve tools” (YOLO). Leave this off while learning</td></tr>
-<tr><td><kbd>Shift+Tab</kbd></td><td>Cycle modes: normal work → plan-first → always-approve</td></tr>
+<tr><td><kbd>Shift+Tab</kbd></td><td>Cycle modes: normal work → plan-first → auto (when enabled) → always-approve</td></tr>
 <tr><td><kbd>Ctrl+P</kbd> or <kbd>?</kbd></td><td>Open the command palette (searchable list of actions)</td></tr>
 <tr><td><code>@</code></td><td>Attach a file (not a Ctrl chord—just type the character)</td></tr>
 <tr><td><code>/</code></td><td>Open slash commands</td></tr>
@@ -104,11 +104,12 @@
 <thead><tr><th>Keys</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><kbd>Ctrl+B</kbd></td><td>Send a long-running foreground shell job to the background so you can keep chatting</td></tr>
-<tr><td><kbd>Ctrl+S</kbd></td><td>Open session picker (resume an old chat)</td></tr>
 <tr><td><kbd>Ctrl+M</kbd></td><td>Model picker when not in prompt; multiline toggle when prompt is focused</td></tr>
 <tr><td><kbd>Ctrl+T</kbd></td><td>Toggle the to-do list pane</td></tr>
 <tr><td><kbd>Ctrl+G</kbd></td><td>Full TUI: toggle <strong>tasks</strong> pane (background work). Minimal mode: may mean “edit draft in external editor” instead—use <code>/tasks</code> or the palette if the chord conflicts</td></tr>
-<tr><td>Empty prompt + <kbd>↑</kbd></td><td>Browse prompts you sent earlier</td></tr>
+<tr><td><kbd>Ctrl+S</kbd> (or <kbd>Alt+S</kbd>)</td><td>Stash the current draft (text/images) so you can send something else; empty prompt restores it. Not the session picker.</td></tr>
+<tr><td><kbd>F3</kbd></td><td>Session picker (same idea as <code>/resume</code>)—open an old chat</td></tr>
+<tr><td>Empty prompt + <kbd>↑</kbd></td><td>If follow-ups are queued, select those first; otherwise browse prompts you sent earlier</td></tr>
 <tr><td><kbd>Ctrl+.</kbd> or <kbd>Ctrl+X</kbd></td><td>Keyboard shortcuts help (Ctrl+X is the reliable fallback on many terminals)</td></tr>
 </tbody></table></div>
 <p>Image paste differs by OS (Windows often needs <kbd>Alt+V</kbd> for image clipboard in some terminals). If paste fails, drag an image file into the prompt instead. Mid-turn “send now / interject” chords also differ by terminal (e.g. Ctrl+Enter vs Ctrl+L in VS Code family)—see official keyboard docs via <code>/docs</code>.</p>

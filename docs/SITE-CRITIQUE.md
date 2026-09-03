@@ -6,7 +6,7 @@
 **Brand / home:** Build With Grok · intended live at **buildwithgrok.com** (not affiliated with Grok / xAI / SpaceXAI)  
 **Code health at review:** `npm test` all suites green (progress, search, version, walkthrough, a11y, slash accuracy, practice cue, integrity)
 
-> **Maintainer note (2026-08-08):** This critique is a **historical snapshot** of pedagogy and craft as of 2026-07-27. Slash/inventory version facts below that still say **0.2.112** are **superseded**. Live pin is **Grok Build 1.0.0** (`data/slash-commands-inventory.json`, encyclopedia/cheatsheet badges, accuracy tests). Re-read those sections as “what we worried about then,” not current ground truth.
+> **Maintainer note (2026-09-03):** This critique is a **historical snapshot** of pedagogy and craft as of 2026-07-27. Slash/inventory version facts below that still say **0.2.112** or **1.0.0** are **superseded**. Live pin is **Grok Build 1.0.13** (`data/slash-commands-inventory.json`, encyclopedia/cheatsheet badges, accuracy tests). Re-read those sections as “what we worried about then,” not current ground truth. The site is live at buildwithgrok.com.
 
 ---
 

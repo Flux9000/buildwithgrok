@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -96,8 +96,8 @@
   <dd>A view of what changed in a file: lines added and removed. When Grok edits code, you can read the diff to understand the change.</dd>
   <dt>Headless mode</dt>
   <dd>Running Grok with a single prompt from the command line (often <code>grok -p "…"</code>) without the interactive full-screen UI. Used for scripts and automation.</dd>
-  <dt>Always-approve (sometimes called YOLO)</dt>
-  <dd>A mode where Grok does not stop to ask permission for most tools. Faster, riskier. Only use on computers and projects you trust.</dd>
+  <dt>Ask / Auto / Always-approve</dt>
+  <dd><strong>Ask</strong> (default) pauses before many edits and shell commands. <strong>Auto</strong> (when enabled) lets safer tools run and still asks for riskier ones. <strong>Always-approve</strong> (sometimes called YOLO) skips most prompts—faster, riskier; only on computers and projects you trust. Cycle with Shift+Tab; toggle always-approve with Ctrl+O.</dd>
 </dl>
 
 <h2 id="dev-words">Software project words</h2>
@@ -117,7 +117,7 @@
 <h2 id="safety-words">Safety words</h2>
 <dl class="def-list">
   <dt>Permission prompt</dt>
-  <dd>A pause where Grok asks “May I edit this file?” or “May I run this command?” You choose allow or deny.</dd>
+  <dd>A pause where Grok asks “May I edit this file?” or “May I run this command?” Typical choices: allow once, reject once, Always allow for this project, or Never allow for this project.</dd>
   <dt>Agent Dashboard</dt>
   <dd>A multi-session overview for jumping between Grok chats, dispatching work, and seeing what is running. Advanced—learn after your first ship.</dd>
   <dt>Sandbox</dt>

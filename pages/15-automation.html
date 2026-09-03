@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -66,17 +66,16 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Need</th><th>Typical flag / idea</th></tr></thead>
 <tbody>
-<tr><td>One-shot prompt</td><td><code>-p</code> / <code>--single</code></td></tr>
-<tr><td>Machine-readable output</td><td><code>--output-format json</code> or <code>streaming-json</code></td></tr>
-<tr><td>Skip prompts (trusted CI)</td><td><code>--always-approve</code> / <code>--yolo</code></td></tr>
-<tr><td>Cap runaway loops</td><td><code>--max-turns N</code></td></tr>
-<tr><td>Limit tools</td><td><code>--tools</code> allowlist / <code>--disallowed-tools</code> denylist</td></tr>
+<tr><td>One-shot prompt</td><td><code>-p</code> / <code>--single</code> (same flag)</td></tr>
+<tr><td>Machine-readable output</td><td><code>--output-format json</code>, <code>streaming-json</code>, or <code>streaming-messages-json</code></td></tr>
+<tr><td>Skip prompts (trusted CI)</td><td><code>--always-approve</code> / <code>--yolo</code>, or <code>--permission-mode bypassPermissions</code> (same mode). <code>--permission-mode auto</code> is not skip-all—it still asks for riskier work</td></tr>
+<tr><td>Cap runaway loops</td><td><code>--max-turns N</code> (headless only)</td></tr>
+<tr><td>Limit tools</td><td><code>--tools</code> allowlist / <code>--disallowed-tools</code> denylist (headless only; IDs like <code>run_terminal_cmd</code>)</td></tr>
 <tr><td>Working directory</td><td><code>--cwd</code></td></tr>
 <tr><td>Extra rules text</td><td><code>--rules "…"</code></td></tr>
 <tr><td>Sandbox profile</td><td><code>--sandbox workspace|read-only|strict</code></td></tr>
-<tr><td>Session continuity</td><td><code>-c</code> continue / <code>-r</code> resume</td></tr>
-<tr><td>CI hygiene</td><td><code>--no-auto-update</code></td></tr>
-<tr><td>Feature offs</td><td>optional “turn off subagents / memory” flags when your version lists them</td></tr>
+<tr><td>Session continuity</td><td><code>-c</code> continue / <code>-r</code> resume (headless sessions also show in the resume picker, kept out of default interactive history)</td></tr>
+<tr><td>Feature offs</td><td><code>--no-subagents</code> when listed in <code>grok --help</code>; check help before copying old flag names</td></tr>
 </tbody></table></div>
 <div class="pre-wrap"><pre><code>cd ~/projects/my-app
 grok -p "Summarize what this repo does in 5 bullets" --output-format plain
@@ -85,8 +84,7 @@ grok -p "Summarize what this repo does in 5 bullets" --output-format plain
 grok -p "Review git diff for security issues" \\
   --output-format json \\
   --always-approve \\
-  --max-turns 12 \\
-  --no-auto-update</code></pre></div>
+  --max-turns 12</code></pre></div>
 
 <h2 id="acp">Agent mode (ACP)</h2>
 <div class="pre-wrap"><pre><code>grok agent --always-approve stdio

@@ -6,8 +6,8 @@
 
 | URL | Role |
 |-----|------|
-| **[buildwithgrok.com](https://buildwithgrok.com)** | Canonical public site (custom domain; point DNS when ready) |
-| **[flux9000.github.io/buildwithgrok](https://flux9000.github.io/buildwithgrok/)** | Free GitHub Pages preview |
+| **[buildwithgrok.com](https://www.buildwithgrok.com)** | Canonical public site |
+| **[flux9000.github.io/buildwithgrok](https://flux9000.github.io/buildwithgrok/)** | GitHub Pages (redirects to the custom domain) |
 | [github.com/Flux9000/buildwithgrok](https://github.com/Flux9000/buildwithgrok) | Source repo |
 
 This is a **static multi-page site** (no server build). Prefer free hosting via **Cloudflare Pages** (connect this GitHub repo) or **GitHub Pages**. Domain registration can stay at GoDaddy; you do not need GoDaddy web hosting. **Offline zip packaging is not a product goal.**

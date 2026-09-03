@@ -21,15 +21,15 @@
     cwd: "~/grok-projects",
     menu: [
       { label: "New worktree", keys: "ctrl+w" },
-      { label: "Resume session", keys: "ctrl+s" },
+      { label: "Resume session", keys: "f3" },
       { label: "Changelog", keys: "" },
       { label: "Quit", keys: "ctrl+q" },
     ],
-    announce: "Grok 4.5 is here!",
-    announceHint: "Select 'Grok 4.5' under /model.",
-    tip: "Tip: Press Ctrl+O to toggle auto-approve mode.",
-    statusModel: "Grok 4.5 (high) · always-approve",
-    footer: "Grok Build 1.0.0 [stable]",
+    announce: "Grok 4.6 is here!",
+    announceHint: "Select 'Grok 4.6' under /model.",
+    tip: "Tip: Press Ctrl+O to toggle always-approve (YOLO). Leave it off while learning.",
+    statusModel: "Grok 4.6 (high) · ask",
+    footer: "Grok Build 1.0.13 [stable]",
   };
 
   /** Ordered demo steps (data only — testable without DOM). */

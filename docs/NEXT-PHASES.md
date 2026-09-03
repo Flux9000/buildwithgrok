@@ -44,6 +44,6 @@ Auth, payments, multiplayer classrooms, SCORM, mandatory SPA rewrite, live in-br
 
 Product phases through a11y/print, Day-2 Git, content accuracy, and **journey polish + Build With Grok rebrand + legal disclaimer** are implemented.
 
-**Content pin (2026-08):** slash inventory + encyclopedia reconciled to installed **Grok Build 1.0.0** (including `/delete`, aliases, shell `/hooks-*`, skill `user-invocable` truth). Re-run accuracy when major CLI versions land.
+**Content pin (2026-09-03):** full curriculum pass against installed **Grok Build 1.0.13** (slash inventory + encyclopedia, keyboard/Ctrl+S stash, memory enable, headless flags, MCP HTTP add, git `grok clone`, dashboard vs F3 picker). Re-run accuracy when major CLI versions land.
 
-Next: further modules (debug studio / team pack), optional P2 doc-depth (Mermaid, `grok inspect`, admin permission locks), or **deploy this static site to buildwithgrok.com** (GoDaddy).
+The site is already live at **[buildwithgrok.com](https://buildwithgrok.com)**. Next: further modules (debug studio / team pack), optional P2 doc-depth (Mermaid, `grok inspect`, admin permission locks), or share-preview/404 polish.

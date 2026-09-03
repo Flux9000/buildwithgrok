@@ -49,12 +49,21 @@ assert(
   api.TUI_HOME.menu.some((m) => /New worktree/i.test(m.label)),
   "TUI menu includes New worktree"
 );
+const resumeItem = api.TUI_HOME.menu.find((m) => /Resume session/i.test(m.label));
+assert(!!resumeItem, "TUI menu includes Resume session");
+assert(/^f3$/i.test(String(resumeItem.keys || "")), "welcome Resume session key is F3 not Ctrl+S");
 assert(
-  api.TUI_HOME.menu.some((m) => /Resume session/i.test(m.label)),
-  "TUI menu includes Resume session"
+  !api.TUI_HOME.menu.some((m) => /ctrl\+s/i.test(String(m.keys || ""))),
+  "welcome TUI home does not bind Ctrl+S (stash is in-session only)"
 );
-assert(/Grok 4\.5 is here/i.test(api.TUI_HOME.announce), "TUI announce Grok 4.5");
-assert(/always-approve/i.test(api.TUI_HOME.statusModel), "TUI status shows always-approve");
+assert(/Grok 4\.6 is here/i.test(api.TUI_HOME.announce), "TUI announce Grok 4.6");
+assert(/\bask\b/i.test(api.TUI_HOME.statusModel), "TUI home status is Ask (interactive default)");
+assert(
+  !/always-approve/i.test(api.TUI_HOME.statusModel),
+  "TUI home status does not show always-approve as the default"
+);
+assert(/always-approve/i.test(api.TUI_HOME.tip), "TUI tip names always-approve for Ctrl+O");
+assert(!/auto-approve/i.test(api.TUI_HOME.tip), "TUI tip does not call Ctrl+O auto-approve");
 const tuiPlain = api.getTuiHomePlainLines().join("\n");
 assert(/New worktree/.test(tuiPlain) && /Quit/.test(tuiPlain), "TUI plain lines include menu");
 assert(/Grok Build/.test(tuiPlain), "TUI plain lines include product footer");

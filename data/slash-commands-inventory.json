@@ -1,6 +1,6 @@
 {
   "source": {
-    "grokVersion": "1.0.0",
+    "grokVersion": "1.0.13",
     "docs": "~/.grok/docs/user-guide/04-slash-commands.md",
     "relatedDocs": [
       "~/.grok/docs/user-guide/17-sessions.md",
@@ -8,21 +8,23 @@
       "~/.grok/docs/user-guide/22-permissions-and-safety.md"
     ],
     "changelog": "~/.grok/CHANGELOG.md",
-    "binary": "~/.grok/bin/grok → ~/.grok/downloads/grok-1.0.0-macos-aarch64 (strings corroboration only)",
-    "captured": "2026-08-07",
-    "previousPin": "0.2.112"
+    "binary": "~/.grok/bin/grok → ~/.grok/downloads/grok-1.0.13-macos-aarch64 (strings corroboration only)",
+    "captured": "2026-09-03",
+    "previousPin": "1.0.0"
   },
   "notes": [
     "Official user-guide lists shell + pager builtins with aliases.",
     "Some pager commands appear in the binary menu but are abbreviated in the public guide (/help, /find, /jump, /timeline, /dashboard, /tasks, /queue, /recap, /share, /debug, /gboom).",
-    "/auto only appears when auto permission-mode feature is enabled.",
+    "/auto only appears when the auto permission-mode feature is enabled.",
     "/memory /flush /dream require memory enabled; /remember is always available.",
     "/goal appears when goal mode is enabled for the session.",
-    "Fullscreen-only (hidden in minimal): /find, /jump, /timeline, /theme, /tutorial, /workflows, /dashboard.",
-    "Minimal-only: /expand, /edit-prompt.",
+    "Fullscreen-only (hidden in minimal): /find, /jump, /timeline, /theme, /tutorial, /dashboard.",
+    "Minimal-only: /expand. /edit-prompt works in either render mode (1.0.9+).",
+    "/workflows opens the extensions-modal Workflows catalog (not fullscreen-gated). Live runs are /workflow runs.",
+    "/plugin is an alias of /plugins (1.0.9+).",
     "Skills with user-invocable:true also appear as /skill-name (not listed here).",
-    "1.0.0 net-new vs academy 0.2.112 pin: /delete primary; /undo alias for /rewind; /agents-dashboard alias for /dashboard; /timeline documented as fullscreen-only; /feedback report pane.",
-    "Binary census follow-up (1.0.0 aarch64 strings + menu labels): /cd [path] is a real shell/menu command (Change the working directory for new agents) even though it is not a ### heading in 04-slash-commands.md.",
+    "1.0.13 vs academy 1.0.0 pin: /edit-prompt either mode; /plugin alias; /plugins update subcommand; /workflows catalog vs /workflow runs; in-place /minimal|/fullscreen; /feedback message prefills pane (immediate send only in --minimal); Never allow on permission prompts; [ui] permission_mode default is configurable.",
+    "Binary census: /cd [path] remains a real shell/menu command even though it is not a ### heading in 04-slash-commands.md on 1.0.13.",
     "Shell-advertised /hooks-list|/hooks-trust|/hooks-add|/hooks-remove|/hooks-untrust remain real; pager folds most into /hooks modal (see 10-hooks.md).",
     "Binary strings alone are noisy (path fragments, crypto, crates). Authority order: user-guide headings → product menu labels (name/name + description) → shell Usage: lines → raw strings."
   ],
@@ -35,14 +37,14 @@
       { "cmd": "/session-info", "aliases": ["/status", "/info"] },
       { "cmd": "/fork", "aliases": [] },
       { "cmd": "/rewind", "aliases": ["/undo"] },
-      { "cmd": "/rename", "aliases": ["/title"] },
+      { "cmd": "/rename", "aliases": ["/title"], "framing": "Rename the current session. /rename --auto unpins a manual title so auto-titling resumes (Build sessions only)." },
       { "cmd": "/copy", "aliases": [] },
       { "cmd": "/export", "aliases": [] },
       { "cmd": "/delete", "aliases": [], "framing": "Delete the current session's history after confirm. Returns to welcome, or to the dashboard when the session was opened from the dashboard. From /resume or welcome list: d then y. Dashboard: Ctrl+X twice or [✗]." },
-      { "cmd": "/cd", "aliases": [], "args": "[path]", "framing": "Change the working directory for new agents (binary menu label). Usage shape: /cd [path]. Not a ### heading in 04-slash-commands.md on 1.0.0; present in installed binary command table." },
+      { "cmd": "/cd", "aliases": [], "args": "[path]", "framing": "Change the working directory for new agents (binary menu label). Usage shape: /cd [path]. Not a ### heading in 04-slash-commands.md on 1.0.13; present in installed binary command table." },
       { "cmd": "/quit", "aliases": ["/exit"] },
       { "cmd": "/home", "aliases": ["/welcome"] },
-      { "cmd": "/edit-prompt", "aliases": [], "gated": "minimal mode only" },
+      { "cmd": "/edit-prompt", "aliases": [], "framing": "Open an external editor for the prompt in either render mode. Typing /edit-prompt starts an empty draft; to edit an existing draft use the command palette or Ctrl+G in minimal mode." },
       { "cmd": "/find", "aliases": [], "gated": "fullscreen only" },
       { "cmd": "/jump", "aliases": [], "gated": "fullscreen only" },
       { "cmd": "/timeline", "aliases": [], "gated": "fullscreen only", "framing": "Timeline / turn navigation surface (fullscreen only; hidden in minimal mode)." },
@@ -59,8 +61,8 @@
       { "cmd": "/multiline", "aliases": ["/ml"] },
       { "cmd": "/history", "aliases": [] },
       { "cmd": "/vim-mode", "aliases": [] },
-      { "cmd": "/minimal", "aliases": [] },
-      { "cmd": "/fullscreen", "aliases": ["/full"] },
+      { "cmd": "/minimal", "aliases": [], "framing": "Switch this session to experimental scrollback-native mode in place (no restart). Session-scoped; does not write config.toml." },
+      { "cmd": "/fullscreen", "aliases": ["/full"], "framing": "Switch this session back to standard fullscreen TUI in place (no restart)." },
       { "cmd": "/compact-mode", "aliases": [] }
     ],
     "memory": [
@@ -71,7 +73,7 @@
     ],
     "extensions": [
       { "cmd": "/skills", "aliases": [] },
-      { "cmd": "/plugins", "aliases": [], "framing": "Opens Plugins tab in extensions modal. Shell also supports subcommands: list, install <source>, uninstall <name>, remove <path>, reload, trust <path> (pager prefers the modal)." },
+      { "cmd": "/plugins", "aliases": ["/plugin"], "framing": "Opens Plugins tab in extensions modal. Alias /plugin. Shell subcommands: list, install <source>, uninstall <name>, update, reload (pager prefers the modal)." },
       { "cmd": "/marketplace", "aliases": [] },
       { "cmd": "/hooks", "aliases": [], "framing": "Opens Hooks tab in extensions modal. Shell also advertises /hooks-list, /hooks-trust, /hooks-add, /hooks-remove, /hooks-untrust; pager folds most into the modal (trust often still via /hooks-trust or modal Trust)." },
       { "cmd": "/hooks-list", "aliases": [], "gated": "shell-advertised; may be hidden from pager slash menu", "framing": "Show hooks loaded in this session." },
@@ -91,8 +93,8 @@
       { "cmd": "/loop", "aliases": [] },
       { "cmd": "/goal", "aliases": [], "gated": "goal mode enabled" },
       { "cmd": "/deep-research", "aliases": [] },
-      { "cmd": "/workflow", "aliases": [] },
-      { "cmd": "/workflows", "aliases": [], "gated": "fullscreen only" },
+      { "cmd": "/workflow", "aliases": [], "framing": "Launch or manage a saved workflow by display name. Bare /workflow prints a text overview. /workflow runs is the live run dashboard (fullscreen pane; text overview in minimal). Named launches accept --agent-budget N and --effort LEVEL." },
+      { "cmd": "/workflows", "aliases": [], "framing": "Opens the extensions modal on the Workflows catalog tab (built-ins, project .grok/workflows/, user ~/.grok/workflows/). Not the live run list — that is /workflow runs." },
       { "cmd": "/dashboard", "aliases": ["/agents-dashboard", "/sessions"], "gated": "fullscreen only" },
       { "cmd": "/tasks", "aliases": [] },
       { "cmd": "/queue", "aliases": [] }
@@ -110,7 +112,7 @@
       { "cmd": "/logout", "aliases": [] },
       { "cmd": "/usage", "aliases": ["/cost"] },
       { "cmd": "/privacy", "aliases": [] },
-      { "cmd": "/feedback", "aliases": [], "framing": "With a message, sends immediately. Bare /feedback opens a dedicated report pane (Enter sends, Esc discards)." },
+      { "cmd": "/feedback", "aliases": [], "framing": "Opens a dedicated report pane (Enter sends, Esc discards). A message prefills the pane. In --minimal, a message still sends immediately. Images can be attached." },
       { "cmd": "/import-claude", "aliases": [] },
       { "cmd": "/release-notes", "aliases": ["/changelog"] },
       { "cmd": "/debug", "aliases": [] },

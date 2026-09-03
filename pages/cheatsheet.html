@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -69,8 +69,11 @@ Tab       switch history ↔ typing box
 Esc       cancel work / close menus (careful with double-Esc)
 Ctrl+N    new session
 Ctrl+O    toggle always-approve (keep off at first)
-Shift+Tab cycle Normal / Plan / Always-approve
+Shift+Tab cycle Normal / Plan / Auto (when enabled) / Always-approve
 Ctrl+P    command palette
+Ctrl+S    stash / restore the prompt draft (not the session list)
+F3        session picker (/resume)
+Ctrl+\    agent dashboard
 @         attach file
 /         slash commands</code></pre></div>
 
@@ -87,14 +90,14 @@ Ctrl+P    command palette
 <div class="cmd-item"><h4>Session</h4><p>/new /resume /compact /context /session-info /fork /rewind (/undo) /rename /copy /export /delete /cd /find /jump /timeline /recap /share /quit /home</p></div>
 <div class="cmd-item"><h4>Modes</h4><p>/model /effort /always-approve /auto (gated) /plan /view-plan /multiline /vim-mode /minimal /fullscreen /compact-mode</p></div>
 <div class="cmd-item"><h4>Memory</h4><p>/remember (always) · /memory /flush /dream (need memory enabled)</p></div>
-<div class="cmd-item"><h4>Extensions</h4><p>/skills /plugins /marketplace /hooks (/hooks-list · /hooks-trust · /hooks-add · /hooks-remove · /hooks-untrust shell) /mcps /config-agents /personas</p></div>
-<div class="cmd-item"><h4>Automation &amp; multi-session</h4><p>/loop /goal (gated) /deep-research /workflow /workflows /dashboard (/agents-dashboard, /sessions) /tasks /queue</p></div>
-<div class="cmd-item"><h4>Help &amp; account</h4><p>/help /docs /tutorial (/onboarding, /tour) /doctor /theme /settings /timestamps /btw /login /logout /usage /privacy /feedback /import-claude /release-notes /debug /announcements /transcript /expand (minimal)</p></div>
+<div class="cmd-item"><h4>Extensions</h4><p>/skills /plugins (/plugin) /marketplace /hooks (/hooks-list · /hooks-trust · /hooks-add · /hooks-remove · /hooks-untrust shell) /mcps /config-agents /personas /workflows (catalog)</p></div>
+<div class="cmd-item"><h4>Automation &amp; multi-session</h4><p>/loop /goal (gated) /deep-research /workflow (/workflow runs = live runs) /dashboard (/agents-dashboard, /sessions) /tasks /queue</p></div>
+<div class="cmd-item"><h4>Help &amp; account</h4><p>/help /docs /tutorial (/onboarding, /tour) /doctor /theme /settings /timestamps /btw /login /logout /usage /privacy /feedback /import-claude /release-notes /debug /announcements /transcript /edit-prompt /expand (minimal)</p></div>
 <div class="cmd-item" data-easter-egg="gboom"><h4>Hidden / fun</h4><p><code>/gboom</code> — easter-egg mini overlay (graphics terminal). Not a learning path. See <a href="05-slash-commands.html#hidden">Slash Commands → Hidden</a>.</p></div>
 </div>
 
 <div class="callout tip"><div class="mark">Version truth</div><div>
-<p>Reconciled for Grok <strong>1.0.0</strong>. If something here disagrees with your install, trust in-app <code>/docs</code>, <code>/release-notes</code>, and <code>~/.grok/docs/user-guide/</code>. Inventory file: <code>data/slash-commands-inventory.json</code>.</p>
+<p>Reconciled for Grok <strong>1.0.13</strong>. If something here disagrees with your install, trust in-app <code>/docs</code>, <code>/release-notes</code>, and <code>~/.grok/docs/user-guide/</code>. Inventory file: <code>data/slash-commands-inventory.json</code>.</p>
 </div></div>
 
         

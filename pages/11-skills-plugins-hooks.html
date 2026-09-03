@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -60,7 +60,7 @@ user-invocable: true
 2. Ask what project folder we are in
 3. Stop — do not edit files</code></pre></div>
 <p>If <code>user-invocable: true</code> (the usual default when you create a skill), you can also run it like <code>/hello-skill</code> from the slash menu.</p>
-<div class="callout tip"><div class="mark">Important on Grok Build 1.0.0+</div><div>
+<div class="callout tip"><div class="mark">Important on Grok Build 1.0.13</div><div>
 <p><strong>Not every skill is a slash command.</strong> Some bundled specialist skills ship with <code>user-invocable: false</code>. Grok can still load them when your task matches (game art pipelines, office-doc helpers, and similar), but they <strong>do not</strong> appear as <code>/skill-name</code> in the <code>/</code> menu. On recent installs that often includes bundled names like <code>game-asset-core</code>, <code>game-tilesets</code>, <code>docx</code>, <code>pdf</code>, and <code>pptx</code>—unless you override them with your own copy under <code>~/.grok/skills/</code>.</p>
 <p>If a skill you expected as <code>/something</code> is missing, check its <code>SKILL.md</code> frontmatter and trust in-product <code>/skills</code> / <code>/help</code> for <em>your</em> build. Built-in commands always win over a skill with the same name; use <code>/user:name</code> or <code>/local:name</code> when you need to force a skill scope.</p>
 </div></div>
@@ -77,7 +77,7 @@ user-invocable: true
 
 <h2>Plugins = packs of extras</h2>
 <p>A <strong>plugin</strong> is an installable bundle that may include skills, commands, hooks, agents, and MCP connections. A <strong>marketplace</strong> is a catalog of plugins (like an app store listing).</p>
-<p>Beginners: use <code>/plugins</code> and <code>/marketplace</code> only when you trust the source. Read descriptions before enabling anything that runs code on your machine.</p>
+<p>Beginners: use <code>/plugins</code> (alias <code>/plugin</code>) and <code>/marketplace</code> only when you trust the source. Read descriptions before enabling anything that runs code on your machine.</p>
 
 <h2>Hooks = automatic reactions</h2>
 <p>A <strong>hook</strong> runs a small script when something happens (session start, before a tool, after a tool, when Grok tries to stop). Examples:</p>
@@ -86,7 +86,7 @@ user-invocable: true
   <li>Auto-format code after edits</li>
   <li>Refuse to “finish” until tests pass</li>
 </ul>
-<p>Manage with <code>/hooks</code> (extensions modal). Project hooks only run after you <strong>trust</strong> the folder (<code>/hooks-trust</code>, modal Trust, or launch with <code>--trust</code>). Trust is stored in the unified folder-trust list (often <code>~/.grok/trusted_folders.toml</code> on your machine—same gate as repo-local MCP/LSP). The shell also has <code>/hooks-list</code>, <code>/hooks-add</code>, <code>/hooks-remove</code>, and <code>/hooks-untrust</code>—in the pager those are mostly folded into the modal. Creating hooks means writing JSON/config and scripts—optional until you need automation seatbelts. Official hooks guide has full schemas.</p>
+<p>Manage with <code>/hooks</code> (extensions modal). Project hooks only run after you <strong>trust</strong> the folder (<code>/hooks-trust</code>, modal Trust, or launch with <code>--trust</code>). Trust is stored in the unified folder-trust list (often <code>~/.grok/trusted_folders.toml</code> on your machine—same gate as repo-local MCP/LSP). The shell also has <code>/hooks-list</code>, <code>/hooks-add</code>, <code>/hooks-remove</code>, and <code>/hooks-untrust</code>—in the pager those are mostly folded into the modal. A hook can allow, deny, or <strong>ask you to confirm</strong> a tool call. Creating hooks means writing JSON/config and scripts—optional until you need automation seatbelts. Official hooks guide has full schemas.</p>
 
 <div class="callout lab"><div class="mark">Tiny lab</div><div>
 <p>Create the hello-skill above under <code>~/.grok/skills/</code>, restart Grok, and run <code>/hello-skill</code> or ask “run hello-skill practice.” Then open <code>/skills</code> and notice which installed skills appear as slash entries vs model-only.</p>

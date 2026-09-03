@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -91,7 +91,7 @@
 <tr><td>Send a normal request</td><td>Type English, press Enter</td></tr>
 <tr><td>Attach a file</td><td>Type <code>@</code> and pick a file</td></tr>
 <tr><td>Control Grok (not chat)</td><td>Type <code>/</code> and pick a command</td></tr>
-<tr><td>Recall an old message you typed</td><td>With an empty prompt, press ↑</td></tr>
+<tr><td>Recall an old message you typed</td><td>With an empty prompt, press ↑ (queued follow-ups come first if any are waiting)</td></tr>
 <tr><td>Paste an image (when supported)</td><td>Paste from clipboard or drag a file in</td></tr>
 </tbody></table></div>
 <p>There is also a <strong>shell mode</strong>: on an empty prompt type <code>!</code> to run a one-off terminal command through Grok’s UI. Beginners can ignore this until comfortable; the normal English prompt is enough.</p>
@@ -124,7 +124,7 @@
   <li><strong>Fullscreen (default for many setups):</strong> dedicated TUI look with themes.</li>
   <li><strong>Minimal:</strong> sits more like plain terminal text. Themes work differently.</li>
 </ul>
-<p>Switch with <code>/minimal</code> or <code>/fullscreen</code> if you ever need to. You can ignore this until something looks wrong in your terminal app.</p>
+<p>Switch with <code>/minimal</code> or <code>/fullscreen</code> <strong>in place</strong> (no restart—the current turn and draft stay). That switch is for this session. To make new sessions open that way, use <code>/settings</code> → Default screen mode. You can ignore this until something looks wrong in your terminal app.</p>
 
 <h2 id="lab">Lab — learn the two panes</h2>
 <ol class="steps">

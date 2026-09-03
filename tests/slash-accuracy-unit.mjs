@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -112,7 +113,7 @@ assert(
 assert(/\/sessions/.test(cheat) || /dashboard \(\/sessions\)/.test(cheat), "cheatsheet mentions /sessions");
 assert(/\/agents-dashboard/.test(cheat), "cheatsheet mentions /agents-dashboard");
 
-// 1.0.0: /delete primary + /undo alias for /rewind
+// /delete primary + /undo alias for /rewind
 const del = (inv.builtins.session || []).find((x) => x.cmd === "/delete");
 assert(!!del, "inventory has /delete");
 assert(slashPage.includes("/delete"), "encyclopedia has /delete");
@@ -174,13 +175,65 @@ for (const list of Object.values(inv.builtins)) {
   }
 }
 
-// Version pin — live install reconciliation target
-assert(inv.source.grokVersion === "1.0.0", "inventory source.grokVersion is 1.0.0");
-assert(/1\.0\.0/.test(slashPage), "encyclopedia mentions verified version 1.0.0");
-assert(/1\.0\.0/.test(cheat), "cheatsheet mentions verified version 1.0.0");
-// Must not still pin the old academy version as the live claim
+// Version pin — live install reconciliation target (read shipped JSON + HTML)
+const pin = String(inv.source.grokVersion);
+assert(!!pin, "inventory source.grokVersion is non-empty");
+assert(slashPage.includes(pin), `encyclopedia mentions inventory pin ${pin}`);
+assert(cheat.includes(pin), `cheatsheet mentions inventory pin ${pin}`);
 assert(!/0\.2\.112/.test(slashPage), "encyclopedia no longer claims 0.2.112 pin");
 assert(!/0\.2\.112/.test(cheat), "cheatsheet no longer claims 0.2.112 pin");
+let installed = null;
+try {
+  const out = execFileSync("grok", ["--version"], { encoding: "utf8" }).trim();
+  const m = out.match(/grok\s+(\d+\.\d+\.\d+)/i);
+  installed = m ? m[1] : null;
+} catch {
+  installed = null;
+}
+if (installed) {
+  assert(pin === installed, `inventory grokVersion ${pin} matches grok --version ${installed}`);
+} else {
+  console.log("OK: grok binary not on PATH — skip installed-version match (CI)");
+}
+
+// 1.0.13 accuracy: /edit-prompt is either-mode; /expand stays minimal-only
+const editPromptInv = (inv.builtins.session || []).find((x) => x.cmd === "/edit-prompt");
+assert(!!editPromptInv, "inventory has /edit-prompt");
+assert(
+  !editPromptInv.gated || !/minimal mode only/i.test(String(editPromptInv.gated)),
+  "inventory /edit-prompt is not gated minimal-only"
+);
+assert(
+  /either render mode|in either/i.test(slashPage),
+  "encyclopedia teaches /edit-prompt in either render mode"
+);
+const editBlock = slashPage.match(/<h4>\s*\/edit-prompt[\s\S]{0,800}/i);
+assert(!!editBlock, "encyclopedia has /edit-prompt heading block");
+assert(
+  !/minimal mode only/i.test(editBlock[0]),
+  "encyclopedia /edit-prompt heading does not say minimal mode only"
+);
+
+// /plugin alias of /plugins
+const pluginsInv = (inv.builtins.extensions || []).find((x) => x.cmd === "/plugins");
+assert(!!pluginsInv, "inventory has /plugins");
+assert(
+  Array.isArray(pluginsInv.aliases) && pluginsInv.aliases.includes("/plugin"),
+  "inventory /plugins aliases includes /plugin"
+);
+assert(/\/plugin/.test(slashPage), "encyclopedia documents /plugin");
+assert(/\/plugin/.test(cheat), "cheatsheet mentions /plugin");
+
+// /workflows is catalog; live runs are /workflow runs
+const workflowsInv = (inv.builtins.automation || []).find((x) => x.cmd === "/workflows");
+assert(!!workflowsInv, "inventory has /workflows");
+assert(
+  !workflowsInv.gated || !/fullscreen only/i.test(String(workflowsInv.gated)),
+  "inventory /workflows is not fullscreen-only"
+);
+assert(/catalog/i.test(slashPage) && slashPage.includes("/workflows"), "encyclopedia frames /workflows as catalog");
+assert(/\/workflow runs/.test(slashPage), "encyclopedia teaches /workflow runs");
+assert(/\/workflow runs/.test(cheat) || /live runs/.test(cheat), "cheatsheet distinguishes workflow runs");
 
 if (failed) {
   console.error(`\n${failed} failure(s)`);

@@ -28,7 +28,7 @@
       color: #f4f7fc;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260730b" />
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -68,6 +68,7 @@
   <li>Stop Grok from “helpfully” rewriting history or committing junk</li>
 </ul>
 <p>If you have never installed git, do that first on your machine, then come back. This lesson assumes <code>git --version</code> works in a terminal.</p>
+<p>Advanced (skip on day 2): <code>grok clone &lt;url&gt;</code> can fetch a repo through Grove (NFS on macOS, FUSE on Linux) when <code>[clone] enabled = true</code> in Grove config. Default is a shallow checkout of the selected branch; pass <code>--full-history</code> for a complete clone. Ordinary <code>git clone</code> is still the beginner path.</p>
 
 <h2 id="words">Words you need (plain English)</h2>
 <div class="table-wrap"><table>
