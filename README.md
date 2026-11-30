@@ -1,6 +1,6 @@
 # Build With Grok
 
-**Build With Grok** is a step-by-step curriculum for **Grok Build**. Written for people who may never have used a terminal or an AI coding tool.
+**Build With Grok** is a step-by-step curriculum for the **Grok Build TUI** (the `grok` terminal app). Written for people who may never have used a terminal or an AI coding tool.
 
 ## Where it lives
 

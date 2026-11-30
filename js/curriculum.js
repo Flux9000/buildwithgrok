@@ -72,6 +72,20 @@ window.GROK_ACADEMY = {
       ],
     },
   ],
+  /**
+   * Optional reference pages: searchable, in the sidebar under Reference,
+   * not part of the 26-lesson beginner/ship path or progress total.
+   */
+  referencePages: [
+    {
+      id: "rebrand",
+      href: "cursor-is-now-grok-build.html",
+      title: "Cursor is now Grok Build",
+      time: "ref",
+      blurb: "What changed for you after the 30 Nov 2026 rebrand",
+      keywords: ["cursor", "rebrand", "desktop app", "agents window", "tui", "@build"],
+    },
+  ],
 };
 
 window.GROK_ACADEMY.flatPages = function flatPages() {
@@ -82,8 +96,14 @@ window.GROK_ACADEMY.flatPages = function flatPages() {
   return out;
 };
 
+window.GROK_ACADEMY._referenceTrack = { id: "ref", name: "Reference", color: "cyan", subtitle: "Optional" };
+
 window.GROK_ACADEMY.findPage = function findPage(id) {
-  return this.flatPages().find((p) => p.id === id) || null;
+  const fromPath = this.flatPages().find((p) => p.id === id);
+  if (fromPath) return fromPath;
+  const ref = (this.referencePages || []).find((p) => p.id === id);
+  if (!ref) return null;
+  return { ...ref, track: ref.track || this._referenceTrack };
 };
 
 window.GROK_ACADEMY.neighbors = function neighbors(id) {
@@ -235,7 +255,7 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
           <strong>${stats.completed}</strong> / ${stats.total} complete
         </span>
         ${page ? `<span class="top-track ${page.track.color}">${page.track.name}</span>
-        <span class="top-progress">Lesson ${index + 1} / ${total}</span>` : `<span class="top-progress">Start here — no experience required</span>`}
+        ${index >= 0 ? `<span class="top-progress">Lesson ${index + 1} / ${total}</span>` : `<span class="top-progress">Optional · not in the lesson count</span>`}` : `<span class="top-progress">Start here — no experience required</span>`}
       </div>
       <button class="nav-toggle" type="button" aria-label="Open curriculum" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -259,6 +279,20 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
       navListHtml += `<li><a class="side-link${active}${completed}${opened}" href="${this.pageHref(p.href)}">
           <span class="side-title">${p.title}</span>
           <span class="side-time">${p.time}</span>
+        </a></li>`;
+    }
+    navListHtml += `</ul></div>`;
+  }
+  if (this.referencePages && this.referencePages.length) {
+    navListHtml += `<div class="side-track">
+        <div class="side-track-name cyan">Reference</div>
+        <ul class="side-list">`;
+    for (const p of this.referencePages) {
+      const active = p.id === pageId ? " active" : "";
+      const t = p.time === "ref" ? "ref" : p.time;
+      navListHtml += `<li><a class="side-link${active}" href="${this.pageHref(p.href)}">
+          <span class="side-title">${p.title}</span>
+          <span class="side-time">${t}</span>
         </a></li>`;
     }
     navListHtml += `</ul></div>`;
@@ -313,11 +347,13 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
 
   const heroMeta = document.querySelector("[data-lesson-meta]");
   if (heroMeta && page) {
-    heroMeta.innerHTML = `
+    heroMeta.innerHTML = index >= 0
+      ? `
       <span class="lesson-track ${page.track.color}">${page.track.name}</span>
       <span class="lesson-time">${page.time === "ref" ? "Reference" : page.time + " read"}</span>
       <span class="lesson-pos">Lesson ${index + 1} of ${total}</span>
-    `;
+    `
+      : `<span class="lesson-track ${page.track.color}">${page.track.name}</span>`;
   }
 
   // Phase 3: last-verified ribbon (flag-heavy / stamped lessons only)
@@ -642,7 +678,11 @@ window.GROK_ACADEMY.getSearchIndex = function getSearchIndex() {
   const core = globalThis.GROK_SEARCH_CORE;
   if (!core) return [];
   if (!this._searchIndex) {
-    this._searchIndex = core.buildIndexFromAcademy(this);
+    const extra = (this.referencePages || []).map((p) => ({
+      ...p,
+      track: p.track || this._referenceTrack,
+    }));
+    this._searchIndex = core.buildIndex(this.flatPages().concat(extra));
   }
   return this._searchIndex;
 };

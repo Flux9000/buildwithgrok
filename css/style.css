@@ -3763,3 +3763,24 @@ body::after {
   background: rgba(255, 255, 255, 0.07);
   color: var(--text);
 }
+
+/* Desktop vs TUI comparison: stack into labeled rows on phones */
+@media (max-width: 640px) {
+  .compare-table colgroup, .compare-table thead { display: none; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+  .compare-table tr { border-bottom: 1px solid var(--border); padding: 0.35rem 0; }
+  .compare-table tr:last-child { border-bottom: none; }
+  .compare-table td { border-bottom: none; padding: 0.45rem 1.05rem; }
+  .compare-table td:first-child { font-weight: 600; padding-top: 0.8rem; }
+  .compare-table td:nth-child(n+2)::before {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.2rem;
+  }
+  .compare-table td:nth-child(2)::before { content: "Desktop app"; }
+  .compare-table td:nth-child(3)::before { content: "Grok Build TUI"; }
+}
