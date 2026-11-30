@@ -5,7 +5,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Getting Started — Build With Grok</title>
-  <meta name="description" content="We open a terminal together, install Grok Build, sign in, and prove it works—with every term explained as we go." />
+  <meta name="description" content="We open a terminal together, install the Grok Build TUI (the grok command), sign in, and prove it works—with every term explained as we go." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -39,7 +39,7 @@
         <header class="lesson-header">
           <div class="lesson-meta" data-lesson-meta></div>
           <h1>Getting Started</h1>
-          <p class="lead">Install Grok Build, sign in, and prove it works. Every new word is explained as you go.</p>
+          <p class="lead">Install the Grok Build TUI (the <code>grok</code> terminal app), sign in, and prove it works. Every new word is explained as you go.</p>
           <div class="lesson-prereq"><span>Optional first: <a href="00-glossary.html">Words You’ll See</a></span><span>Need: computer + internet</span></div>
         </header>
         
@@ -70,14 +70,14 @@
 <p>You do <strong>not</strong> need to already know programming, Git, or AI tools. We will introduce each idea when you need it.</p>
 
 <h2 id="what">What Grok Build is (in plain English)</h2>
-<p><strong>Grok Build</strong> is a program you run in a terminal. You type goals in normal language—like “add a button that saves the form” or “fix the failing test.” Grok can then:</p>
+<p>The <strong>Grok Build TUI</strong> (the <code>grok</code> terminal app) is a program you run in a terminal. You type goals in normal language—like “add a button that saves the form” or “fix the failing test.” Grok can then:</p>
 <ul>
   <li><strong>Read</strong> files in your project so it understands the code.</li>
   <li><strong>Edit</strong> files (show you the changes, and usually ask permission first).</li>
   <li><strong>Run commands</strong> such as tests or installers (again, often with permission).</li>
   <li><strong>Search the web</strong> for documentation when needed.</li>
 </ul>
-<p class="why">Why not only use a website chatbot? Grok works inside <em>your project folder</em>. It can take multi-step actions—read, edit, run commands—until a goal is done, not just answer questions.</p>
+<p class="why">Why not only use a website chatbot? Grok works inside <em>your project folder</em>. It can take multi-step actions—read, edit, run commands—until a goal is done, not just answer questions. A desktop app also exists (the former Cursor app)—this academy teaches the terminal app.</p>
 
 <div class="plain-box">
   <strong>Simple picture</strong>
@@ -104,7 +104,11 @@
 </div>
 
 <h2 id="install">Step 2 — Install Grok</h2>
-<p>Copy one of the following blocks into your terminal, then press <kbd>Enter</kbd>. This downloads the official installer and runs it.</p>
+<p>Copy one of the following blocks into your terminal, then press <kbd>Enter</kbd>. This downloads the official Grok Build TUI installer and runs it.</p>
+
+<div class="callout tip"><div class="mark">Desktop app</div><div>
+<p>Want the desktop app instead? That's the Grok Build desktop app (formerly Cursor) — see <a href="cursor-is-now-grok-build.html#desktop-vs-terminal">Desktop app vs terminal</a>.</p>
+</div></div>
 
 <h3>macOS, Linux, or Windows Git Bash</h3>
 <div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/install.sh | bash</code></pre></div>
@@ -175,7 +179,7 @@ grok</code></pre></div>
 <h2 id="verify">Step 4 — Check that it works</h2>
 <p>In a <strong>new</strong> terminal window (not necessarily inside Grok), run these one at a time:</p>
 <div class="pre-wrap"><pre><code>grok --version</code></pre></div>
-<p>You should see a version number. That proves the program is installed and on your PATH.</p>
+<p>You should see a version number. That proves the program is installed and on your PATH. Grok Build 2.0 is rolling out: it prints a version that starts with <code>2.</code>. If yours starts with <code>1.</code>, open Grok once, then run <code>grok update</code>. If it still starts with <code>1.</code> after that, 2.0 has not reached you yet.</p>
 <div class="pre-wrap"><pre><code>grok models</code></pre></div>
 <p>Lists AI models available to you (names of engines Grok can use). You do not need to pick one yet; defaults are fine.</p>
 <p>Inside an open Grok session later, you can type <code>/doctor</code> and press Enter. That runs a health check for terminal features (colors, clipboard, and similar options) and suggests fixes. We cover slash commands more in later lessons—for now, know that anything starting with <code>/</code> is a control command for Grok itself.</p>

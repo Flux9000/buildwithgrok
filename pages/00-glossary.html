@@ -57,7 +57,7 @@
 <h2 id="basics">Computer basics we will use</h2>
 <dl class="def-list">
   <dt>Terminal (also: shell, command line)</dt>
-  <dd>A text window where you type commands for the computer. On a Mac, open the app named <strong>Terminal</strong>. On Windows, use <strong>PowerShell</strong>, <strong>Windows Terminal</strong>, or <strong>Git Bash</strong>. Grok Build runs inside a terminal.</dd>
+  <dd>A text window where you type commands for the computer. On a Mac, open the app named <strong>Terminal</strong>. On Windows, use <strong>PowerShell</strong>, <strong>Windows Terminal</strong>, or <strong>Git Bash</strong>. The Grok Build TUI runs inside a terminal.</dd>
   <dt>Command</dt>
   <dd>A short line of text you type and run by pressing Enter. Example: <code>grok --version</code> asks the computer to print which version of Grok is installed.</dd>
   <dt>Folder / directory</dt>
@@ -72,12 +72,30 @@
 
 <h2 id="grok-words">Grok Build words</h2>
 <dl class="def-list">
+  <dt>Grok (chat)</dt>
+  <dd>The general chat assistant in the Grok product family. Different from Grok Build, which is the coding app.</dd>
   <dt>Grok Build</dt>
-  <dd>An AI coding assistant that lives in your terminal. You describe a goal in English; it can read files, edit them, and run commands (with your permission).</dd>
+  <dd>The coding app for developers and teams. It is two installable surfaces that can share the same projects: the desktop app (Agents Window, formerly Cursor) and the Grok Build TUI (the <code>grok</code> command). This academy teaches the TUI. See <a href="cursor-is-now-grok-build.html">Cursor is now Grok Build</a>.</dd>
+  <dt>Grok Build TUI</dt>
+  <dd>The <code>grok</code> terminal app. You describe a goal in English; it can read files, edit them, and run commands (with your permission). Use it interactively, in scripts, or over SSH.</dd>
+  <dt>Grok Build desktop app / Agents Window</dt>
+  <dd>The former Cursor desktop app. An editor with agents beside your code. The Agents Window is its agent-first workspace. Download from <a href="https://grok.com/product/download">grok.com/product/download</a>.</dd>
+  <dt>Grok Bot</dt>
+  <dd>AI teammates for general knowledge work. A different product in the Grok family.</dd>
+  <dt>Grok Origin</dt>
+  <dd>An agent-first code repository in the Grok family.</dd>
+  <dt>Projects</dt>
+  <dd>A shared multiplayer workspace in the Grok Build desktop app. A team works with agents on a larger body of work (a feature, a migration, or a full app) in one shared space.</dd>
+  <dt>Apps</dt>
+  <dd>A hosted web app with a URL, built and published by a cloud agent in Grok Build.</dd>
+  <dt>Remote Control</dt>
+  <dd>Start a Grok Build TUI session on your computer and keep steering it from another device, such as Grok Build for iOS. Turn it on with <code>/remote</code>.</dd>
+  <dt>@Build</dt>
+  <dd>The mention to use in Slack, GitHub, Linear, Jira, and other apps starting 7 December 2026, in place of @Cursor. Command-line and API automations that call <code>agent</code> keep working as written.</dd>
   <dt>Agent</dt>
   <dd>Software that takes multi-step actions toward a goal—not just chat. Grok is an agent: it plans, uses tools, checks results, and continues.</dd>
   <dt>TUI (Terminal User Interface)</dt>
-  <dd>The full-screen Grok interface inside the terminal: history above, typing box below, menus, colors. This is the normal way humans use Grok day to day.</dd>
+  <dd>The full-screen Grok Build interface inside the terminal: history above, typing box below, menus, colors. This is the normal way humans use the Grok Build TUI day to day.</dd>
   <dt>Prompt</dt>
   <dd>(1) The text box at the bottom where you type instructions. (2) The message you send (“fix the login bug”). Both meanings appear in this site.</dd>
   <dt>Scrollback</dt>
