@@ -262,22 +262,22 @@
   --focus: #ebc07f;
   --selection: rgb(201 209 220 / 0.3);
 
-  --glow-rgb: 160 178 204;
+  --glow-rgb: 172 180 192;
   --glow-2-rgb: 227 180 110;
   --glow-k: 0.7;
   --highlight-rgb: 227 180 110;
   --edge-rgb: 232 238 246;
   --edge-2-rgb: 227 180 110;
 
-  --sky-rgb: 22 32 52;
+  --sky-rgb: 24 31 44;
   --sky-a: 0.85;
-  --orb-a-rgb: 56 72 100;
-  --orb-b-rgb: 82 96 122;
+  --orb-a-rgb: 60 70 88;
+  --orb-b-rgb: 86 94 110;
   --orb-c-rgb: 214 160 92;
   --orb-k: 0.75;
   --star-rgb: 226 233 245;
   --rim-rgb: 234 239 247;
-  --horizon-rgb: 150 170 200;
+  --horizon-rgb: 164 174 190;
   --horizon-k: 0.75;
   --glint-rgb: 244 206 150;
 
