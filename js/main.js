@@ -57,7 +57,7 @@
     const doc = document.documentElement;
     const max = doc.scrollHeight - doc.clientHeight;
     const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
-    if (progress) progress.style.width = `${pct}%`;
+    if (progress) progress.style.transform = `scaleX(${pct / 100})`;
     backTop.classList.toggle("show", window.scrollY > 500);
   }
 
@@ -67,10 +67,13 @@
       const toggle = document.querySelector(".nav-toggle");
       const drawer = document.querySelector(".nav-drawer");
       const overlay = document.querySelector(".nav-overlay");
+      const hadFocus = drawer && drawer.contains(document.activeElement);
       drawer?.classList.remove("open");
       overlay?.classList.remove("open");
       toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Open curriculum");
       document.body.style.overflow = "";
+      if (hadFocus) toggle?.focus();
     };
     const open = () => {
       const toggle = document.querySelector(".nav-toggle");
@@ -79,8 +82,20 @@
       drawer?.classList.add("open");
       overlay?.classList.add("open");
       toggle?.setAttribute("aria-expanded", "true");
+      toggle?.setAttribute("aria-label", "Close curriculum");
       document.body.style.overflow = "hidden";
+      const first = drawer?.querySelector(".side-link.active") || drawer?.querySelector("a");
+      if (first) requestAnimationFrame(() => first.focus({ preventScroll: true }));
     };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const drawer = document.querySelector(".nav-drawer");
+      if (drawer?.classList.contains("open")) {
+        e.preventDefault();
+        close();
+      }
+    });
 
     document.addEventListener("click", (e) => {
       const t = e.target;
@@ -124,7 +139,15 @@
     reveals.forEach((el) => el.classList.add("visible"));
   }
 
-  // Copy buttons
+  // Copy buttons (status announced once via a shared polite live region)
+  const copyStatus = document.createElement("p");
+  copyStatus.className = "sr-only";
+  copyStatus.setAttribute("role", "status");
+  document.body.appendChild(copyStatus);
+  const announce = (msg) => {
+    copyStatus.textContent = "";
+    requestAnimationFrame(() => { copyStatus.textContent = msg; });
+  };
   document.querySelectorAll(".pre-wrap").forEach((wrap) => {
     const pre = wrap.querySelector("pre");
     if (!pre || wrap.querySelector(".copy-btn")) return;
@@ -132,21 +155,50 @@
     btn.type = "button";
     btn.className = "copy-btn";
     btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy code to clipboard");
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
         btn.textContent = "Copied";
         btn.classList.add("copied");
+        announce("Copied to clipboard");
         setTimeout(() => {
           btn.textContent = "Copy";
           btn.classList.remove("copied");
         }, 1500);
       } catch {
         btn.textContent = "Failed";
+        announce("Copy failed — select the text and copy it manually");
         setTimeout(() => { btn.textContent = "Copy"; }, 1500);
       }
     });
     wrap.appendChild(btn);
+  });
+
+  // Wide code blocks scroll sideways: make them reachable by keyboard
+  const markScrollablePre = () => {
+    document.querySelectorAll(".pre-wrap pre").forEach((pre) => {
+      if (pre.scrollWidth > pre.clientWidth + 1) {
+        pre.setAttribute("tabindex", "0");
+        if (!pre.hasAttribute("aria-label")) pre.setAttribute("aria-label", "Code (scroll sideways)");
+      } else if (pre.getAttribute("aria-label") === "Code (scroll sideways)") {
+        pre.removeAttribute("tabindex");
+        pre.removeAttribute("aria-label");
+      }
+    });
+  };
+
+  // Tables stack into labelled cards on phones (CSS keys off .table-stack + data-label)
+  document.querySelectorAll(".table-wrap table").forEach((table) => {
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    if (!heads.length) return;
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      [...tr.children].forEach((cell, i) => {
+        if (!cell.hasAttribute("data-label")) cell.setAttribute("data-label", heads[i] || "");
+      });
+    });
+    table.classList.add("table-stack");
+    table.closest(".table-wrap")?.classList.add("is-stacked");
   });
 
   // Cheatsheet filter
@@ -220,6 +272,12 @@
   window.addEventListener("scroll", setProgress, { passive: true });
   window.addEventListener("resize", setProgress);
   setProgress();
+  markScrollablePre();
+  let preTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(preTimer);
+    preTimer = setTimeout(markScrollablePre, 200);
+  });
   bindNav();
 
   // A11y + perf (also installed from curriculum.mount; safe to re-run)

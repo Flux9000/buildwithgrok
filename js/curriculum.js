@@ -245,11 +245,23 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
 
   const topHost = document.querySelector("[data-topnav]");
   if (topHost) {
+    const topLinks = [
+      { id: "start", href: "01-getting-started.html", label: "Start here" },
+      { id: "glossary", href: "00-glossary.html", label: "Glossary" },
+      { id: "cheat", href: "cheatsheet.html", label: "Cheatsheet" },
+      { id: "rebrand", href: "cursor-is-now-grok-build.html", label: "What’s new" },
+    ]
+      .map(
+        (l) =>
+          `<a href="${this.pageHref(l.href)}"${l.id === pageId ? ' aria-current="page"' : ""}>${l.label}</a>`
+      )
+      .join("");
     topHost.innerHTML = `
       <a class="nav-brand" href="${this.homeHref()}">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">Build With Grok</span>
       </a>
+      <nav class="top-links" aria-label="Primary">${topLinks}</nav>
       <div class="top-meta">
         <span class="progress-pill" title="Lessons marked complete (not merely opened)">
           <strong>${stats.completed}</strong> / ${stats.total} complete
@@ -257,8 +269,9 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
         ${page ? `<span class="top-track ${page.track.color}">${page.track.name}</span>
         ${index >= 0 ? `<span class="top-progress">Lesson ${index + 1} / ${total}</span>` : `<span class="top-progress">Optional · not in the lesson count</span>`}` : `<span class="top-progress">Start here — no experience required</span>`}
       </div>
-      <button class="nav-toggle" type="button" aria-label="Open curriculum" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" type="button" aria-label="Open curriculum" aria-expanded="false" aria-controls="nav-drawer">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle-label" aria-hidden="true">Curriculum</span>
       </button>
     `;
   }
@@ -311,6 +324,7 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
     overlay.setAttribute("aria-hidden", "true");
     drawer = document.createElement("nav");
     drawer.className = "nav-drawer";
+    drawer.id = "nav-drawer";
     drawer.setAttribute("aria-label", "Curriculum");
     document.body.append(overlay, drawer);
   }

@@ -235,10 +235,11 @@
             <label class="search-palette-label" for="search-palette-input">Search lessons</label>
             <input type="search" id="search-palette-input" class="search-palette-input"
               placeholder="Search lessons… try sandbox, MCP, plan"
-              autocomplete="off" spellcheck="false" />
+              role="combobox" aria-expanded="true" aria-controls="search-palette-results"
+              aria-autocomplete="list" autocomplete="off" spellcheck="false" />
             <kbd class="search-palette-esc">Esc</kbd>
           </div>
-          <ul class="search-palette-results" id="search-palette-results" role="listbox"></ul>
+          <ul class="search-palette-results" id="search-palette-results" role="listbox" aria-label="Lessons"></ul>
           <p class="search-palette-empty" id="search-palette-empty" hidden>No matching lessons</p>
           <p class="search-palette-hint">↑↓ navigate · Enter open · Esc close</p>
         </div>
@@ -253,6 +254,13 @@
     const emptyEl = root.querySelector("#search-palette-empty");
     let activeIndex = 0;
     let currentResults = [];
+    let returnFocus = null;
+
+    function syncActiveDescendant() {
+      if (!input) return;
+      if (currentResults.length) input.setAttribute("aria-activedescendant", `search-result-${activeIndex}`);
+      else input.removeAttribute("aria-activedescendant");
+    }
 
     function isOpen() {
       return !root.hasAttribute("hidden");
@@ -267,9 +275,15 @@
       activeIndex = 0;
       if (list) list.innerHTML = "";
       if (emptyEl) emptyEl.hidden = true;
+      syncActiveDescendant();
+      if (returnFocus && typeof returnFocus.focus === "function" && doc.contains(returnFocus)) {
+        returnFocus.focus();
+      }
+      returnFocus = null;
     }
 
     function open() {
+      returnFocus = doc.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null;
       root.removeAttribute("hidden");
       root.classList.add("is-open");
       doc.body.classList.add("palette-open");
@@ -308,6 +322,7 @@
       if (currentResults.length === 0) {
         list.innerHTML = "";
         if (emptyEl) emptyEl.hidden = false;
+        syncActiveDescendant();
         return;
       }
       if (emptyEl) emptyEl.hidden = true;
@@ -318,12 +333,13 @@
           const blurb = r.blurb
             ? `<span class="search-result-blurb">${escapeHtml(r.blurb)}</span>`
             : "";
-          return `<li class="search-result${active}" role="option" data-result-index="${i}" aria-selected="${i === activeIndex}">
+          return `<li class="search-result${active}" id="search-result-${i}" role="option" data-result-index="${i}" aria-selected="${i === activeIndex}">
             <span class="search-result-title">${escapeHtml(r.title)}</span>
             ${track}${blurb}
           </li>`;
         })
         .join("");
+      syncActiveDescendant();
     }
 
     function escapeHtml(s) {
@@ -343,6 +359,7 @@
       });
       const active = list.querySelector(".search-result.is-active");
       if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+      syncActiveDescendant();
     }
 
     if (!_paletteInstalled) {
@@ -363,6 +380,8 @@
         } else if (e.key === "Escape") {
           e.preventDefault();
           close();
+        } else if (e.key === "Tab") {
+          e.preventDefault();
         }
       });
       list?.addEventListener("click", (e) => {
