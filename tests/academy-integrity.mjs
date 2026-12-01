@@ -278,7 +278,7 @@ if (
   fail("hub missing Smart Start primary learning CTA or reset control");
 }
 // Exactly one data-hub-primary-cta in HTML markup (exclude inline scripts)
-const hubMarkupOnly = hub.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+const hubMarkupOnly = hub.split(/<script[\s>]/i)[0] || hub;
 const primaryCtaCount = (hubMarkupOnly.match(/data-hub-primary-cta/g) || []).length;
 if (primaryCtaCount !== 1) {
   fail(`hub expects exactly 1 data-hub-primary-cta in markup, found ${primaryCtaCount}`);

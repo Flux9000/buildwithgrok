@@ -1,7 +1,7 @@
 /* =========================================================================
-   Build With Grok — Design System "A · Cinematic dark" (palettes: Ember, Signal, Ink)
+   Build With Grok — Design System "A · Cinematic dark" (Ink)
    -------------------------------------------------------------------------
-   One near-black canvas, one disciplined accent family per palette, quiet glass.
+   Blue-black canvas, brushed-titanium accent, one warm gold highlight, quiet glass.
    Sections:
      01 Fonts          07 Buttons            13 Lesson chrome
      02 Tokens         08 Hub hero           14 Walkthrough chrome
@@ -42,7 +42,7 @@
 :root {
   color-scheme: dark;
 
-  /* Color · derived from the active palette (see 02b Palettes) */
+  /* Color · derived from the active palette (see 02b Palette) */
   --bg-card: rgb(var(--line-rgb) / 0.028);
   --bg-card-hover: rgb(var(--line-rgb) / 0.05);
   --bg-glass: rgb(var(--panel-rgb) / 0.62);
@@ -140,96 +140,11 @@
   --z-palette: 1200;
 }
 
-/* ---------- 02b Palettes ----------
-   Swappable color token sets keyed by <html data-palette="ember|signal|ink">; :root falls back to Ember.
-   Every palette: one accent family, no multi-hue gradients, AA text on --bg and cards.
+/* ---------- 02b Palette: Ink ----------
+   One accent family, no multi-hue gradients, AA text on --bg and cards.
    Triplets (--*-rgb) feed rgb(var(--x-rgb) / alpha); --*-k scales glow strength. */
-
-/* Ember (default): warm near-black, one molten amber/copper accent like an engine burn */
-:root, :root[data-palette="ember"] {
-  --theme: #0c0907;
-  --bg: #0c0907;
-  --bg-rgb: 12 9 7;
-  --bg-elevated: #15110d;
-  --bg-raised: #1b1612;
-  --panel-rgb: 18 14 11;
-  --surface-rgb: 31 25 20;
-  --surface-hi-rgb: 48 39 32;
-  --line-rgb: 255 240 224;
-
-  --text: #f6efe5;
-  --text-muted: #bcb0a1;
-  --text-dim: #9d9082;
-  --text-inverse: #120a04;
-  --heading-top: #fff8ee;
-  --heading-fade: #cbbba8;
-
-  --accent: #f59a52;
-  --accent-rgb: 245 154 82;
-  --accent-1: #ffc994;
-  --accent-2: #f59a52;
-  --accent-3: #ffb36b;
-  --accent-ink: #1a0c03;
-  --accent-gradient: linear-gradient(180deg, #ffd7a6 0%, #f8a35a 50%, #e2722f 100%);
-  --tag-bg: linear-gradient(180deg, #ffc285, #f2934b);
-  --tag-ink: #1a0c03;
-  --link: #f2c49b;
-  --link-hover: #ffe2c6;
-  --link-line: rgb(242 196 155 / 0.4);
-  --focus: #ffae6b;
-  --selection: rgb(245 154 82 / 0.32);
-
-  --glow-rgb: 232 112 48;
-  --glow-2-rgb: 190 70 28;
-  --glow-k: 1;
-  --highlight-rgb: 255 179 107;
-  --edge-rgb: 255 198 144;
-  --edge-2-rgb: 226 114 47;
-
-  --sky-rgb: 70 28 10;
-  --sky-a: 0.6;
-  --orb-a-rgb: 190 68 22;
-  --orb-b-rgb: 232 126 52;
-  --orb-c-rgb: 255 170 90;
-  --orb-k: 0.68;
-  --star-rgb: 255 234 210;
-  --rim-rgb: 255 214 170;
-  --horizon-rgb: 238 118 46;
-  --horizon-k: 1;
-  --glint-rgb: 255 226 188;
-
-  --btn-top: #ffbc7e;
-  --btn-bot: #f29048;
-  --btn-ink: #1a0c03;
-  --btn-sheen: rgb(255 238 218 / 0.8);
-
-  --code-bg: #0f0b09;
-  --code-top: #17120e;
-  --code-fg: #efe6da;
-  --code-inline: #f3e4d2;
-  --code-comment: #9e9284;
-  --kbd-top: #261e18;
-  --kbd-bot: #1b1612;
-  --term-bg: #0d0a08;
-  --term-fg: #ece3d7;
-  --term-strong: #fff6ea;
-  --term-muted: #b4a899;
-  --term-dim: #9c8f81;
-
-  --success: #a4d6a2;
-  --success-rgb: 164 214 162;
-  --warn: #f3d27c;
-  --warn-rgb: 243 210 124;
-  --danger: #ff9a8a;
-  --danger-rgb: 255 154 138;
-  --cyan: #e8d2a6;
-  --green: #b3cc9c;
-  --violet: #eba58f;
-  --amber: #f2c46b;
-}
-
 /* Ink: blue-black space, brushed-titanium accent, warm Kapton-gold highlight */
-:root[data-palette="ink"] {
+:root {
   --theme: #070a0f;
   --bg: #070a0f;
   --bg-rgb: 7 10 15;
@@ -309,91 +224,6 @@
   --green: #a9c9ad;
   --violet: #dca695;
   --amber: #e5bf74;
-}
-
-/* Signal: graphite and bone-white, one acid-lime signal used sparingly */
-:root[data-palette="signal"] {
-  --theme: #0b0b0c;
-  --bg: #0b0b0c;
-  --bg-rgb: 11 11 12;
-  --bg-elevated: #131314;
-  --bg-raised: #19191b;
-  --panel-rgb: 17 17 18;
-  --surface-rgb: 28 28 30;
-  --surface-hi-rgb: 44 44 47;
-  --line-rgb: 255 253 248;
-
-  --text: #f2f0eb;
-  --text-muted: #afaca5;
-  --text-dim: #908d87;
-  --text-inverse: #0b0b0c;
-  --heading-top: #faf9f6;
-  --heading-fade: #bcb9b2;
-
-  --accent: #d2f34a;
-  --accent-rgb: 210 243 74;
-  --accent-1: #e2fb84;
-  --accent-2: #d2f34a;
-  --accent-3: #d2f34a;
-  --accent-ink: #0b0b0c;
-  --accent-gradient: linear-gradient(var(--accent), var(--accent));
-  --tag-bg: var(--accent);
-  --tag-ink: #0b0b0c;
-  --link: #f2f0eb;
-  --link-hover: #ffffff;
-  --link-line: rgb(210 243 74 / 0.65);
-  --mark: #cfccc4;
-  --mark-soft: rgb(255 253 248 / 0.04);
-  --focus: #d2f34a;
-  --selection: rgb(210 243 74 / 0.28);
-
-  --glow-rgb: 255 253 248;
-  --glow-2-rgb: 255 253 248;
-  --glow-k: 0.35;
-  --highlight-rgb: 210 243 74;
-  --edge-rgb: 255 253 248;
-  --edge-2-rgb: 255 253 248;
-
-  --sky-rgb: 40 40 42;
-  --sky-a: 0.8;
-  --orb-a-rgb: 150 150 146;
-  --orb-b-rgb: 120 120 117;
-  --orb-c-rgb: 255 253 248;
-  --orb-k: 0.3;
-  --star-rgb: 255 255 255;
-  --rim-rgb: 245 243 236;
-  --horizon-rgb: 255 253 248;
-  --horizon-k: 0.42;
-  --glint-rgb: 210 243 74;
-
-  --btn-top: #dcf86a;
-  --btn-bot: #c9eb37;
-  --btn-ink: #0b0b0c;
-  --btn-sheen: rgb(250 255 225 / 0.75);
-
-  --code-bg: #0e0e0f;
-  --code-top: #151516;
-  --code-fg: #ebe9e4;
-  --code-inline: #efede7;
-  --code-comment: #94918b;
-  --kbd-top: #232325;
-  --kbd-bot: #18181a;
-  --term-bg: #0c0c0d;
-  --term-fg: #e6e4df;
-  --term-strong: #faf9f6;
-  --term-muted: #aba8a1;
-  --term-dim: #928f89;
-
-  --success: #a6dcae;
-  --success-rgb: 166 220 174;
-  --warn: #f0d27e;
-  --warn-rgb: 240 210 126;
-  --danger: #ff9c8f;
-  --danger-rgb: 255 156 143;
-  --cyan: #d9d5cb;
-  --green: #b4cba2;
-  --violet: #dfae94;
-  --amber: #e3cb8f;
 }
 
 /* ---------- 03 Base ---------- */
@@ -2781,51 +2611,6 @@ body.palette-open { overflow: hidden; }
 /* Hub showcase hooks (kept for the integrity contract) */
 .hub-showcase { position: relative; }
 .design-system-v3-showcase { accent-color: var(--accent-2); }
-
-/* ---------- 16b Palette preview (dev only, ?palette=) ---------- */
-.palette-dev {
-  position: fixed;
-  left: max(var(--space-3), env(safe-area-inset-left));
-  bottom: max(var(--space-3), env(safe-area-inset-bottom));
-  z-index: calc(var(--z-drawer) + 1);
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  background: rgb(var(--panel-rgb) / 0.9);
-  -webkit-backdrop-filter: var(--surface-glass);
-  backdrop-filter: var(--surface-glass);
-  box-shadow: var(--shadow);
-  font-size: var(--fs-xs);
-}
-.palette-dev-label {
-  padding: 0 0.5rem 0 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-.palette-dev button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 32px;
-  padding: 0 0.7rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-muted);
-}
-.palette-dev button:hover { color: var(--text); background: var(--bg-card-hover); }
-.palette-dev button[aria-pressed="true"] { color: var(--text); background: rgb(var(--line-rgb) / 0.1); }
-.palette-dev-swatch { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
-[data-palette-pick="ink"] .palette-dev-swatch { background: linear-gradient(135deg, #c9d1dc 50%, #e3b46e 50%); }
-[data-palette-pick="ember"] .palette-dev-swatch { background: #f59a52; }
-[data-palette-pick="signal"] .palette-dev-swatch { background: #d2f34a; }
-@media (max-width: 420px) { .palette-dev-label { display: none; } }
 
 /* ---------- 17 Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
