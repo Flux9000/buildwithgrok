@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Desktop App: Agents Window, Projects, Apps & More — Build With Grok</title>
+  <meta name="description" content="A beginner tour of the Grok Build desktop app: the Agents Window (open beta), Projects, Apps, the Agents SDK, computer use, and SSH agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+      <style id="academy-critical">
+    html { background: #070a12; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #070a12;
+      color: #f4f7fc;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    a { color: #38dff5; }
+    p, li { color: #c2cddc; }
+    .site-nav, [data-topnav] {
+      position: sticky; top: 0; z-index: 100; min-height: 56px;
+      background: rgba(7, 10, 18, 0.95);
+      border-bottom: 1px solid rgba(160, 176, 200, 0.16);
+      color: #f4f7fc;
+    }
+  </style>
+<link rel="stylesheet" href="../css/style.css?v=20260903a" />
+</head>
+<body class="has-sidebar design-system-v3-showcase">
+  <header class="site-nav" data-topnav></header>
+  <div class="layout">
+    <aside class="sidebar" data-sidebar></aside>
+    <div class="main-col">
+      <article class="wrap narrow prose">
+        <header class="lesson-header">
+          <div class="lesson-meta" data-lesson-meta></div>
+          <h1>Desktop app: Agents Window, Projects, Apps, and more</h1>
+          <p class="lead">A beginner tour of what’s new in the Grok Build desktop app, with plan requirements and what is not documented yet.</p>
+          <div class="lesson-prereq"><span>Reference—not part of the beginner path</span><span>About 15 minutes</span></div>
+        </header>
+
+<nav class="on-this-page"><strong>On this page</strong>
+<a href="#agents-window">Agents Window (open beta)</a>
+<a href="#projects">Projects (multiplayer)</a>
+<a href="#apps">Apps (hosted)</a>
+<a href="#agents-sdk">Agents SDK</a>
+<a href="#computer-use">Computer use</a>
+<a href="#ssh-agents">SSH agents</a>
+<a href="#plans-needed">Which plan you need</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<div class="callout lab"><div class="mark">Beginner path</div><div>
+<ol>
+  <li>Install the desktop app (<a href="grok-build-install.html#desktop">install steps</a>).</li>
+  <li>Open the <a href="#agents-window">Agents Window</a> and ask one question about a practice folder.</li>
+  <li>Stop there for now. Projects, Apps, the Agents SDK, and cloud computer use all run on cloud agents, which need a paid plan with cloud agents (<a href="#plans-needed">which plan</a>). Come back after your first ship.</li>
+</ol>
+</div></div>
+
+<p>This academy teaches the terminal app. This page is a map of what is new in the <strong>desktop app</strong>, so you know what each name means and where to start.</p>
+
+<h2 id="agents-window">Agents Window (open beta)</h2>
+<p>The Agents Window is the agent-first view of the Grok Build desktop app: one workspace to build with agents across repos and environments, including your computer, the cloud, and remote SSH hosts.</p>
+<ul>
+  <li><strong>Rewritten for this release.</strong> The announcement says it loads faster, uses less memory, and is 3x more responsive; the @build post says 3–10x faster. Switching between long agent chats now feels instant.</li>
+  <li><strong>Built for many agents.</strong> It is no longer built on the IDE’s VS Code internals, and it is designed for managing dozens or hundreds of agents in parallel.</li>
+  <li><strong>Open beta.</strong> The new Agents Window is in open beta from 30 November 2026 and will roll out more broadly in the coming weeks. How to opt in to the beta is <strong>not yet documented</strong> on the pages we checked.</li>
+</ul>
+
+<h3>Try it (beginner)</h3>
+<ol class="steps">
+  <li><strong>Open it</strong><p>In the editor, press <kbd>Cmd+Shift+P</kbd> (Mac) or <kbd>Ctrl+Shift+P</kbd> (Windows and Linux) and run <strong>Open Agents Window</strong>.</p></li>
+  <li><strong>Find files without leaving it</strong><p><kbd>Cmd+P</kbd> / <kbd>Ctrl+P</kbd> finds a file. <kbd>Cmd+Shift+F</kbd> / <kbd>Ctrl+Shift+F</kbd> searches all files.</p></li>
+  <li><strong>Go back to the editor</strong><p>Run <strong>Open IDE</strong> from the same command palette. You can also keep both open.</p></li>
+</ol>
+
+<p>What only the Agents Window has:</p>
+<ul>
+  <li><strong>Multi-workspace:</strong> agents across all your projects in one place.</li>
+  <li><strong>Diffs view:</strong> review and commit changes, and manage pull requests, in the app.</li>
+  <li><strong>Parallel agents:</strong> run many agents in the cloud and follow them from your phone, the web, Slack, GitHub, and Linear.</li>
+  <li><strong>Local and cloud handoff:</strong> move an agent from the cloud to your computer and back.</li>
+  <li><strong>Cloud subagents:</strong> hand a task to a cloud subagent with <code>/in-cloud</code>, or put a pull request on <code>/autopilot</code>.</li>
+  <li><strong>Worktrees:</strong> run agents in isolated Git checkouts so tasks don’t overwrite each other.</li>
+</ul>
+
+<h2 id="projects">Projects (multiplayer)</h2>
+<p>A Project takes on a larger body of work, such as a feature, a migration, or a full app. You chat with its <strong>coordinator</strong> agent. The coordinator doesn’t write code itself: it plans, hands work to agents that write the code, and brings the result back for you to check. Projects run on cloud agents, so closing your laptop doesn’t stop them.</p>
+<h3>Create one</h3>
+<ol class="steps">
+  <li><strong>Open Projects</strong><p>In the Agents Window sidebar, find <strong>Projects</strong> and click <strong>New Project</strong>.</p></li>
+  <li><strong>Name it</strong><p>Choose an icon and a name.</p></li>
+  <li><strong>Choose a workspace and model</strong><p>Pick the repository the Project works in (connect GitHub if asked) and the coordinator’s model.</p></li>
+  <li><strong>Click Create Project</strong><p>Describe what you want built in the coordinator chat.</p></li>
+</ol>
+<h3>Multiplayer</h3>
+<p>Invite teammates with <strong>Invite</strong> at the top of the Project. Each person gets their own chat, coordinator, and workers, billed as them. Everyone shares the task board and the Project’s shared <strong>Context</strong>. Coordinators can message each other directly; those messages are treated as untrusted input, not as requests from you. Sharing a Project needs a team account and Grok Build 3.26.13 or later. People on a personal account or on another team can’t join.</p>
+
+<h2 id="apps">Apps (hosted)</h2>
+<p>A cloud agent can build a working web app, such as a dashboard, portal, or microsite, and host it at a URL. Grok Build handles the hosting, a Postgres database if needed, sign-in, and secrets.</p>
+<ol class="steps">
+  <li><strong>Start a cloud agent</strong><p>Apps don’t work with local agents.</p></li>
+  <li><strong>Ask for an app, explicitly</strong><p>For example: <code>Build an internal app where my team can submit bug reports and track their status.</code> or <code>Deploy this repo as an app.</code></p></li>
+  <li><strong>Preview, then publish</strong><p>A tray lets you preview the app. When you publish, you pick its URL and security checks run. If they pass, you get a live link; if not, ask the agent to fix the listed issues and publish again. Nothing goes live before you choose to publish.</p></li>
+</ol>
+<p>Sharing options are people you invite, your whole team, or public (anyone with the link). Public sharing is off by default for Teams and Enterprise; individual plans can share publicly.</p>
+
+<h2 id="agents-sdk">Agents SDK</h2>
+<p>Build your own agents on the same harness that powers Grok Build. The announcement calls it the <strong>Agents SDK</strong>; the docs call it the <strong>Agent SDK</strong>. An agent is a folder of Markdown and TypeScript that you can review, test with evals, and version like any other code, then deploy to Grok Build-managed hosting or your own infrastructure.</p>
+<p>Requires Node 22.13 or newer. From the docs:</p>
+<div class="pre-wrap"><pre><code>npm install --global @grok/agent-sdk
+agent-sdk init ./my-bot
+cd my-bot
+agent-sdk dev</code></pre></div>
+<p class="why">The package was <code>@cursor/bdk</code> before. The 20 October 2026 cursor.com changelog entry shows <code>npx @cursor/agent-sdk init</code>; the current docs use <code>@grok/agent-sdk</code>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>If you want</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>A prompt, model, and trigger set up in the dashboard</td><td>Grok Build Automations</td></tr>
+<tr><td>To configure and talk to an agent without writing code</td><td>Grok Bot</td></tr>
+<tr><td>Code around model judgment that your team can version, review, and test</td><td>Agent SDK</td></tr>
+</tbody>
+</table>
+</div>
+<p>This is a developer tool. Beginners can skip it until they have shipped something with the TUI.</p>
+
+<h2 id="computer-use">Computer use (local and cloud)</h2>
+<p>Agents can drive desktop apps and check UI work, on your machine or on cloud VMs.</p>
+<ul>
+  <li><strong>In the cloud:</strong> each cloud agent runs in its own VM with a full desktop. It can start dev servers, open the app in a browser, and click through UI flows to check its changes before opening a pull request. You can take control of the agent’s remote desktop and hand it back at any time.</li>
+  <li><strong>On your own machine:</strong> this runs through Self-Hosted Machines (My Machines for a personal computer, or pools). Start the worker with <code>--computer-use</code>:</li>
+</ul>
+<div class="pre-wrap"><pre><code>cursor-agent worker --computer-use start</code></pre></div>
+<p>Local computer use works on macOS and Linux workers. On macOS, grant the <strong>Cursor Computer Use</strong> helper app <strong>Accessibility</strong> and <strong>Screen Recording</strong> permissions, or clicks and screenshots fail. Linux uses an X11 display and needs desktop packages. Windows workers are <strong>not documented</strong> for computer use. The docs say to use <code>cursor-agent worker</code> here, not <code>grok worker</code>.</p>
+<div class="callout warn"><div class="mark">Safety</div><div>
+<p>Computer use is an explicit opt-in. An agent that can click and type can change anything that desktop session can. Try it first on a spare machine or a cloud agent, not on your main computer.</p>
+</div></div>
+
+<h2 id="ssh-agents">SSH agents</h2>
+<p>The announcement says agents over SSH now keep working, even with your laptop closed. The Agents Window docs list remote SSH hosts as one of the environments it works across.</p>
+<p><strong>Not yet documented:</strong> step-by-step setup for desktop SSH agents, and what “keep working with your laptop closed” requires, were not on the official pages we checked. Check the <a href="https://docs.grok.com/build">Agents Window docs</a> for updates.</p>
+<p>In the terminal, the TUI already works over SSH: install it on the remote machine, then sign in with <code>grok login --device-auth</code> (see <a href="grok-build-install.html#sign-in">Sign in</a>).</p>
+
+<h2 id="plans-needed">Which plan you need</h2>
+<ul>
+  <li><strong>Projects:</strong> Premium and higher, Teams, Enterprise, and legacy paid plans. Not Free, Plus, or the legacy Hobby plan.</li>
+  <li><strong>Apps:</strong> all paid plans with access to cloud agents.</li>
+  <li><strong>Cloud agents and automations:</strong> listed from Premium up on grok.com/pricing.</li>
+</ul>
+<p>Full price list: <a href="grok-build-plans.html">Plans &amp; Pricing</a>.</p>
+
+<h2 id="sources">Sources</h2>
+<p>Checked live on 1 December 2026.</p>
+<ul>
+  <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: Agents Window rewrite, 3x, open beta, Projects, Apps, Agents SDK, computer use, SSH agents.</li>
+  <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Forum announcement</a>: same feature list.</li>
+  <li><a href="https://x.com/build/status/2127470300136964424">@build announcement</a>: “3-10x faster and uses less memory”.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>: environments incl. SSH hosts, open/close commands, Agents-Window-only features.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/agent/projects">Projects</a>: coordinator, creating a Project, multiplayer, plan availability.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/apps">Apps</a>: building, publishing, sharing, availability.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/agent-sdk">Agent SDK</a>: install commands, Node version, when to use it.</li>
+  <li><a href="https://cursor.com/changelog">cursor.com/changelog</a>: Agent SDK (20 Oct 2026) and live Apps (5 Nov 2026) entries.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/capabilities">Cloud agent capabilities</a>: cloud computer use, remote desktop control.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use">Computer use and desktop sharing</a>: worker flag, macOS/Linux, permissions.</li>
+  <li><a href="https://grok.com/pricing">grok.com/pricing</a>: cloud agents and automations from Premium.</li>
+</ul>
+
+<div class="callout tip"><div class="mark">What to do next</div><div>
+<p>Back to the terminal path: <a href="01-getting-started.html"><strong>Getting Started</strong></a>. New in the terminal: <a href="grok-build-tui-whats-new.html">TUI 2.0: What’s New</a>.</p>
+</div></div>
+
+        <div data-pager></div>
+      </article>
+      <footer class="site-footer">
+        <div class="wrap narrow">
+          <div>
+            <h3>Build With Grok</h3>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+          </div>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="00-glossary.html">Glossary</a>
+            <a href="cheatsheet.html">Cheatsheet</a>
+          </div>
+        </div>
+      
+    <div class="wrap footer-legal">
+      <p class="site-disclaimer" data-legal-disclaimer>
+        <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
+        “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
+      </p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="../js/progress-core.js"></script>
+  <script src="../js/search-core.js"></script>
+  <script src="../js/version-core.js"></script>
+  <script src="../js/a11y-perf.js"></script>
+  <script src="../js/curriculum.js"></script>
+  <script>GROK_ACADEMY.mount({ pageId: "gb-desktop" });</script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
