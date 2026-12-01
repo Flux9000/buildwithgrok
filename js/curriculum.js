@@ -827,9 +827,12 @@ window.GROK_ACADEMY._installWalkthroughChrome = function _installWalkthroughChro
       sticky.id = "wt-sticky-spy";
       sticky.className = "wt-sticky-spy";
       sticky.setAttribute("data-walkthrough-spy-sticky", "");
+      // Inserting below the fold (at the first phase) avoids shifting the lesson header after first paint.
+      const firstPhase = document.querySelector("article.prose [data-phase-section]");
       const mainCol = document.querySelector(".main-col");
       const article = document.querySelector("article.prose, .prose");
-      if (mainCol) mainCol.insertBefore(sticky, mainCol.firstChild);
+      if (firstPhase) firstPhase.parentElement.insertBefore(sticky, firstPhase);
+      else if (mainCol) mainCol.insertBefore(sticky, mainCol.firstChild);
       else if (article && article.parentElement) article.parentElement.insertBefore(sticky, article);
       else document.body.appendChild(sticky);
     }

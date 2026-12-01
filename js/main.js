@@ -191,12 +191,18 @@
   // Tables stack into labelled cards on phones (CSS keys off .table-stack + data-label)
   document.querySelectorAll(".table-wrap table").forEach((table) => {
     const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
-    if (!heads.length) return;
+    if (heads.length < 3) return;
     table.querySelectorAll("tbody tr").forEach((tr) => {
       [...tr.children].forEach((cell, i) => {
         if (!cell.hasAttribute("data-label")) cell.setAttribute("data-label", heads[i] || "");
       });
     });
+    // display:block on phones drops native table semantics; keep them explicit
+    table.setAttribute("role", "table");
+    table.querySelectorAll("thead, tbody").forEach((g) => g.setAttribute("role", "rowgroup"));
+    table.querySelectorAll("tr").forEach((tr) => tr.setAttribute("role", "row"));
+    table.querySelectorAll("th").forEach((th) => th.setAttribute("role", "columnheader"));
+    table.querySelectorAll("td").forEach((td) => td.setAttribute("role", "cell"));
     table.classList.add("table-stack");
     table.closest(".table-wrap")?.classList.add("is-stacked");
   });
