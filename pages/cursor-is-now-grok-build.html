@@ -56,8 +56,8 @@
 </nav>
 
 <h2 id="what-happened">What happened</h2>
-<p>On 30 November 2026, SpaceXSI and Cursor’s AI coding products started sharing one name: Grok Build. Cursor becomes the Grok Build desktop app. The Grok Build TUI is its companion terminal product. Official word: “We're unifying the two brands under the Grok Build name and keeping the Cursor logo.”</p>
-<p>Read the <a href="https://grok.com/news/cursor-is-now-grok-build">official news post</a>.</p>
+<p>On 30 November 2026, SpaceXSI and Cursor’s AI coding products started sharing one name: Grok Build. SpaceX completed its acquisition of Cursor in August. Cursor becomes the Grok Build desktop app. The Grok Build TUI is its companion terminal product. Official word: “We're unifying the two brands under the Grok Build name and keeping the Cursor logo.” @build adds that it was rewritten from scratch and is “3-10x faster and uses less memory.”</p>
+<p>Read the <a href="https://grok.com/news/cursor-is-now-grok-build">official news post</a>. Used Cursor before? Follow the <a href="coming-from-cursor.html">Coming from Cursor checklist</a>. Quick answers: <a href="grok-build-faq.html">Grok Build FAQ</a>.</p>
 
 <h2 id="desktop-vs-terminal">Desktop app vs terminal (TUI)</h2>
 <p>Grok Build is now two installable surfaces. They install separately, and you can use both on the same projects.</p>
@@ -100,7 +100,7 @@
 <div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/install.sh | bash</code></pre></div>
 <p>Windows PowerShell:</p>
 <div class="pre-wrap"><pre><code>irm https://x.ai/cli/install.ps1 | iex</code></pre></div>
-<p>Then <code>cd</code> into your project and type <code>grok</code>. Update later with <code>grok update</code>. Full install walkthrough: <a href="01-getting-started.html">Getting Started</a>.</p>
+<p>Then <code>cd</code> into your project and type <code>grok</code>. Update later with <code>grok update</code>. Full install walkthrough: <a href="01-getting-started.html">Getting Started</a>. Not sure which to install, or want the desktop app? See <a href="grok-build-install.html">Desktop or Terminal? Install Grok Build</a>.</p>
 
 <h2 id="desktop-new">What’s new in the desktop app</h2>
 <ul>
@@ -112,6 +112,7 @@
   <li><strong>Computer use.</strong> Agents can drive desktop apps and check UI work, on your machine or on cloud VMs.</li>
   <li><strong>SSH agents.</strong> Agents over SSH now keep working, even with your laptop closed.</li>
 </ul>
+<p>Beginner tour of each feature, with plan requirements: <a href="grok-build-desktop-features.html">Desktop App Features</a>.</p>
 
 <h2 id="tui-new">What’s new in the TUI</h2>
 <ul>
@@ -124,7 +125,7 @@
 </ul>
 
 <div class="callout tip"><div class="mark">Grok Build 2.0 rollout</div><div>
-<p>Grok Build 2.0 prints a version that starts with <code>2.</code>. If yours starts with <code>1.</code>, open Grok once, then run <code>grok update</code>. If it still starts with <code>1.</code> after that, 2.0 has not reached you yet. The first time you start 2.0, it may ask you to sign in again; your <code>~/.grok</code> config and <code>/resume</code> sessions carry over.</p>
+<p>Most features above need the new Grok Build CLI (2.0). Check with <code>grok --version</code>: a version that starts with <code>2.</code> means you have it. To switch, run <code>grok update --channel unified</code> (legacy Grok CLI) or <code>cursor-agent update --channel grok</code> (legacy Cursor CLI). Steps and how to go back: <a href="grok-build-install.html#tui-2">Get the 2.0 TUI</a>. Feature by feature: <a href="grok-build-tui-whats-new.html">What’s New in the TUI (2.0)</a>.</p>
 </div></div>
 
 <h2 id="brand-family">Brand family</h2>
@@ -146,6 +147,7 @@
 <div class="callout warn"><div class="mark">From 7 December 2026</div><div>
 <p>Starting December 7, tag <strong>@Build</strong> instead of @Cursor in Slack, GitHub, Linear, Jira, and other apps. Command-line and API automations calling <code>agent</code> keep working as written.</p>
 </div></div>
+<p>What each app’s docs say about the rename: <a href="coming-from-cursor.html#build-mention">Coming from Cursor → @Build</a>.</p>
 
 <h2 id="plans">Plans</h2>
 <p>Personal plan names and prices as listed on <a href="https://grok.com/pricing">grok.com/pricing</a> on 30 Nov 2026. Prices can change—check that page for what you will pay today.</p>
@@ -163,18 +165,19 @@
 </tbody>
 </table>
 </div>
+<p>Yearly prices, Teams seats, third-party model billing, and legacy Cursor plans: <a href="grok-build-plans.html">Plans &amp; Pricing</a>.</p>
 
 <h2 id="stays-the-same">What stays the same</h2>
 <ul>
   <li><strong>IDE.</strong> The core app experience is unchanged: the IDE still works as it did before.</li>
   <li><strong>Sessions.</strong> Your agent sessions keep working.</li>
   <li><strong>Third-party models.</strong> They still work as they did before.</li>
-  <li><strong>Your <code>~/.grok</code> config.</strong> Grok Build 2.0 reads the same <code>~/.grok/config.toml</code>, MCP servers, skills, hooks, and <code>AGENTS.md</code> files.</li>
-  <li><strong><code>/resume</code>.</strong> Still opens your earlier sessions.</li>
+  <li><strong>CLI and API automations.</strong> Scripts that call <code>agent</code> keep working as written.</li>
+  <li><strong>Going back is safe.</strong> If you return from 2.0 to a legacy CLI, your settings, sessions, and sign-ins stay on disk.</li>
 </ul>
 
 <h2 id="sources">Sources</h2>
-<p>Facts on this page come from these official pages (30 Nov 2026):</p>
+<p>Facts on this page come from these official pages (checked 30 Nov and again 1 Dec 2026):</p>
 <ul>
   <li><a href="https://grok.com/news/cursor-is-now-grok-build">grok.com/news/cursor-is-now-grok-build</a></li>
   <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">forum.cursor.com — Cursor is now Grok Build</a></li>
@@ -195,6 +198,7 @@
   <li><a href="https://grok.com/pricing">grok.com/pricing</a></li>
   <li><a href="https://grok.com/product/build">grok.com/product/build</a></li>
   <li><a href="https://apps.apple.com/app/id6767085653">Grok Build for iOS (App Store)</a></li>
+  <li><a href="https://grok.com/product/build/changelog">Grok Build release notes</a></li>
 </ul>
 
 <div class="callout tip"><div class="mark">What to do next</div><div>
