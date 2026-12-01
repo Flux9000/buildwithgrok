@@ -28,7 +28,7 @@
       color: #f4f5f8;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20261201a" />
+<link rel="stylesheet" href="../css/style.css?v=20261201b" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -56,11 +56,10 @@
 <p>Permission mode, allow/deny rules, and the OS sandbox are <strong>three different layers</strong>. Mix them up and you get either false safety or constant popups. Learn them as a stack.</p>
 </div></div>
 
-<figure class="figure square" style="max-width:320px;margin-inline:auto"><img src="../assets/safety-shields.jpg" alt="" /><figcaption>Three layers of protection—mode, rules, sandbox.</figcaption></figure>
+<figure class="figure square" style="max-width:320px;margin-inline:auto"><img width="840" height="840" decoding="async" src="../assets/safety-shields.jpg" alt="" /><figcaption>Three layers of protection—mode, rules, sandbox.</figcaption></figure>
 <h2 id="layers">Three safety layers (memorize this)</h2>
 <div class="card-grid cols-3">
   <article class="card"><div class="icon">1</div><h3>Permission mode</h3><p>How often Grok <em>asks you</em> before tools run (Ask / Auto / Always-approve).</p></article>
-      </main>
   <article class="card"><div class="icon violet">2</div><h3>Allow / deny rules</h3><p>Hard policy: some tools or patterns never run (deny always wins).</p></article>
   <article class="card"><div class="icon amber">3</div><h3>Sandbox</h3><p>Extra OS limits on read/write/network—even after you say yes to a tool.</p></article>
 </div>
@@ -140,6 +139,7 @@ grok --sandbox strict      <span class="comment"># untrusted code; tighter reads
 
         <div data-pager></div>
       </article>
+      </main>
       <footer class="site-footer">
         <div class="wrap narrow">
           <div>
