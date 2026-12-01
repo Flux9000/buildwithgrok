@@ -24,11 +24,11 @@
       const style = document.createElement("style");
       style.id = "academy-theme-fallback";
       style.textContent = `
-        html, body { background:#070a12 !important; color:#f4f7fc !important; }
-        a { color:#22d3ee !important; }
-        .site-nav, [data-topnav] { background:#0d111c !important; color:#e8eef9 !important; }
-        .card, .track-card, .callout, .on-this-page { background:#121828 !important; border:1px solid rgba(148,163,184,.15) !important; }
-        pre, code { background:#0a0e18 !important; color:#cbd5e1 !important; }
+        html, body { background:#0a0b0d !important; color:#f1f2f4 !important; }
+        a { color:#e9c48f !important; }
+        .site-nav, [data-topnav] { background:#111317 !important; color:#eceef1 !important; }
+        .card, .track-card, .callout, .on-this-page { background:#15171c !important; border:1px solid rgba(255,255,255,.12) !important; }
+        pre, code { background:#0d0f12 !important; color:#d9dce1 !important; }
       `;
       document.head.appendChild(style);
     } catch {
@@ -285,6 +285,62 @@
     preTimer = setTimeout(markScrollablePre, 200);
   });
   bindNav();
+
+  // Dev-only palette switcher: appears after visiting any page with ?palette=<name>
+  // (the head boot script applies it before paint); ?palette=reset clears it.
+  function installPaletteSwitcher() {
+    const root = document.documentElement;
+    if (!root.hasAttribute("data-palette-dev") || document.querySelector(".palette-dev")) return;
+    const palettes = [
+      ["ember", "Ember"],
+      ["signal", "Signal"],
+      ["ink", "Ink"],
+    ];
+    const syncTheme = () => {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const theme = getComputedStyle(root).getPropertyValue("--theme").trim();
+      if (meta && theme) meta.setAttribute("content", theme);
+    };
+    const bar = document.createElement("div");
+    bar.className = "palette-dev no-print";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Preview palette (dev only)");
+    bar.innerHTML =
+      `<span class="palette-dev-label" aria-hidden="true">Palette</span>` +
+      palettes
+        .map(([id, name]) => `<button type="button" data-palette-pick="${id}"><span class="palette-dev-swatch" aria-hidden="true"></span>${name}</button>`)
+        .join("") +
+      `<button type="button" data-palette-pick="reset" aria-label="Exit palette preview">×</button>`;
+    const sync = () => {
+      const current = root.getAttribute("data-palette");
+      bar.querySelectorAll("[data-palette-pick]").forEach((b) => {
+        if (b.dataset.palettePick !== "reset") b.setAttribute("aria-pressed", String(b.dataset.palettePick === current));
+      });
+      syncTheme();
+    };
+    bar.addEventListener("click", (e) => {
+      const btn = e.target instanceof Element ? e.target.closest("[data-palette-pick]") : null;
+      if (!btn) return;
+      const pick = btn.dataset.palettePick;
+      const url = new URL(location.href);
+      url.searchParams.set("palette", pick);
+      if (pick === "reset") {
+        location.replace(url);
+        return;
+      }
+      try {
+        sessionStorage.setItem("bwg-palette", pick);
+      } catch {
+        /* private mode: attribute still applies for this page */
+      }
+      root.setAttribute("data-palette", pick);
+      history.replaceState(null, "", url);
+      sync();
+    });
+    document.body.appendChild(bar);
+    sync();
+  }
+  installPaletteSwitcher();
 
   // A11y + perf (also installed from curriculum.mount; safe to re-run)
   if (globalThis.GROK_A11Y_PERF && typeof GROK_A11Y_PERF.installA11yPerf === "function") {
