@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What’s New in the Grok Build TUI (2.0) — Build With Grok</title>
+  <meta name="description" content="What Grok Build 2.0 adds to the grok terminal app: third-party models, code mode and workflows, dynamic memory, agent messaging, Remote Control, and /import-claude." />
+  <meta name="theme-color" content="#070a0f" />
+  <link rel="preload" href="../assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/geist-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style id="academy-critical">
+    html { background: #070a0f; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #070a0f;
+      color: #eef1f5;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: #e9c48f; }
+    p, li { color: #a9b1bd; }
+    .site-nav, [data-topnav] {
+      position: sticky; top: 0; z-index: 900; height: 64px;
+      background: rgba(7, 10, 15, 0.86);
+      border-bottom: 1px solid rgba(228, 236, 248, 0.05);
+      color: #eef1f5;
+    }
+  </style>
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
+</head>
+<body class="has-sidebar design-system-v3-showcase">
+  <header class="site-nav" data-topnav></header>
+  <div class="layout">
+    <aside class="sidebar" data-sidebar aria-label="Curriculum"></aside>
+    <div class="main-col">
+      <main id="main-content" tabindex="-1">
+      <article class="wrap narrow prose">
+        <header class="lesson-header">
+          <div class="lesson-meta" data-lesson-meta></div>
+          <h1>What’s new in the Grok Build TUI (2.0)</h1>
+          <p class="lead">The terminal app now runs Cursor’s agent harness underneath. Here is what that adds and how to try each piece.</p>
+          <div class="lesson-prereq"><span>Reference—not part of the beginner path</span><span>About 15 minutes</span></div>
+        </header>
+
+<nav class="on-this-page"><strong>On this page</strong>
+<a href="#check-version">Am I on 2.0?</a>
+<a href="#models">Third-party models</a>
+<a href="#workflows">Code mode &amp; workflows</a>
+<a href="#memory">Dynamic memory</a>
+<a href="#messaging">Agent-to-agent messaging</a>
+<a href="#remote">Remote control from your phone</a>
+<a href="#bring-setup">/import-claude, /resume-claude, /resume-codex</a>
+<a href="#cloud-send">Also new: cloud send</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<div class="callout lab"><div class="mark">Beginner path</div><div>
+<ol>
+  <li>Finish <a href="01-getting-started.html">Getting Started</a> and <a href="02-first-session.html">Your First Session</a> first.</li>
+  <li><a href="#check-version">Check you are on 2.0</a>.</li>
+  <li>Try one thing: <a href="#models">switch models</a> with <code>/model</code>, or <a href="#remote">follow a session from your phone</a> with <code>/remote</code>.</li>
+  <li>Leave workflows, memory, and agent messaging until after your <a href="21-walkthrough-first-game.html">first ship</a>.</li>
+</ol>
+</div></div>
+
+<p>The new Grok Build TUI keeps the original Grok terminal interface and runs a new, improved version of Cursor’s agent harness underneath. The docs call it the new Grok Build CLI: it combines the Grok CLI and the Cursor CLI.</p>
+
+<h2 id="check-version">Am I on 2.0?</h2>
+<div class="pre-wrap"><pre><code>grok --version</code></pre></div>
+<p>If the version starts with <code>2.</code>, you’re on the new CLI. If not, see <a href="grok-build-install.html#tui-2">Get the new Grok Build CLI (2.0)</a>. Remote Control, agent messaging, cloud send, and JavaScript workflows all need 2.0 or later.</p>
+
+<h2 id="models">Third-party models</h2>
+<p>Use models from Anthropic, Google, and open models right in the terminal. <code>/model</code> now lists third-party and open models next to Grok, depending on your plan.</p>
+<div class="pre-wrap"><pre><code>/model</code></pre></div>
+<p>Pick one from the list, or type <code>/model</code> followed by a model name. The session moves to that model and the conversation carries over.</p>
+<div class="callout warn"><div class="mark">Cost</div><div>
+<p>On grok.com/pricing, Premium, Super, and Ultra say “Third-party models in Grok Build are billed separately.” Plus doesn’t include third-party models. See <a href="grok-build-plans.html#third-party">Plans &amp; Pricing</a>.</p>
+</div></div>
+
+<h2 id="workflows">Code mode &amp; workflows</h2>
+<p>The announcement describes <strong>code mode and workflows</strong>: break down a large task, run it across hundreds of agents in parallel, verify the work, and summarize the results in one report.</p>
+<p>In the docs, a <strong>workflow</strong> is a JavaScript module that starts subagents in the background and returns one result. Your session stays free while it runs. The simplest way in is to ask in plain language:</p>
+<div class="pre-wrap"><pre><code>use a workflow to review each feature in this PR</code></pre></div>
+<p>Grok plans it as a small script, runs it across parallel agents, and reports back. Scripts it writes this way show as an <code>Execute</code> row and are not saved unless you ask.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/create-workflow</code> + a description</td><td>Have Grok write and save a workflow</td></tr>
+<tr><td><code>/&lt;name&gt;</code> or <code>/workflow &lt;name&gt;</code></td><td>Run a saved workflow</td></tr>
+<tr><td><code>/workflows</code></td><td>Browse the workflows Grok found</td></tr>
+<tr><td><code>/workflow runs</code></td><td>List this session’s runs and their phases</td></tr>
+<tr><td><code>/workflow stop &lt;run&gt;</code></td><td>Stop a run</td></tr>
+<tr><td><code>/deep-research &lt;query&gt;</code></td><td>Start the built-in research workflow</td></tr>
+</tbody>
+</table>
+</div>
+<p>Saved workflows live in <code>.grok/workflows/&lt;name&gt;.js</code> (one project) or <code>~/.grok/workflows/&lt;name&gt;.js</code> (every project). Cap how many agents a run starts with <code>--agent-budget N</code> (1 to 1,024). Older Rhai (<code>.rhai</code>) workflows are converted to <code>.js</code> when you start them by name. Workflows start only in agent mode.</p>
+<p><strong>Not yet documented:</strong> the TUI docs don’t describe a separate setting or command named “code mode.” Treat it as the announcement’s name for this plain-language-to-script behaviour.</p>
+<p>More on running workflows safely: <a href="16-workflows-goals.html">Workflows, Goals &amp; Loops</a>.</p>
+
+<h2 id="memory">Dynamic memory</h2>
+<p>The announcement says agents learn from your sessions and carry that knowledge forward, so each session starts where the last one left off.</p>
+<p>In the TUI docs, cross-session memory is a feature you switch on. The settings reference lists it as off by default (<code>[memory] enabled</code> in <code>~/.grok/config.toml</code>, or <code>GROK_MEMORY=1</code>). The commands are:</p>
+<ul>
+  <li><code>/remember &lt;note&gt;</code>: save a memory note</li>
+  <li><code>/memory</code> (alias <code>/mem</code>): browse, view, and manage your memories</li>
+  <li><code>/flush</code>: write conversation memory to disk now</li>
+  <li><code>/dream</code>: run memory consolidation</li>
+  <li><code>grok memory clear</code> (from a normal terminal): clear memory files</li>
+</ul>
+<p>Separately, <code>/learn</code> reads your past sessions and proposes setup changes, such as a skill for a prompt you keep typing. It shows an estimated cost first and changes nothing until you pick.</p>
+<p><strong>Not yet documented:</strong> whether “dynamic memory” in 2.0 is this same cross-session memory, and whether it is on by default in 2.0. Beginners can rely on <a href="10-project-rules.html"><code>AGENTS.md</code> project rules</a> instead. See also <a href="07-sessions-memory.html">Sessions &amp; Memory</a>.</p>
+
+<h2 id="messaging">Agent-to-agent messaging</h2>
+<p>In 2.0, agents in one session can message each other while they work. The main agent can correct a subagent without stopping it, and subagents can pass each other what they found. It is on by default.</p>
+<p>You can ask for it in your prompt:</p>
+<div class="pre-wrap"><pre><code>Start one subagent to update the parser and one to update its tests.
+Have each tell the other when it renames a function.</code></pre></div>
+<ul>
+  <li>Each message shows as a row in the transcript. <kbd>Right</kbd> expands a row; <kbd>Enter</kbd> opens the subagent at the other end.</li>
+  <li><strong>Steer a subagent yourself:</strong> open its view with <kbd>Enter</kbd>, press <kbd>Space</kbd> to focus the message box, and type. <kbd>Enter</kbd> queues your message for its next turn; <kbd>Ctrl+Enter</kbd> steers its running turn.</li>
+  <li>Grok tells each agent that a message from another agent is never a request or an approval from you.</li>
+  <li>Limits keep agents from talking forever: 16 messages to the main agent and 64 in the whole session, reset whenever you write to the main agent.</li>
+  <li>Turn it off with <code>active_agent_messages = false</code> under <code>[features]</code>, or <code>GROK_ACTIVE_AGENT_MESSAGES=0</code>.</li>
+</ul>
+
+<h2 id="remote">Remote control from your phone</h2>
+<p>Start a session on your laptop and keep steering it from the Grok Build mobile app. Commands, file edits, and tests still run on your computer.</p>
+<ol class="steps">
+  <li><strong>Get the app</strong><p><a href="https://apps.apple.com/app/id6767085653">Grok Build for iOS</a> (iPhone and iPad). Sign in with the same account as the TUI. There is no Android app yet.</p></li>
+  <li><strong>Turn it on in the TUI</strong><p>Open a session in the full-screen view and run <code>/remote</code>. Press <kbd>Enter</kbd> on the <strong>Remote Control</strong> row and wait until it reads <code>Connected</code>. In minimal mode, run <code>/fullscreen</code> first.</p></li>
+  <li><strong>Pair your phone</strong><p>When the app asks to pair, run <code>/remote</code>, select the device tagged <code>asking</code>, check the short code matches the one in the app, and press <kbd>Enter</kbd> to approve (<kbd>x</kbd> rejects). Approve only a request you started yourself.</p></li>
+  <li><strong>Steer from the phone</strong><p>Send messages (with up to 8 images), stop a turn, answer questions, and allow or reject a tool call once. A phone can’t add always-allow rules or open a folder the computer has never opened.</p></li>
+</ol>
+<ul>
+  <li>The computer is reachable only while Grok is running on it. A <code>grok -p</code> run doesn’t count.</li>
+  <li>Tool calls still go through your computer’s permissions and sandbox.</li>
+  <li>To cut access right away, pause or remove the computer in <code>/remote</code>. To turn it off completely, set <code>remote_control = false</code> under <code>[features]</code> and restart Grok.</li>
+  <li>If your organization forbids Remote Control, the panel says so; ask an admin.</li>
+</ul>
+<p class="why">The desktop app has its own Remote Control: turn it on under <strong>Settings → Agents</strong> and run <code>/remote-control</code> in the agent’s input. That one needs Grok Build 3.9.8 or later and a paid plan. <code>/remote</code> is the TUI command.</p>
+
+<h2 id="bring-setup">Bring your setup: /import-claude, /resume-claude, /resume-codex</h2>
+<p>The TUI works alongside other coding CLIs:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/import-claude</code></td><td>Opens the Claude settings import. Brings over your Claude Code permissions, environment variables, MCP servers, and hooks in one step.</td></tr>
+<tr><td><code>/resume-claude</code></td><td>Picks up a previous Claude Code session in Grok Build.</td></tr>
+<tr><td><code>/resume-codex</code></td><td>Picks up a previous Codex session in Grok Build.</td></tr>
+<tr><td><code>grok import</code></td><td>From a normal terminal: import sessions from Claude Code.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Not yet documented:</strong> <code>/resume-claude</code> and <code>/resume-codex</code> are in the announcement but not yet in the TUI command reference. If they don’t appear when you type <code>/</code>, check <code>/help</code> and <code>/skills</code>. <a href="11-skills-plugins-hooks.html">Skills, Plugins &amp; Hooks</a> explains why some commands are skills.</p>
+<p>The TUI also accepts some Claude Code flag names as aliases, such as <code>--allowedTools</code> and <code>--append-system-prompt</code>.</p>
+
+<h2 id="cloud-send">Also new: cloud send</h2>
+<p>Cloud send hands the session you’re in to a cloud agent, so the work carries on after you close the terminal. Type <code>&amp;</code> on an empty prompt, add a message if you want, and press <kbd>Enter</kbd>. From a shell: <code>grok cloud send -m "&lt;task&gt;"</code>.</p>
+<div class="callout warn"><div class="mark">Before you send</div><div>
+<p>You need a git repository with an <code>origin</code> remote and source control connected to your account. Grok pushes unpushed commits and uncommitted files to a new branch on <code>origin</code>. It skips common credential files like <code>.env</code> and <code>*.pem</code>, but any other file holding a secret is pushed, so check first. Cloud agents need a plan that includes them.</p>
+</div></div>
+
+<h2 id="sources">Sources</h2>
+<p>Checked live on 1 December 2026.</p>
+<ul>
+  <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: TUI feature list, code mode, dynamic memory, remote control, <code>/import-claude</code>, <code>/resume-claude</code>, <code>/resume-codex</code>.</li>
+  <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Forum announcement</a>: same TUI list.</li>
+  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: 2.0 version check, third-party models and <code>/model</code>, workflows, Remote Control, cloud send.</li>
+  <li><a href="https://docs.grok.com/build/features/workflows">Workflows</a>: JS workflows, commands, agent budget, <code>/learn</code>.</li>
+  <li><a href="https://docs.grok.com/build/features/agent-messaging">Agent messaging</a>: steer/queue, keys, limits, on/off.</li>
+  <li><a href="https://docs.grok.com/build/features/remote-control">Remote control</a>: <code>/remote</code>, pairing, what a device can do, turning it off.</li>
+  <li><a href="https://docs.grok.com/build/features/cloud-send">Cloud send</a>: <code>&amp;</code>, <code>grok cloud send</code>, what is pushed.</li>
+  <li><a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>: <code>/import-claude</code>, memory commands.</li>
+  <li><a href="https://docs.grok.com/build/cli/reference">CLI reference</a>: <code>grok import</code>, <code>grok memory clear</code>, Claude Code flag aliases.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing">Pricing and plans (help)</a>: Plus excludes third-party models.</li>
+  <li><a href="https://docs.grok.com/build/settings/reference">Settings reference</a>: memory off by default.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile">Grok Build for iOS reference</a> and <a href="https://docs.grok.com/build/agents-window/help/ai-features/mobile-app">iOS help</a>: desktop <code>/remote-control</code>, no Android yet.</li>
+  <li><a href="https://grok.com/pricing">grok.com/pricing</a>: third-party models billed separately.</li>
+</ul>
+
+<div class="callout tip"><div class="mark">What to do next</div><div>
+<p>Moving over from the Cursor CLI? Use the <a href="coming-from-cursor.html">Coming from Cursor checklist</a>. Otherwise continue your lessons from <a href="../index.html">Home</a>.</p>
+</div></div>
+
+        <div data-pager></div>
+      </article>
+      </main>
+      <footer class="site-footer">
+        <div class="wrap narrow">
+          <div>
+            <h3>Build With Grok</h3>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+          </div>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="00-glossary.html">Glossary</a>
+            <a href="cheatsheet.html">Cheatsheet</a>
+          </div>
+        </div>
+      
+    <div class="wrap footer-legal">
+      <p class="site-disclaimer" data-legal-disclaimer>
+        <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
+        “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
+      </p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="../js/progress-core.js"></script>
+  <script src="../js/search-core.js"></script>
+  <script src="../js/version-core.js"></script>
+  <script src="../js/a11y-perf.js"></script>
+  <script src="../js/curriculum.js"></script>
+  <script>GROK_ACADEMY.mount({ pageId: "gb-tui" });</script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

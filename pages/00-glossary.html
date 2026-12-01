@@ -28,7 +28,7 @@
       color: #eef1f5;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20261201f" />
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -53,6 +53,7 @@
 <a href="#grok-words">Grok Build words</a>
 <a href="#dev-words">Software project words</a>
 <a href="#safety-words">Safety words</a>
+<a href="#sources">Sources</a>
 </nav>
 
 <h2 id="basics">Computer basics we will use</h2>
@@ -85,12 +86,26 @@
   <dd>AI teammates for general knowledge work. A different product in the Grok family.</dd>
   <dt>Grok Origin</dt>
   <dd>An agent-first code repository in the Grok family.</dd>
+  <dt>Grok API</dt>
+  <dd>The Grok family’s products for voice, image, and more.</dd>
+  <dt>The X Subscription</dt>
+  <dd>One subscription for Grok, Grok Build, and X, with plans from Free to Ultra. Older Cursor subscriptions are “legacy plans” and keep working. See <a href="grok-build-plans.html">Plans &amp; Pricing</a>.</dd>
+  <dt>Grok Build 2.0 (the new Grok Build CLI)</dt>
+  <dd>The current TUI. It keeps the Grok terminal interface and runs a new, improved version of Cursor’s agent harness underneath. <code>grok --version</code> starts with <code>2.</code>. See <a href="grok-build-tui-whats-new.html">What’s New in the TUI (2.0)</a>.</dd>
   <dt>Projects</dt>
   <dd>A shared multiplayer workspace in the Grok Build desktop app. A team works with agents on a larger body of work (a feature, a migration, or a full app) in one shared space.</dd>
   <dt>Apps</dt>
   <dd>A hosted web app with a URL, built and published by a cloud agent in Grok Build.</dd>
+  <dt>Cloud agent</dt>
+  <dd>An agent that runs in an isolated virtual machine in the cloud, with your repos and tools set up, instead of on your own computer. Needs a plan that includes cloud agents.</dd>
+  <dt>Cloud send</dt>
+  <dd>In the 2.0 TUI, hands your current session to a cloud agent so the work carries on after you close the terminal. Type <code>&amp;</code> on an empty prompt.</dd>
+  <dt>Agents SDK</dt>
+  <dd>A toolkit for building your own agents and apps on the same harness that powers Grok Build.</dd>
+  <dt>Computer use</dt>
+  <dd>Agents driving desktop apps and checking UI work, on your machine or on cloud machines. See <a href="grok-build-desktop-features.html#computer-use">Desktop App Features</a>.</dd>
   <dt>Remote Control</dt>
-  <dd>Start a Grok Build TUI session on your computer and keep steering it from another device, such as Grok Build for iOS. Turn it on with <code>/remote</code>.</dd>
+  <dd>Start a Grok Build TUI session on your computer and keep steering it from another device, such as Grok Build for iOS. Needs Grok Build 2.0. Turn it on with <code>/remote</code>.</dd>
   <dt>@Build</dt>
   <dd>The mention to use in Slack, GitHub, Linear, Jira, and other apps starting 7 December 2026, in place of @Cursor. Command-line and API automations that call <code>agent</code> keep working as written.</dd>
   <dt>Agent</dt>
@@ -145,6 +160,15 @@
   <dd>Secrets that prove who you are. Treat them like passwords. Never paste them into public chat or commit them to Git.</dd>
 </dl>
 
+<h2 id="sources">Sources</h2>
+<p>Grok Build terms on this page come from these official pages, checked 1 December 2026:</p>
+<ul>
+  <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: brand family, Agents Window, Projects, Apps, Agents SDK, computer use, @Build.</li>
+  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: Grok Build 2.0, Remote Control, cloud send.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>: what a cloud agent is.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing">Pricing and plans (help)</a>: The X Subscription and legacy plans.</li>
+</ul>
+
 <div class="callout lab"><div class="mark">Ready?</div><div>
 <p>You do not need to know every word yet. Continue to <a href="01-getting-started.html"><strong>Getting Started</strong></a>—we will open the terminal and install Grok step by step.</p>
 </div></div>
@@ -173,7 +197,7 @@
     <div class="wrap footer-legal">
       <p class="site-disclaimer" data-legal-disclaimer>
         <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
-        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXAI.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
         “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
       </p>
     </div>

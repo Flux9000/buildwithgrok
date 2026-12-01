@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grok Build FAQ — Build With Grok</title>
+  <meta name="description" content="Short answers to common Grok Build questions after the Cursor rebrand: what changed, desktop vs TUI, plans, switching, and what is not yet documented." />
+  <meta name="theme-color" content="#070a0f" />
+  <link rel="preload" href="../assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/geist-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style id="academy-critical">
+    html { background: #070a0f; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #070a0f;
+      color: #eef1f5;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: #e9c48f; }
+    p, li { color: #a9b1bd; }
+    .site-nav, [data-topnav] {
+      position: sticky; top: 0; z-index: 900; height: 64px;
+      background: rgba(7, 10, 15, 0.86);
+      border-bottom: 1px solid rgba(228, 236, 248, 0.05);
+      color: #eef1f5;
+    }
+  </style>
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
+</head>
+<body class="has-sidebar design-system-v3-showcase">
+  <header class="site-nav" data-topnav></header>
+  <div class="layout">
+    <aside class="sidebar" data-sidebar aria-label="Curriculum"></aside>
+    <div class="main-col">
+      <main id="main-content" tabindex="-1">
+      <article class="wrap narrow prose">
+        <header class="lesson-header">
+          <div class="lesson-meta" data-lesson-meta></div>
+          <h1>Grok Build FAQ</h1>
+          <p class="lead">Short answers to common questions after the Cursor rebrand, each linked to an official source.</p>
+          <div class="lesson-prereq"><span>Reference—not part of the beginner path</span><span>About 8 minutes</span></div>
+        </header>
+
+<nav class="on-this-page"><strong>On this page</strong>
+<a href="#basics">The basics</a>
+<a href="#apps">Desktop, terminal, and mobile</a>
+<a href="#money">Plans and billing</a>
+<a href="#switching">Switching from other tools</a>
+<a href="#not-documented">Not yet documented</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<div class="callout lab"><div class="mark">Beginner path</div><div>
+<p>Skim the questions in bold. Each answer is short and links to the full page. If your question isn’t here, check <a href="#not-documented">Not yet documented</a> before you go looking.</p>
+</div></div>
+
+<h2 id="basics">The basics</h2>
+
+<h3>Is Cursor going away?</h3>
+<p>The Cursor app is now the <strong>Grok Build desktop app</strong>, and it keeps the Cursor logo. The IDE, your agent sessions, cloud agents, and third-party models all work as before. <a href="cursor-is-now-grok-build.html">Read the overview</a>.</p>
+
+<h3>Do I have to do anything today?</h3>
+<p>No. Starting 7 December 2026, switch @Cursor mentions to @Build in Slack, GitHub, Linear, Jira, and other apps. Legacy Cursor plans keep working unless you change or cancel. <a href="coming-from-cursor.html#checklist">Migration checklist</a>.</p>
+
+<h3>Will my scripts and automations break?</h3>
+<p>Command-line and API automations that call <code>agent</code> keep working as written.</p>
+
+<h3>Is it really faster?</h3>
+<p>The official claims: @build says it was rewritten from scratch and is 3–10x faster with less memory. The announcement says the new Agents Window is 3x more responsive and no longer runs on VS Code internals.</p>
+
+<h3>What are Grok, Grok Bot, Grok API, and Grok Origin?</h3>
+<p>The brand family, in the announcement’s words: <strong>Grok</strong> is the general chat assistant, <strong>Grok Build</strong> is the coding app for developers and enterprise teams, <strong>Grok Bot</strong> is AI teammates for general knowledge work, <strong>Grok API</strong> covers products for voice, image, and more, and <strong>Grok Origin</strong> is an agent-first code repository. <a href="cursor-is-now-grok-build.html#brand-family">More on the brand family</a>.</p>
+
+<h3>Is Build With Grok an official site?</h3>
+<p>No. Build With Grok is an independent learning site. It isn’t affiliated with, endorsed by, or an official product of Grok, xAI, or SpaceXSI. Every page lists the official sources it is based on. When this site and the official docs disagree, trust <a href="https://docs.grok.com/build">docs.grok.com/build</a>.</p>
+
+<h2 id="apps">Desktop, terminal, and mobile</h2>
+
+<h3>Should I use the desktop app or the TUI?</h3>
+<p>Use the desktop app if you want an editor, the Agents Window, and Projects. Use the TUI if you like working in a terminal or over SSH. Both use the same account. <a href="grok-build-install.html#which">How to choose and install</a>.</p>
+
+<h3>What is the Agents Window?</h3>
+<p>An agent-first view inside the desktop app, rewritten from scratch and now in open beta. Open it from the command palette with <strong>Open Agents Window</strong>. <a href="grok-build-desktop-features.html#agents-window">Agents Window guide</a>.</p>
+
+<h3>How do I get the new 2.0 TUI?</h3>
+<p>Run <code>grok update --channel unified</code>, or <code>cursor-agent update --channel grok</code> if you used the Cursor CLI. Then check that <code>grok --version</code> starts with <code>2.</code>. <a href="grok-build-install.html#tui-2">Step by step</a>.</p>
+
+<h3>Can I control the TUI from my phone?</h3>
+<p>Yes, with Grok Build 2.0 and the Grok Build iOS app. Run <code>/remote</code> in the TUI, turn on Remote Control, then approve the pairing request from your phone. <a href="grok-build-tui-whats-new.html#remote">Remote Control</a>.</p>
+
+<h3>Is there an Android app?</h3>
+<p>Not yet. The Grok Build mobile app is for iOS and iPadOS 26 or later. The docs say Android is planned, with no release date.</p>
+
+<h2 id="money">Plans and billing</h2>
+
+<h3>Is Grok Build free?</h3>
+<p>The Free plan ($0) includes limited Grok Build agent requests. Paid plans start at Plus ($8/month). <a href="grok-build-plans.html">Plans &amp; pricing</a>.</p>
+
+<h3>Can I still use third-party models?</h3>
+<p>Yes, on Premium and higher, billed separately at API list price from prepaid credit. Plus doesn’t include them. <a href="grok-build-plans.html#third-party">Third-party models</a>.</p>
+
+<h3>Do I have to switch my Cursor subscription?</h3>
+<p>No. Switching to the X Subscription is optional. If you do switch, it’s permanent. <a href="coming-from-cursor.html#billing">Billing steps</a>.</p>
+
+<h2 id="switching">Switching from other tools</h2>
+
+<h3>I use Claude Code or Codex. Can I bring my setup?</h3>
+<p>In the 2.0 TUI, <code>/import-claude</code> imports Claude Code permissions, environment variables, MCP servers, and hooks. The announcement also lists <code>/resume-claude</code> and <code>/resume-codex</code> for continuing earlier sessions, but they aren’t in the command reference yet. <a href="grok-build-tui-whats-new.html#bring-setup">Bring your setup</a>.</p>
+
+<h3>What happens to the Cursor forum?</h3>
+<p>Your posts and history stay. Names, categories, and links may shift.</p>
+
+<h3>Where are the docs and changelog now?</h3>
+<p>Docs: <a href="https://docs.grok.com/build">docs.grok.com/build</a> (cursor.com/docs redirects there). Release notes: <a href="https://grok.com/product/build/changelog">grok.com/product/build/changelog</a>. <a href="coming-from-cursor.html#links">Links that moved</a>.</p>
+
+<h2 id="not-documented">Not yet documented</h2>
+<p>These came up while writing this site, but no official page answered them on 1 December 2026. This site leaves them out rather than guess.</p>
+<ul class="clean-list">
+  <li>How GitHub’s @Cursor-to-@Build rename works in detail (Slack, Linear, and Jira are documented).</li>
+  <li>A Windows installer for the 2.0 TUI. The 2.0 installer is documented for macOS and Linux.</li>
+  <li>Computer use on Windows workers.</li>
+  <li>Whether the grok.com download page’s TUI installer differs from the x.ai one.</li>
+  <li>When the Agents Window beta reaches everyone. The announcement says broader rollout comes in the coming weeks.</li>
+  <li>A new grok.com address for cloud agents on the web.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<p>Checked live on 1 December 2026.</p>
+<ul>
+  <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: desktop app, brand family, Agents Window, @Build, <code>agent</code> automations.</li>
+  <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Forum announcement</a>: posts and history stay.</li>
+  <li><a href="https://x.com/build/status/2127470300136964424">@build: Cursor becomes Grok Build</a>: rewritten, 3–10x faster, less memory.</li>
+  <li><a href="https://x.com/build/status/2127470306210312323">@build: unifying the two brands</a>: Cursor logo; IDE, cloud agents, and third-party models work as before.</li>
+  <li><a href="https://grok.com/pricing">grok.com/pricing</a> and <a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing">Pricing and plans (help)</a>: Free and Plus, third-party billing, legacy plans continue, switching is optional.</li>
+  <li><a href="https://docs.grok.com/x-subscription/unify-accounts">How to unify accounts</a>: switching is permanent.</li>
+  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: update commands, version check.</li>
+  <li><a href="https://docs.grok.com/build/features/remote-control">Remote Control</a> and <a href="https://docs.grok.com/build/agents-window/help/ai-features/mobile-app">iOS help</a>: <code>/remote</code> pairing, iOS 26, Android.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>: open beta, command palette.</li>
+  <li><a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>: <code>/import-claude</code>.</li>
+</ul>
+
+<div class="callout tip"><div class="mark">What to do next</div><div>
+<p>New to Grok Build? Start the course at <a href="01-getting-started.html">Getting Started</a>.</p>
+</div></div>
+
+        <div data-pager></div>
+      </article>
+      </main>
+      <footer class="site-footer">
+        <div class="wrap narrow">
+          <div>
+            <h3>Build With Grok</h3>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+          </div>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="00-glossary.html">Glossary</a>
+            <a href="cheatsheet.html">Cheatsheet</a>
+          </div>
+        </div>
+      
+    <div class="wrap footer-legal">
+      <p class="site-disclaimer" data-legal-disclaimer>
+        <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
+        “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
+      </p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="../js/progress-core.js"></script>
+  <script src="../js/search-core.js"></script>
+  <script src="../js/version-core.js"></script>
+  <script src="../js/a11y-perf.js"></script>
+  <script src="../js/curriculum.js"></script>
+  <script>GROK_ACADEMY.mount({ pageId: "gb-faq" });</script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

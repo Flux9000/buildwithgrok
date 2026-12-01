@@ -85,6 +85,54 @@ window.GROK_ACADEMY = {
       blurb: "What changed for you after the 30 Nov 2026 rebrand",
       keywords: ["cursor", "rebrand", "desktop app", "agents window", "tui", "@build"],
     },
+    {
+      id: "from-cursor",
+      href: "coming-from-cursor.html",
+      title: "Coming from Cursor",
+      time: "ref",
+      blurb: "Migration checklist: @Build from 7 Dec, Cursor CLI, billing, moved links",
+      keywords: ["migration", "cursor", "@build", "@cursor", "dec 7", "slack", "github", "linear", "jira", "cursor-agent", "unify", "legacy"],
+    },
+    {
+      id: "gb-install",
+      href: "grok-build-install.html",
+      title: "Desktop or Terminal? Install",
+      time: "ref",
+      blurb: "Choose the desktop app or TUI and install on macOS, Windows, or Linux",
+      keywords: ["install", "download", "desktop", "tui", "mac", "windows", "linux", "appimage", "2.0", "unified", "grok update"],
+    },
+    {
+      id: "gb-desktop",
+      href: "grok-build-desktop-features.html",
+      title: "Desktop App Features",
+      time: "ref",
+      blurb: "Agents Window (beta), Projects, Apps, Agents SDK, computer use, SSH agents",
+      keywords: ["agents window", "projects", "multiplayer", "apps", "hosting", "agents sdk", "agent sdk", "computer use", "ssh", "cloud agents"],
+    },
+    {
+      id: "gb-tui",
+      href: "grok-build-tui-whats-new.html",
+      title: "What’s New in the TUI (2.0)",
+      time: "ref",
+      blurb: "Third-party models, workflows, memory, agent messaging, Remote Control, imports",
+      keywords: ["2.0", "third-party models", "code mode", "workflows", "memory", "agent messaging", "remote control", "/remote", "/import-claude", "/resume-claude", "/resume-codex", "cloud send"],
+    },
+    {
+      id: "gb-plans",
+      href: "grok-build-plans.html",
+      title: "Plans & Pricing",
+      time: "ref",
+      blurb: "Free, Plus, Premium, Super, Ultra, Teams, and legacy Cursor plans",
+      keywords: ["pricing", "price", "plans", "free", "plus", "premium", "super", "ultra", "teams", "enterprise", "legacy", "x subscription", "billing"],
+    },
+    {
+      id: "gb-faq",
+      href: "grok-build-faq.html",
+      title: "Grok Build FAQ",
+      time: "ref",
+      blurb: "Short answers about the rebrand, apps, plans, and switching",
+      keywords: ["faq", "questions", "android", "official", "origin", "grok bot", "grok api", "not documented"],
+    },
   ],
 };
 
@@ -388,11 +436,11 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
   this._ensureFooterChrome();
 };
 
-/** Site-wide legal disclaimer (independent site; not affiliated with Grok/xAI/SpaceXAI). */
+/** Site-wide legal disclaimer (independent site; not affiliated with Grok/xAI/SpaceXSI). */
 window.GROK_ACADEMY.LEGAL_DISCLAIMER_HTML =
   '<p class="site-disclaimer" data-legal-disclaimer>' +
   "<strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com. " +
-  "It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXAI. " +
+  "It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI. " +
   "“Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>." +
   "</p>";
 

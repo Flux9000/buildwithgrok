@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Desktop or Terminal? Install Grok Build — Build With Grok</title>
+  <meta name="description" content="Choose between the Grok Build desktop app and the grok terminal app (TUI), then install either on macOS, Windows, or Linux using official commands." />
+  <meta name="theme-color" content="#070a0f" />
+  <link rel="preload" href="../assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/geist-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style id="academy-critical">
+    html { background: #070a0f; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #070a0f;
+      color: #eef1f5;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: #e9c48f; }
+    p, li { color: #a9b1bd; }
+    .site-nav, [data-topnav] {
+      position: sticky; top: 0; z-index: 900; height: 64px;
+      background: rgba(7, 10, 15, 0.86);
+      border-bottom: 1px solid rgba(228, 236, 248, 0.05);
+      color: #eef1f5;
+    }
+  </style>
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
+</head>
+<body class="has-sidebar design-system-v3-showcase">
+  <header class="site-nav" data-topnav></header>
+  <div class="layout">
+    <aside class="sidebar" data-sidebar aria-label="Curriculum"></aside>
+    <div class="main-col">
+      <main id="main-content" tabindex="-1">
+      <article class="wrap narrow prose">
+        <header class="lesson-header">
+          <div class="lesson-meta" data-lesson-meta></div>
+          <h1>Desktop or terminal? Install Grok Build</h1>
+          <p class="lead">Pick the app that fits how you work, then install it on macOS, Windows, or Linux. You can use both with one account.</p>
+          <div class="lesson-prereq"><span>Reference—not part of the beginner path</span><span>About 15 minutes</span></div>
+        </header>
+
+<nav class="on-this-page"><strong>On this page</strong>
+<a href="#which">Which one should I use?</a>
+<a href="#before">Before you install</a>
+<a href="#desktop">Install the desktop app</a>
+<a href="#tui">Install the TUI</a>
+<a href="#tui-2">Get the new CLI (2.0)</a>
+<a href="#sign-in">Sign in</a>
+<a href="#prove-it">Prove it works</a>
+<a href="#web-mobile">Web and phone</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<div class="callout lab"><div class="mark">Beginner path</div><div>
+<ol>
+  <li>Read <a href="#which">Which one should I use?</a> (2 minutes).</li>
+  <li>New to coding? Install the <strong>TUI</strong> first and follow <a href="01-getting-started.html">Getting Started</a>. Every lesson on this site uses it.</li>
+  <li>Want an editor as well? Install the <a href="#desktop">desktop app</a> afterwards. Both can work on the same project folders.</li>
+</ol>
+</div></div>
+
+<h2 id="which">Which one should I use?</h2>
+<p>Grok Build runs in two places: the desktop app and the Grok Build TUI (the <code>grok</code> command). They install separately, and you can use both on the same projects.</p>
+
+<div class="table-wrap">
+<table class="compare-table">
+<colgroup><col style="width:20%" /><col style="width:40%" /><col style="width:40%" /></colgroup>
+<thead>
+<tr><th>Topic</th><th>Desktop app</th><th>Grok Build TUI</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>What it is</td>
+  <td>The former Cursor desktop app. It has an editor, plus the Agents Window: an agent-first workspace for running many agents.</td>
+  <td>The <code>grok</code> command in your terminal. It keeps the Grok terminal interface and runs Cursor’s agent harness underneath.</td>
+</tr>
+<tr>
+  <td>Pick it when you want</td>
+  <td>An editor with agents beside your code, or one place to run and review many agents in parallel.</td>
+  <td>An agent in your terminal, in scripts, or over SSH.</td>
+</tr>
+<tr>
+  <td>How you install it</td>
+  <td>Download an installer for macOS, Windows, or Linux.</td>
+  <td>Run one shell command.</td>
+</tr>
+<tr>
+  <td>On this site</td>
+  <td>Optional. Covered in <a href="grok-build-desktop-features.html">Desktop App &amp; New Features</a>.</td>
+  <td>Every lesson uses it, starting with <a href="01-getting-started.html">Getting Started</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Inside the desktop app there are two views. Use the <strong>Agents Window</strong> to run and manage many agents in parallel. Use the <strong>editor</strong> for the classic IDE, with VS Code extensions and split views. Both stay supported, and you can switch between them at any time.</p>
+
+<div class="callout tip"><div class="mark">Rule of thumb</div><div>
+<p>Learning with this academy? Start with the TUI. Add the desktop app later, when you want to read code in an editor, review diffs visually, or try Projects and Apps.</p>
+</div></div>
+
+<h2 id="before">Before you install</h2>
+<ul>
+  <li><strong>An account.</strong> You sign in the first time you open either one. The TUI docs call it a SpaceXSI account; you can use an API key instead for scripts.</li>
+  <li><strong>Desktop app systems:</strong> macOS 12 (Monterey) or later on Apple silicon or Intel; Windows 10 or later; Linux (Debian/Ubuntu or RHEL/Fedora packages, or a portable AppImage).</li>
+  <li><strong>TUI systems:</strong> macOS (Apple silicon or Intel) or Linux (x86_64 or arm64). On Windows, use PowerShell, Git Bash, or WSL.</li>
+  <li>A terminal and a project folder (for the TUI), and permission to install software. Work computers may need IT approval.</li>
+</ul>
+
+<h2 id="desktop">Install the desktop app</h2>
+<p>Download it from <a href="https://grok.com/product/download#build">grok.com/product/download</a> or <a href="https://cursor.com/download">cursor.com/download</a>. On 1 December 2026 both pages listed version 3.32 as the latest.</p>
+
+<h3>macOS</h3>
+<ol class="steps">
+  <li><strong>Pick a download</strong><p>The page offers <strong>Mac (ARM64)</strong>, <strong>Mac (x64)</strong>, and <strong>Mac Universal</strong>. ARM64 is for Apple silicon Macs, x64 for Intel Macs. The installer is a <code>.dmg</code> file.</p></li>
+  <li><strong>Install</strong><p>Open the downloaded file and drag Grok Build into your <strong>Applications</strong> folder.</p></li>
+  <li><strong>Open and sign in</strong><p>Open Grok Build from Applications, sign in when asked, then use <strong>File → Open Folder</strong> to open a project.</p></li>
+</ol>
+
+<h3>Windows</h3>
+<ol class="steps">
+  <li><strong>Pick a download</strong><p>The page offers <strong>Windows (x64)</strong> and <strong>Windows (ARM64)</strong>, each as a <strong>System</strong> or <strong>User</strong> installer (<code>.exe</code>). The official pages don’t explain the difference between System and User installers yet.</p></li>
+  <li><strong>Install</strong><p>Run the installer and follow the prompts.</p></li>
+  <li><strong>Open and sign in</strong><p>Open Grok Build from the Start menu or desktop, sign in, then <strong>File → Open Folder</strong>.</p></li>
+</ol>
+
+<h3>Linux</h3>
+<p>The quickstart prefers the apt or dnf packages over the AppImage, because they add desktop icons, automatic updates, and CLI tools. These are the official commands.</p>
+<p><strong>Debian or Ubuntu (apt):</strong></p>
+<div class="pre-wrap"><pre><code>curl -fsSL https://downloads.cursor.com/keys/anysphere.asc | gpg --dearmor | sudo tee /etc/apt/keyrings/cursor.gpg &gt; /dev/null
+echo "deb [arch=amd64,arm64 signed-by=/etc/apt/keyrings/cursor.gpg] https://downloads.cursor.com/aptrepo stable main" | sudo tee /etc/apt/sources.list.d/cursor.list &gt; /dev/null
+sudo apt update
+sudo apt install cursor</code></pre></div>
+<p><strong>RHEL or Fedora (dnf):</strong></p>
+<div class="pre-wrap"><pre><code>sudo tee /etc/yum.repos.d/cursor.repo &lt;&lt; 'EOF'
+[cursor]
+name=Cursor
+baseurl=https://downloads.cursor.com/yumrepo
+enabled=1
+gpgcheck=1
+gpgkey=https://downloads.cursor.com/keys/anysphere.asc
+EOF
+sudo dnf install cursor</code></pre></div>
+<p><strong>AppImage (portable):</strong> download the <code>.AppImage</code> file (x64 or ARM64), then:</p>
+<div class="pre-wrap"><pre><code>chmod +x Cursor-*.AppImage
+./Cursor-*.AppImage</code></pre></div>
+<p class="why">The package and file names still say <code>cursor</code>. That is how the official pages list them on 1 December 2026.</p>
+
+<div class="you-will-see"><strong>What you will see</strong>
+<p>The app opens and asks you to sign in. Once a folder is open, press <kbd>Cmd+Shift+P</kbd> (Mac) or <kbd>Ctrl+Shift+P</kbd> (Windows and Linux) and run <strong>Open Agents Window</strong> to reach the agent-first view. <strong>Open IDE</strong> takes you back to the editor.</p>
+</div>
+
+<h2 id="tui">Install the Grok Build TUI</h2>
+<p>Run the command for your system. It downloads the latest stable release and adds <code>grok</code> to your <code>PATH</code>.</p>
+
+<h3>macOS or Linux (on Windows: Git Bash or WSL)</h3>
+<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/install.sh | bash</code></pre></div>
+
+<h3>Windows PowerShell</h3>
+<div class="pre-wrap"><pre><code>irm https://x.ai/cli/install.ps1 | iex</code></pre></div>
+
+<p>Then start it in your project folder:</p>
+<div class="pre-wrap"><pre><code>cd your-project
+grok</code></pre></div>
+<p>If your shell can’t find <code>grok</code>, open a new terminal window. Update any time with <code>grok update</code>. The beginner walkthrough of these steps is in <a href="01-getting-started.html#install">Getting Started</a>.</p>
+
+<div class="callout warn"><div class="mark">Other install lines you may see</div><div>
+<p>Two official pages show different install lines from the ones above. They are listed below so you recognize them. This academy uses the docs’ commands.</p>
+</div></div>
+<p>The grok.com download page shows this CLI installer. The docs don’t say yet how it differs from the commands above.</p>
+<div class="pre-wrap"><pre><code>curl -fsSL https://grok.com/product/build/install.sh | bash</code></pre></div>
+<p>cursor.com/download still shows this line. It installs the legacy Cursor CLI (<code>cursor-agent</code>), not <code>grok</code>.</p>
+<div class="pre-wrap"><pre><code>curl https://cursor.com/install -fsS | bash</code></pre></div>
+
+<h2 id="tui-2">Get the new Grok Build CLI (2.0)</h2>
+<p>The new TUI features (third-party models, agent messaging, workflows, Remote Control, and cloud send) are in the new Grok Build CLI, whose version starts with <code>2.</code>. Check yours:</p>
+<div class="pre-wrap"><pre><code>grok --version</code></pre></div>
+<p>On 30 November 2026 the TUI release notes listed 1.0.96 as the latest stable release, so a stable install may still print a version that starts with <code>1.</code>. To move to 2.0:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>You have</th><th>Run</th></tr></thead>
+<tbody>
+<tr><td>Nothing yet (macOS or Linux)</td><td><code>curl -fsSL https://x.ai/cli/unified/install.sh | bash</code></td></tr>
+<tr><td>The Grok CLI (<code>grok</code>)</td><td><code>grok update --channel unified</code></td></tr>
+<tr><td>The Cursor CLI (<code>agent</code>)</td><td><code>cursor-agent update --channel grok</code></td></tr>
+<tr><td>Windows, no CLI yet</td><td><strong>Not yet documented.</strong> The docs give the 2.0 installer for macOS and Linux only.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout tip"><div class="mark">Changed your mind?</div><div>
+<p>To go back to the legacy Grok CLI, set <code>channel = "stable"</code> and <code>build = "legacy"</code> under <code>[cli]</code> in <code>~/.grok/config.toml</code>, then run <code>grok update</code>. To go back to the legacy Cursor CLI, run <code>cursor-agent update --channel cursor</code>. Either way, your settings, sessions, and sign-ins stay on disk.</p>
+<p>On teams managed by an organization, an admin has to unify your plans before you switch.</p>
+</div></div>
+
+<h2 id="sign-in">Sign in</h2>
+<p>The desktop app asks you to sign in when you first open it. The TUI opens your browser on first launch and keeps you signed in after that. Where there is no browser, use another method:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Where you’re working</th><th>Sign in with</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Your own computer</td><td>Browser</td><td><code>grok</code></td></tr>
+<tr><td>SSH or a remote machine</td><td>Device code</td><td><code>grok login --device-auth</code></td></tr>
+<tr><td>CI and scripts</td><td>API key</td><td><code>export XAI_API_KEY="xai-..."</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="prove-it">Prove it works</h2>
+<ol class="steps">
+  <li><strong>TUI</strong><p>In a project folder, run <code>grok</code> and ask <code>Explain this repo.</code> If Grok reads files and answers with a summary, the install, sign-in, and project all work. Inside a session, <code>/usage</code> shows your credit usage.</p></li>
+  <li><strong>Desktop app</strong><p>Open a folder, open Agent with <kbd>Cmd+I</kbd> / <kbd>Ctrl+I</kbd>, and ask it to explain the codebase. Then review its answer.</p></li>
+</ol>
+
+<h2 id="web-mobile">Also on the web and your phone</h2>
+<ul>
+  <li><strong>Web:</strong> <a href="https://grok.com/build">grok.com/build</a>. Grok Build on the web runs on the same foundation as the new Agents Window, so cloud agents and Projects work there too.</li>
+  <li><strong>iPhone and iPad:</strong> <a href="https://apps.apple.com/app/id6767085653">Grok Build for iOS</a> on the App Store, for iOS 26.0 or iPadOS 26.0 and later. It directs and reviews agents; it has no editor or terminal.</li>
+  <li><strong>Android:</strong> not yet. An Android version is planned, with no release date.</li>
+</ul>
+
+<div class="if-stuck"><strong>If install fails</strong>
+<ul>
+  <li><code>grok</code> not found: close the terminal, open a new one, and try again.</li>
+  <li>Desktop app trouble: see the official <a href="https://docs.grok.com/build/agents-window/help/troubleshooting/install-issues">install and update issues</a> page.</li>
+  <li>On a work network, the download may be blocked. Ask IT.</li>
+</ul>
+</div>
+
+<h2 id="sources">Sources</h2>
+<p>Checked live on 1 December 2026.</p>
+<ul>
+  <li><a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Download and install Grok Build</a>: two surfaces, which to pick, desktop install steps, TUI install commands.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/get-started/quickstart">Agents Window quickstart</a>: OS versions, Linux apt/dnf/AppImage commands, Cmd/Ctrl+I.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>: Open Agents Window / Open IDE, Agents Window vs editor.</li>
+  <li><a href="https://docs.grok.com/build/overview">Terminal UI overview</a>: TUI install, requirements, sign-in table, first question, <code>/usage</code>, <code>grok update</code>.</li>
+  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: 2.0 install and update commands, going back, admin unification note.</li>
+  <li><a href="https://grok.com/product/download#build">grok.com/product/download</a>: desktop downloads, version 3.32, CLI installer line, web and iOS links.</li>
+  <li><a href="https://cursor.com/download">cursor.com/download</a>: desktop downloads, legacy CLI installer line.</li>
+  <li><a href="https://grok.com/product/build/changelog">Grok Build release notes</a>: TUI 1.0.96 as latest stable on 30 Nov 2026.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use">Computer use</a>: <code>cursor.com/install</code> installs <code>cursor-agent</code>.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/help/ai-features/mobile-app">Grok Build for iOS help</a>: devices, no Android yet, no editor in the app.</li>
+  <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: web runs on the new Agents Window foundation; TUI runs Cursor’s agent harness.</li>
+</ul>
+
+<div class="callout tip"><div class="mark">What to do next</div><div>
+<p>Installed the TUI? Continue with <a href="01-getting-started.html#auth"><strong>Getting Started</strong></a>. Installed the desktop app? Read <a href="grok-build-desktop-features.html">Desktop App &amp; New Features</a>.</p>
+</div></div>
+
+        <div data-pager></div>
+      </article>
+      </main>
+      <footer class="site-footer">
+        <div class="wrap narrow">
+          <div>
+            <h3>Build With Grok</h3>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+          </div>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="00-glossary.html">Glossary</a>
+            <a href="cheatsheet.html">Cheatsheet</a>
+          </div>
+        </div>
+      
+    <div class="wrap footer-legal">
+      <p class="site-disclaimer" data-legal-disclaimer>
+        <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
+        “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
+      </p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="../js/progress-core.js"></script>
+  <script src="../js/search-core.js"></script>
+  <script src="../js/version-core.js"></script>
+  <script src="../js/a11y-perf.js"></script>
+  <script src="../js/curriculum.js"></script>
+  <script>GROK_ACADEMY.mount({ pageId: "gb-install" });</script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

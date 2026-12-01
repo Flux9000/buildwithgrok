@@ -28,7 +28,7 @@
       color: #eef1f5;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20261201f" />
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -108,7 +108,7 @@
 <p>Copy one of the following blocks into your terminal, then press <kbd>Enter</kbd>. This downloads the official Grok Build TUI installer and runs it.</p>
 
 <div class="callout tip"><div class="mark">Desktop app</div><div>
-<p>Want the desktop app instead? That's the Grok Build desktop app (formerly Cursor) — see <a href="cursor-is-now-grok-build.html#desktop-vs-terminal">Desktop app vs terminal</a>.</p>
+<p>Want the desktop app instead? That's the Grok Build desktop app (formerly Cursor) — see <a href="cursor-is-now-grok-build.html#desktop-vs-terminal">Desktop app vs terminal</a>, or <a href="grok-build-install.html#which">Desktop or Terminal? Install Grok Build</a> for install steps on every platform. Coming from Cursor? Use the <a href="coming-from-cursor.html">migration checklist</a>.</p>
 </div></div>
 
 <h3>macOS, Linux, or Windows Git Bash</h3>
@@ -151,7 +151,7 @@
     <p><code>grok</code></p>
   </li>
   <li><strong>Watch for a browser window</strong>
-    <p>Grok should open your web browser so you can sign in with your account (grok.com / SpaceXAI OAuth). Complete the sign-in like any normal website login.</p>
+    <p>Grok should open your web browser so you can sign in with your SpaceXSI account. Complete the sign-in like any normal website login.</p>
   </li>
   <li><strong>Return to the terminal</strong>
     <p>When login succeeds, the terminal becomes the full Grok interface (or shows that you are ready). Credentials are saved under your home folder in a file named roughly <code>~/.grok/auth.json</code> so you are not asked every time.</p>
@@ -180,7 +180,7 @@ grok</code></pre></div>
 <h2 id="verify">Step 4 — Check that it works</h2>
 <p>In a <strong>new</strong> terminal window (not necessarily inside Grok), run these one at a time:</p>
 <div class="pre-wrap"><pre><code>grok --version</code></pre></div>
-<p>You should see a version number. That proves the program is installed and on your PATH. Grok Build 2.0 is rolling out: it prints a version that starts with <code>2.</code>. If yours starts with <code>1.</code>, open Grok once, then run <code>grok update</code>. If it still starts with <code>1.</code> after that, 2.0 has not reached you yet.</p>
+<p>You should see a version number. That proves the program is installed and on your PATH. The new Grok Build CLI (2.0) prints a version that starts with <code>2.</code>. If yours starts with <code>1.</code>, you have the legacy Grok CLI. To switch, run <code>grok update --channel unified</code>. Details and how to go back: <a href="grok-build-install.html#tui-2">Get the 2.0 TUI</a>.</p>
 <div class="pre-wrap"><pre><code>grok models</code></pre></div>
 <p>Lists AI models available to you (names of engines Grok can use). You do not need to pick one yet; defaults are fine.</p>
 <p>Inside an open Grok session later, you can type <code>/doctor</code> and press Enter. That runs a health check for terminal features (colors, clipboard, and similar options) and suggests fixes. We cover slash commands more in later lessons—for now, know that anything starting with <code>/</code> is a control command for Grok itself.</p>
@@ -308,7 +308,7 @@ cat hi.js</code></pre></div>
     <div class="wrap footer-legal">
       <p class="site-disclaimer" data-legal-disclaimer>
         <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
-        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXAI.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
         “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
       </p>
     </div>

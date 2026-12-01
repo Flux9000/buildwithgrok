@@ -28,7 +28,7 @@
       color: #eef1f5;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20261201f" />
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
@@ -86,7 +86,10 @@
 
 <h2 id="workflow">Workflows &amp; deep research</h2>
 <p><code>/workflows</code> opens a <strong>catalog</strong> of saved scripts (built-ins, project <code>.grok/workflows/</code>, user <code>~/.grok/workflows/</code>). <code>/workflow &lt;name&gt;</code> launches one (optional <code>--agent-budget N</code> / <code>--effort LEVEL</code>). <code>/workflow runs</code> is the live <strong>run</strong> dashboard—not the catalog. <code>/deep-research</code> starts structured research with verification; follow it in <code>/workflow runs</code>.</p>
-<p class="why">Authoring Rhai workflows is advanced. As a learner, run shared workflows when a teammate provides one; learn authoring after you’ve shipped interactively.</p>
+<div class="callout tip"><div class="mark">Grok Build 2.0</div><div>
+<p>In Grok Build 2.0, a workflow is a JavaScript module saved as <code>.grok/workflows/&lt;name&gt;.js</code> (or in <code>~/.grok/workflows/</code>) and started with <code>/&lt;name&gt;</code>. If you start an older Rhai workflow by name, Grok converts it to a <code>.js</code> file beside it and starts the new one. See <a href="grok-build-tui-whats-new.html#workflows">What’s New in the TUI (2.0)</a>.</p>
+</div></div>
+<p class="why">Authoring workflows is advanced. As a learner, run shared workflows when a teammate provides one; learn authoring after you’ve shipped interactively.</p>
 
 <div class="callout tip"><div class="mark">Related</div><div>
 <p>For <strong>multiple concurrent Grok sessions</strong> (not just tools inside one chat), see <a href="23-dashboard-multisession.html">Agent Dashboard &amp; Multi-Session</a>.</p>
@@ -120,7 +123,7 @@
     <div class="wrap footer-legal">
       <p class="site-disclaimer" data-legal-disclaimer>
         <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
-        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXAI.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
         “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
       </p>
     </div>

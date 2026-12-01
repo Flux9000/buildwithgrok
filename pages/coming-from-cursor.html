@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coming from Cursor: Migration Checklist — Build With Grok</title>
+  <meta name="description" content="A migration checklist for Cursor users moving to Grok Build: what keeps working, the 7 Dec @Cursor to @Build switch, Cursor CLI, billing, and moved links." />
+  <meta name="theme-color" content="#070a0f" />
+  <link rel="preload" href="../assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/geist-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style id="academy-critical">
+    html { background: #070a0f; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: #070a0f;
+      color: #eef1f5;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: #e9c48f; }
+    p, li { color: #a9b1bd; }
+    .site-nav, [data-topnav] {
+      position: sticky; top: 0; z-index: 900; height: 64px;
+      background: rgba(7, 10, 15, 0.86);
+      border-bottom: 1px solid rgba(228, 236, 248, 0.05);
+      color: #eef1f5;
+    }
+  </style>
+<link rel="stylesheet" href="../css/style.css?v=20261201g" />
+</head>
+<body class="has-sidebar design-system-v3-showcase">
+  <header class="site-nav" data-topnav></header>
+  <div class="layout">
+    <aside class="sidebar" data-sidebar aria-label="Curriculum"></aside>
+    <div class="main-col">
+      <main id="main-content" tabindex="-1">
+      <article class="wrap narrow prose">
+        <header class="lesson-header">
+          <div class="lesson-meta" data-lesson-meta></div>
+          <h1>Coming from Cursor: migration checklist</h1>
+          <p class="lead">Most things keep working. This checklist covers the few you should change, starting with @Build on 7 December 2026.</p>
+          <div class="lesson-prereq"><span>Reference—not part of the beginner path</span><span>About 10 minutes</span></div>
+        </header>
+
+<nav class="on-this-page"><strong>On this page</strong>
+<a href="#unchanged">What keeps working</a>
+<a href="#checklist">Migration checklist</a>
+<a href="#build-mention">Dec 7: @Cursor becomes @Build</a>
+<a href="#cli">Cursor CLI users</a>
+<a href="#billing">Billing</a>
+<a href="#links">Links that moved</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<div class="callout lab"><div class="mark">Beginner path</div><div>
+<ol>
+  <li>Read <a href="#unchanged">What keeps working</a>. You don’t have to do anything today.</li>
+  <li>Before 7 December 2026, do the <a href="#build-mention">@Build switch</a> if your team tags @Cursor anywhere.</li>
+  <li>Tick through the rest of the <a href="#checklist">checklist</a> when you have time.</li>
+</ol>
+</div></div>
+
+<h2 id="unchanged">What keeps working</h2>
+<ul>
+  <li>Cursor is now the <strong>Grok Build desktop app</strong>, and it keeps the Cursor logo.</li>
+  <li>The core app experience is unchanged: the IDE, your agent sessions, cloud agents, and third-party models all work as before.</li>
+  <li>Command-line and API automations that call <code>agent</code> keep working as written.</li>
+  <li>Your legacy Cursor plan, price, and features continue unless you change or cancel.</li>
+  <li>Forum posts and history stay, though forum names, categories, and links may shift.</li>
+</ul>
+
+<h2 id="checklist">Migration checklist</h2>
+<ol class="steps">
+  <li><strong>Get the current desktop app</strong><p>Download from <a href="https://grok.com/product/download#build">grok.com/product/download</a> or <a href="https://cursor.com/download">cursor.com/download</a> (version 3.32 on 1 Dec 2026). See <a href="grok-build-install.html#desktop">install steps</a>.</p></li>
+  <li><strong>Try the new Agents Window (open beta)</strong><p><kbd>Cmd+Shift+P</kbd> / <kbd>Ctrl+Shift+P</kbd> → <strong>Open Agents Window</strong>. <strong>Open IDE</strong> takes you back. Details: <a href="grok-build-desktop-features.html#agents-window">Agents Window</a>.</p></li>
+  <li><strong>Switch your @Cursor mentions to @Build from 7 December</strong><p>Slack, GitHub, Linear, Jira, and other apps. Update team docs, runbooks, and saved snippets. <a href="#build-mention">Details below</a>.</p></li>
+  <li><strong>Leave CLI and API automations alone</strong><p>Scripts that call <code>agent</code> keep working as written.</p></li>
+  <li><strong>Cursor CLI user? Try the new Grok Build CLI</strong><p>Run <code>cursor-agent update --channel grok</code>, then check <code>grok --version</code> starts with <code>2.</code>. <a href="#cli">Details below</a>.</p></li>
+  <li><strong>Coming from Claude Code or Codex too?</strong><p>In the TUI, <code>/import-claude</code> brings over Claude Code permissions, environment variables, MCP servers, and hooks. The announcement also lists <code>/resume-claude</code> and <code>/resume-codex</code> for earlier sessions (not yet in the command reference). See <a href="grok-build-tui-whats-new.html#bring-setup">TUI 2.0</a>.</p></li>
+  <li><strong>Decide on billing (optional)</strong><p>Stay on your legacy plan, or switch to the X Subscription at <a href="https://cursor.com/unify">cursor.com/unify</a>. Switching is permanent. <a href="#billing">Details below</a>.</p></li>
+  <li><strong>Update bookmarks</strong><p>Docs now live at <a href="https://docs.grok.com/build">docs.grok.com/build</a> and pricing at <a href="https://grok.com/pricing">grok.com/pricing</a>. <a href="#links">Full list</a>.</p></li>
+  <li><strong>Optional: join the workshop</strong><p>The announcement invites you to a <a href="https://luma.com/n347hljj">workshop on 3 December</a>.</p></li>
+</ol>
+
+<h2 id="build-mention">Dec 7: @Cursor becomes @Build</h2>
+<div class="callout warn"><div class="mark">From Dec 7</div><div>
+<p>If you tag <strong>@Cursor</strong> in Slack, GitHub, Linear, Jira, or other apps, switch to <strong>@Build</strong> starting December 7. Command-line and API automations calling <code>agent</code> keep working as written.</p>
+</div></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>App</th><th>What the docs say</th></tr></thead>
+<tbody>
+<tr><td>Slack</td><td>The app shows as <strong>Cursor</strong> until Dec 7, when it is renamed <strong>Build (fka Cursor)</strong> and the handle becomes <code>@Build</code>. No reinstall or reauthorization needed.</td></tr>
+<tr><td>Linear</td><td>The app is still listed as <strong>Cursor</strong>, so you still assign issues to “Cursor”. The handle becomes <code>@Build</code> on Dec 7. No reinstall or reauthorization needed.</td></tr>
+<tr><td>Jira</td><td>The app is still listed as <strong>Cursor</strong>, so you still assign work items to “Cursor”. The handle becomes <code>@Build</code> on Dec 7. No reinstall or reauthorization needed.</td></tr>
+<tr><td>GitHub</td><td>The announcement includes GitHub in the switch. <strong>Not yet documented:</strong> the GitHub integration page doesn’t describe the rename yet.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Before Dec 7, the integration docs still show <code>@Cursor</code> in their examples, such as <code>@Cursor help</code> in Slack.</p>
+
+<h2 id="cli">Cursor CLI users</h2>
+<p>The Grok Build TUI runs a new, improved version of Cursor’s agent harness under the Grok terminal interface. Coming from the Cursor CLI, you also get agent-to-agent coordination, workflows, and memory.</p>
+<div class="pre-wrap"><pre><code>cursor-agent update --channel grok
+grok --version</code></pre></div>
+<ul>
+  <li>A version starting with <code>2.</code> means you’re on the new CLI. The command you run is now <code>grok</code>.</li>
+  <li>To go back: <code>cursor-agent update --channel cursor</code>. Your settings, sessions, and sign-ins stay on disk.</li>
+  <li>On organization-managed teams, an admin has to unify your plans first.</li>
+  <li>The TUI can read Cursor-style rules, skills, agents, MCP servers, and hooks. The settings reference lists <code>[compat.cursor]</code> switches for this, all on by default.</li>
+  <li>Some self-hosted worker features, such as computer use, still use <code>cursor-agent worker</code>.</li>
+</ul>
+<p>New to the TUI itself? Start at <a href="01-getting-started.html">Getting Started</a>.</p>
+
+<h2 id="billing">Billing</h2>
+<ol class="steps">
+  <li><strong>Doing nothing is fine</strong><p>Legacy plans (Hobby, Pro, Pro+, Ultra, Teams Standard and Premium) keep working unless you change or cancel.</p></li>
+  <li><strong>Compare first</strong><p>See <a href="grok-build-plans.html#legacy">Legacy Cursor plans</a> for the closest new plan and what changes.</p></li>
+  <li><strong>Switch at cursor.com/unify</strong><p>Click <strong>Get started</strong>, choose any Grok, X, or extra Cursor accounts to add (or skip), pick a plan, and check out. Your old Cursor subscription is cancelled automatically, and any refund for unused time is sent separately.</p></li>
+  <li><strong>Know it’s permanent</strong><p>A completed unification can’t be undone, even by Support. Afterwards you manage billing at <a href="https://grok.com/dashboard">grok.com/dashboard</a>.</p></li>
+</ol>
+<p class="why">Paid for Cursor through the Apple App Store? Cancel and request any refund through Apple. Teams: an owner or admin moves the team at <a href="https://cursor.com/unify/team">cursor.com/unify/team</a>.</p>
+
+<h2 id="links">Links that moved</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>You used</th><th>Now</th></tr></thead>
+<tbody>
+<tr><td>cursor.com/docs</td><td>Redirects to <a href="https://docs.grok.com/build">docs.grok.com/build</a></td></tr>
+<tr><td>cursor.com/pricing</td><td>Redirects to <a href="https://grok.com/pricing">grok.com/pricing</a></td></tr>
+<tr><td>cursor.com/download</td><td>Still works; also <a href="https://grok.com/product/download#build">grok.com/product/download</a></td></tr>
+<tr><td>cursor.com/changelog</td><td>Still works; Grok Build release notes are also at <a href="https://grok.com/product/build/changelog">grok.com/product/build/changelog</a></td></tr>
+<tr><td>cursor.com/agents (cloud agents on the web)</td><td>Still linked from the docs; asks you to sign in. <strong>Not yet documented:</strong> a new grok.com address for it.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="why">Redirects were checked by opening each link on 1 December 2026.</p>
+
+<h2 id="sources">Sources</h2>
+<p>Checked live on 1 December 2026.</p>
+<ul>
+  <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: what keeps working, @Build from Dec 7, <code>agent</code> automations, Cursor CLI users’ new capabilities, workshop.</li>
+  <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Forum announcement</a>: same, plus forum names and links may shift.</li>
+  <li><a href="https://x.com/build/status/2127470306210312323">@build: unifying the two brands</a>: keeping the Cursor logo; IDE, cloud agents, and third-party models work as before.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/integrations/slack">Slack</a>, <a href="https://docs.grok.com/build/agents-window/integrations/linear">Linear</a>, <a href="https://docs.grok.com/build/agents-window/integrations/jira">Jira</a>, <a href="https://docs.grok.com/build/agents-window/integrations/github">GitHub</a> integration docs: rename details.</li>
+  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: <code>cursor-agent update --channel grok</code>, going back, admin note.</li>
+  <li><a href="https://docs.grok.com/build/settings/reference">Settings reference</a>: <code>[compat.cursor]</code>.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use">Computer use</a>: <code>cursor-agent worker</code>.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted">Self-hosted machines</a>: cloud agents are used through the desktop app, cursor.com/agents, and mobile.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing">Pricing and plans (help)</a> and <a href="https://docs.grok.com/build/agents-window/account/teams/pricing">Team pricing</a>: legacy plans continue; team switch link.</li>
+  <li><a href="https://docs.grok.com/x-subscription/unify-accounts">How to unify accounts</a>: cursor.com/unify steps, permanence, App Store note.</li>
+  <li><a href="https://grok.com/product/download#build">grok.com/product/download</a>, <a href="https://cursor.com/download">cursor.com/download</a>, <a href="https://cursor.com/changelog">cursor.com/changelog</a>, <a href="https://grok.com/product/build/changelog">Grok Build release notes</a>.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>: open and close commands.</li>
+</ul>
+
+<div class="callout tip"><div class="mark">What to do next</div><div>
+<p>Still have questions? Read the <a href="grok-build-faq.html">Grok Build FAQ</a>.</p>
+</div></div>
+
+        <div data-pager></div>
+      </article>
+      </main>
+      <footer class="site-footer">
+        <div class="wrap narrow">
+          <div>
+            <h3>Build With Grok</h3>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+          </div>
+          <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="00-glossary.html">Glossary</a>
+            <a href="cheatsheet.html">Cheatsheet</a>
+          </div>
+        </div>
+      
+    <div class="wrap footer-legal">
+      <p class="site-disclaimer" data-legal-disclaimer>
+        <strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com.
+        It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI.
+        “Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>.
+      </p>
+    </div>
+  </footer>
+    </div>
+  </div>
+  <script src="../js/progress-core.js"></script>
+  <script src="../js/search-core.js"></script>
+  <script src="../js/version-core.js"></script>
+  <script src="../js/a11y-perf.js"></script>
+  <script src="../js/curriculum.js"></script>
+  <script>GROK_ACADEMY.mount({ pageId: "from-cursor" });</script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
