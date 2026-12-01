@@ -374,11 +374,11 @@ window.GROK_ACADEMY.mount = function mount(opts = {}) {
   this._ensureFooterChrome();
 };
 
-/** Site-wide legal disclaimer (independent site; not affiliated with Grok/xAI/SpaceXAI). */
+/** Site-wide legal disclaimer (independent site; not affiliated with Grok/xAI/SpaceXSI). */
 window.GROK_ACADEMY.LEGAL_DISCLAIMER_HTML =
   '<p class="site-disclaimer" data-legal-disclaimer>' +
   "<strong>Disclaimer:</strong> Build With Grok is an independent learning site at buildwithgrok.com. " +
-  "It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXAI. " +
+  "It is <strong>not affiliated with, endorsed by, or an official product of</strong> Grok, xAI, or SpaceXSI. " +
   "“Grok Build” and related marks belong to their respective owners. Content is community-written teaching material and may lag product changes—verify with in-product <code>/docs</code>." +
   "</p>";
 
