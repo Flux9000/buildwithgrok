@@ -6,35 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Grok Screen — Build With Grok</title>
   <meta name="description" content="A guided tour of every major part of Grok’s on-screen interface—history, prompt, focus, and menus—assuming you have never used a TUI before." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-      <style id="academy-critical">
-    html { background: #070a12; color-scheme: dark; }
+  <meta name="theme-color" content="#05060a" />
+  <link rel="preload" href="../assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/geist-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style id="academy-critical">
+    html { background: #05060a; color-scheme: dark; }
     body {
       margin: 0;
-      background: #070a12;
-      color: #f4f7fc;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 17px;
-      line-height: 1.75;
+      background: #05060a;
+      color: #f4f5f8;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
     }
-    a { color: #38dff5; }
-    p, li { color: #c2cddc; }
+    a { color: #a9c6ff; }
+    p, li { color: #aab0bd; }
     .site-nav, [data-topnav] {
-      position: sticky; top: 0; z-index: 100; min-height: 56px;
-      background: rgba(7, 10, 18, 0.95);
-      border-bottom: 1px solid rgba(160, 176, 200, 0.16);
-      color: #f4f7fc;
+      position: sticky; top: 0; z-index: 900; height: 64px;
+      background: rgba(5, 6, 10, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #f4f5f8;
     }
   </style>
-<link rel="stylesheet" href="../css/style.css?v=20260903a" />
+<link rel="stylesheet" href="../css/style.css?v=20261201a" />
 </head>
 <body class="has-sidebar design-system-v3-showcase">
   <header class="site-nav" data-topnav></header>
   <div class="layout">
-    <aside class="sidebar" data-sidebar></aside>
+    <aside class="sidebar" data-sidebar aria-label="Curriculum"></aside>
     <div class="main-col">
+      <main id="main-content" tabindex="-1">
       <article class="wrap narrow prose">
         <header class="lesson-header">
           <div class="lesson-meta" data-lesson-meta></div>
@@ -60,6 +61,7 @@
 <h2 id="map">Map of the screen</h2>
 <div class="card-grid cols-2">
   <article class="card"><h3>1. Scrollback (history)</h3><p>Your past messages, Grok’s answers, thinking notes, and tool results (including file diffs and command output). Scroll here to review what happened.</p></article>
+      </main>
   <article class="card"><h3>2. Prompt (input)</h3><p>Where you type the next instruction, attach files with @, or run slash commands that start with /.</p></article>
 </div>
 <p>Optional panes you may meet later: a list of to-dos, a queue of follow-up messages, settings screens. You do not need them on day one.</p>
