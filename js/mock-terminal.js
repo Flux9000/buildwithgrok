@@ -20,16 +20,16 @@
   const TUI_HOME = {
     cwd: "~/grok-projects",
     menu: [
+      { label: "Resume session", keys: "ctrl+r" },
       { label: "New worktree", keys: "ctrl+w" },
-      { label: "Resume session", keys: "f3" },
       { label: "Changelog", keys: "" },
       { label: "Quit", keys: "ctrl+q" },
     ],
-    announce: "Grok 4.6 is here!",
-    announceHint: "Select 'Grok 4.6' under /model.",
+    announce: "Grok 4.7 is here!",
+    announceHint: "Select 'Grok 4.7' under /model.",
     tip: "Tip: Press Ctrl+O to toggle always-approve (YOLO). Leave it off while learning.",
-    statusModel: "Grok 4.6 (high) · ask",
-    footer: "Grok Build 1.0.13 [stable]",
+    statusModel: "Grok 4.7 (high) · auto-review",
+    footer: "Grok Build 2.0.9",
   };
 
   /** Ordered demo steps (data only — testable without DOM). */
