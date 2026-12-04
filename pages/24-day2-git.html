@@ -104,7 +104,7 @@
 </ul>
 </div>
 </div>
-<p class="why">Stay on <strong>Ask</strong> permission mode while learning git. If Grok wants a destructive command, deny it and say: “Only status, diff, and a normal commit—no force or reset.”</p>
+<p class="why">Keep <strong>Always-approve</strong> off (stay in <strong>Auto</strong> or switch to <strong>Ask permission mode</strong> in <code>/settings</code>—not read-only Ask mode) while learning git. If Grok wants a destructive command, deny it and say: “Only status, diff, and a normal commit—no force or reset.”</p>
 
 <div class="prompt-pair">
   <div class="prompt-box bad"><div class="label">Do not send</div>
@@ -158,7 +158,7 @@ git commit -m "Add restart button and win message"</code></pre></div>
     <div class="pre-wrap"><pre><code>git init
 git status</code></pre></div>
   </li>
-  <li>Start Grok in that folder. Stay on <strong>Ask</strong> mode.</li>
+  <li>Start Grok in that folder. Keep <strong>Always-approve</strong> off (use <strong>Auto</strong> or <strong>Ask permission mode</strong> so Grok still checks risky commands; do not switch to read-only Ask mode, which refuses shell commands).</li>
   <li>Send the “Goal: Help me prepare a safe git commit…” prompt above (copy the whole box).</li>
   <li>Read Grok’s summary. Open the real <code>git diff</code> yourself. Confirm no secrets.</li>
   <li>If the draft message is good, reply: “Yes—stage only these files: …” and list them. Approve the commit command when Grok proposes it. If anything looks wrong, say “No commit. Stop.”</li>

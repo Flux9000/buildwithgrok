@@ -53,7 +53,7 @@ assert(!/--experimental-memory/.test(sessions), "sessions does not teach --exper
 assert(/GROK_MEMORY=1/.test(sessions), "sessions teaches GROK_MEMORY=1");
 assert(/\[memory\] enabled/.test(sessions), "sessions teaches [memory] enabled");
 
-assert(!/--no-auto-update/.test(auto), "headless lesson does not teach removed --no-auto-update");
+assert(/--no-auto-update/.test(auto), "headless lesson teaches --no-auto-update for CI/scripts");
 assert(/-p/.test(auto) && /--single/.test(auto), "headless still teaches -p / --single");
 assert(/--permission-mode/.test(auto), "headless mentions --permission-mode");
 const skipRow = auto.match(/<tr><td>Skip prompts[\s\S]*?<\/tr>/i);
