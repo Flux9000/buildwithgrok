@@ -48,8 +48,8 @@
       { "cmd": "/edit-prompt", "aliases": [], "framing": "Open an external editor for the prompt in either render mode. Typing /edit-prompt starts an empty draft; to edit an existing draft use the command palette or Ctrl+G in minimal mode." },
       { "cmd": "/find", "aliases": [], "gated": "fullscreen only" },
       { "cmd": "/jump", "aliases": [], "gated": "fullscreen only" },
-      { "cmd": "/timeline", "aliases": [], "gated": "fullscreen only", "framing": "Timeline / turn navigation surface (fullscreen only; hidden in minimal mode)." },
-      { "cmd": "/recap", "aliases": ["/summarize"] },
+      { "cmd": "/timeline", "aliases": [], "gated": "fullscreen only", "framing": "Toggle the timeline sidebar (per-turn tick rail). Fullscreen only; hidden in minimal mode." },
+      { "cmd": "/recap", "aliases": ["/summarize"], "gated": "sessionRecap capability" },
       { "cmd": "/share", "aliases": [] }
     ],
     "model_mode": [
@@ -117,13 +117,13 @@
       { "cmd": "/logout", "aliases": [] },
       { "cmd": "/usage", "aliases": ["/cost"] },
       { "cmd": "/privacy", "aliases": [] },
-      { "cmd": "/feedback", "aliases": [], "framing": "Opens a dedicated report pane (Enter sends, Esc discards). A message prefills the pane. In --minimal, a message still sends immediately. Images can be attached." },
+      { "cmd": "/feedback", "aliases": [], "framing": "Bare /feedback opens a dedicated report pane in every mode (Enter sends, Esc closes; Drafts tab saves failed/agent-drafted reports). /feedback <message> sends immediately in any mode." },
       { "cmd": "/import-claude", "aliases": [] },
       { "cmd": "/release-notes", "aliases": ["/changelog"] },
-      { "cmd": "/debug", "aliases": [] },
+      { "cmd": "/debug", "aliases": [], "args": "[scroll|fps|log]", "framing": "Toggle debug overlays (/debug scroll, /debug fps, /debug log). Registered on every binary; listed in menus only on debug builds." },
       { "cmd": "/voice", "aliases": [] },
       { "cmd": "/toggle-mouse-reporting", "aliases": [] },
-      { "cmd": "/announcements", "aliases": [], "args": "hide|show", "framing": "Show or hide product announcement banners (Usage: /announcements hide|show)." },
+      { "cmd": "/announcements", "aliases": [], "args": "hide|show", "gated": "active session announcements", "framing": "Show or hide product announcement banners (Usage: /announcements hide|show)." },
       { "cmd": "/transcript", "aliases": [], "framing": "View the full conversation transcript in your pager ($PAGER)." },
       { "cmd": "/expand", "aliases": [], "gated": "minimal mode only", "framing": "Re-print the last collapsed block, fully expanded. Only available in minimal mode (--minimal)." }
     ],
@@ -131,22 +131,19 @@
       {
         "cmd": "/gboom",
         "aliases": [],
-        "framing": "Hidden easter egg (binary label). Mini game-style overlay; needs a graphics-capable terminal (kitty, Ghostty, WezTerm, iTerm2). Not a primary learning path."
-      },
-      {
-        "cmd": "/scroll-debug",
-        "aliases": [],
-        "framing": "Developer/debug scroll diagnostics HUD. Advanced; not for everyday learners."
+        "framing": "Hidden easter egg (never listed in the slash dropdown; runs when typed bare as /gboom). Mini game-style overlay; needs a graphics-capable terminal (kitty, Ghostty, WezTerm, iTerm2). Not a primary learning path."
       }
     ]
   },
   "false_or_non_commands": [
     "/yolo",
     "/alwaysapprove",
-    "/comp"
+    "/comp",
+    "/scroll-debug"
   ],
   "notes_false": [
     "/yolo is a CLI flag alias for --always-approve, not a slash command.",
-    "/comp is only a filter prefix example for /compact, not a command name."
+    "/comp is only a filter prefix example for /compact, not a command name.",
+    "/scroll-debug is not a standalone slash command in the pager; use /debug scroll (or GROK_SCROLL_DEBUG=1)."
   ]
 }

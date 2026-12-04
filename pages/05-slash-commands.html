@@ -99,8 +99,8 @@
 <div class="cmd-item"><h4>/cd [path]</h4><p><strong>What it does:</strong> Changes the <strong>working directory for new agents</strong> (confirmed in the Grok Build 1.0.95 changelog for dashboard welcome-screen sessions). Example shape: <code>/cd path/to/project</code>. If it is missing from your menu, trust <code>/help</code> for your build.</p></div>
 <div class="cmd-item"><h4>/find [text]</h4><p>Search the conversation history (the messages above the typing box) for text. <strong>Fullscreen only</strong> (hidden in minimal mode—run <code>/fullscreen</code> if needed).</p></div>
 <div class="cmd-item"><h4>/jump</h4><p>Jump to a turn in the conversation (navigate the transcript by turn). <strong>Fullscreen only.</strong></p></div>
-<div class="cmd-item"><h4>/timeline</h4><p>Open the timeline / turn-navigation surface for this session. <strong>Fullscreen only</strong> (hidden in minimal mode).</p></div>
-<div class="cmd-item"><h4>/recap</h4><div class="aliases">/summarize</div><p>Summarize the session so far (handy before compact or handoff).</p></div>
+<div class="cmd-item"><h4>/timeline</h4><p>Toggle the timeline sidebar (per-turn tick rail). <strong>Fullscreen only</strong> (hidden in minimal mode).</p></div>
+<div class="cmd-item"><h4>/recap</h4><div class="aliases">/summarize</div><p>Summarize the session so far (handy before compact or handoff). Only appears when session recap is enabled by your session backend.</p></div>
 <div class="cmd-item"><h4>/share</h4><p>Share this session via URL when sharing is available for your account/build. If disabled, Grok will say so.</p></div>
 <div class="cmd-item"><h4>/quit</h4><div class="aliases">/exit</div><p>Leaves Grok and returns you to the normal terminal.</p></div>
 <div class="cmd-item"><h4>/home</h4><div class="aliases">/welcome</div><p>Leaves the session and returns to the welcome screen (there is no default key binding for this—slash only).</p></div>
@@ -169,21 +169,20 @@
 <div class="cmd-item"><h4>/login · /logout</h4><p>Authenticate or sign out without leaving the app shell awkwardly.</p></div>
 <div class="cmd-item"><h4>/usage</h4><div class="aliases">/cost</div><p>Credit usage / billing: bare <code>/usage</code> or <code>/usage manage</code>.</p></div>
 <div class="cmd-item"><h4>/privacy</h4><p>Show or toggle privacy / data-retention status (<code>opt-in</code> / <code>opt-out</code>). Team rules may restrict who can toggle.</p></div>
-<div class="cmd-item"><h4>/feedback</h4><p>Report an issue or send feedback. Opens a <strong>dedicated report pane</strong>: <kbd>Enter</kbd> sends, <kbd>Esc</kbd> discards. A message (<code>/feedback Something broke</code>) <em>prefills</em> the pane so you can edit first. In <code>--minimal</code>, a message still sends immediately. You can attach images when the pane supports it.</p></div>
+<div class="cmd-item"><h4>/feedback</h4><p>Report an issue or send feedback. Bare <code>/feedback</code> opens a <strong>dedicated report pane</strong> in every mode (including <code>--minimal</code>): <kbd>Enter</kbd> sends, <kbd>Esc</kbd> closes, and its Drafts tab holds failed or agent-drafted reports. Passing text (<code>/feedback Something broke</code>) sends immediately in any mode (and saves to Drafts if sending fails). You can attach images when the pane supports it.</p></div>
 <div class="cmd-item"><h4>/import-claude</h4><p>Import settings from Claude Code (<code>~/.claude</code>): permissions, env, MCP, hooks, paths.</p></div>
 <div class="cmd-item"><h4>/release-notes</h4><div class="aliases">/changelog</div><p>What changed in this Grok version.</p></div>
-<div class="cmd-item"><h4>/debug [scroll|fps|log]</h4><p>Toggle debug overlays (scroll diagnostics HUD, FPS, scroll flight recorder). For advanced troubleshooting—not everyday work.</p></div>
+<div class="cmd-item"><h4>/debug [scroll|fps|log]</h4><p>Toggle debug overlays: <code>/debug scroll</code> (scroll-diagnostics HUD; also <code>GROK_SCROLL_DEBUG=1</code>), <code>/debug fps</code> (FPS overlay), or <code>/debug log</code> (scroll flight recorder). Registered on every binary, listed in menus only on debug builds—for advanced troubleshooting, not everyday work.</p></div>
 <div class="cmd-item"><h4>/voice</h4><p>Start voice dictation when speech features are available (also Ctrl+Space / F8 when enabled in settings). Skip if you do not use voice.</p></div>
 <div class="cmd-item"><h4>/toggle-mouse-reporting</h4><p>Toggle terminal mouse reporting when selection/scroll fights your terminal. Advanced; see <code>/doctor</code> if mouse feels wrong.</p></div>
-<div class="cmd-item"><h4>/announcements</h4><p>Show or hide product announcement banners: <code>/announcements hide</code> or <code>/announcements show</code>.</p></div>
+<div class="cmd-item"><h4>/announcements</h4><p>Show or hide product announcement banners: <code>/announcements hide</code> or <code>/announcements show</code> (listed when the session has active announcements).</p></div>
 <div class="cmd-item"><h4>/transcript</h4><p>View the full conversation transcript in your system pager (<code>$PAGER</code>). Useful after a long session when you want the raw thread outside the TUI chrome.</p></div>
 <div class="cmd-item"><h4>/expand</h4><p>Re-print the last collapsed block, fully expanded. <strong>Minimal mode only</strong> (<code>--minimal</code> / <code>/minimal</code>); the install rejects it outside minimal mode.</p></div>
 </div>
 
 <div class="cmd-group" id="hidden"><h3>Hidden / fun (easter eggs)</h3>
-<p>These exist in the installed binary menu but are <strong>not</strong> part of the primary learning path. Do not use them as “core workflow.”</p>
-<div class="cmd-item" data-easter-egg="gboom"><h4>/gboom</h4><div class="aliases">Hidden easter egg</div><p>Install label: <strong>Hidden easter egg</strong>. Launches a fun GBOOM mini-game-style overlay (“knee-deep in the tokens”). Needs a <strong>graphics-capable terminal</strong> (kitty, Ghostty, WezTerm, iTerm2, etc.). If your terminal cannot render it, Grok will say so. Completely optional—ignore while learning.</p></div>
-<div class="cmd-item"><h4>/scroll-debug</h4><p>Developer scroll-diagnostics HUD. Optional debug aid, not a daily command.</p></div>
+<p>Hidden from the slash dropdown and <strong>not</strong> part of the primary learning path. Do not use as “core workflow.”</p>
+<div class="cmd-item" data-easter-egg="gboom"><h4>/gboom</h4><div class="aliases">Hidden easter egg</div><p><strong>Hidden easter egg</strong> (never listed in the slash menu; runs when typed bare as <code>/gboom</code>). Launches a fun GBOOM mini-game-style overlay (“knee-deep in the tokens”). Needs a <strong>graphics-capable terminal</strong> (kitty, Ghostty, WezTerm, iTerm2, etc.). If your terminal cannot render it, Grok will say so. Completely optional—ignore while learning.</p></div>
 </div>
 
 <div class="callout tip"><div class="mark">Skills can become commands too</div><div>
@@ -192,7 +191,7 @@
 </div></div>
 
 <div class="callout tip" id="truth"><div class="mark">Version truth</div><div>
-<p>Grok Build is a stable product, but features still gate by config/build and version (memory, auto mode, goals, sharing). When something is missing from your menu, that is usually expected—check <code>/docs</code>, <code>/release-notes</code>, and <code>~/.grok/docs/user-guide/</code> for <em>your</em> version. Academy inventory source: <code>data/slash-commands-inventory.json</code>.</p>
+<p>Grok Build is a stable product, but features still gate by config/build and version (memory, auto mode, goals, sharing). When something is missing from your menu, that is usually expected—check <a href="https://docs.grok.com/build/modes-and-commands">docs.grok.com/build</a>, <code>/docs</code>, <code>/release-notes</code>, and <code>~/.grok/docs/user-guide/</code> (default path when <code>GROK_HOME</code> is unset) for <em>your</em> version. Academy inventory source: <code>data/slash-commands-inventory.json</code>.</p>
 </div></div>
 
 <div class="callout lab"><div class="mark">Practice</div><div>

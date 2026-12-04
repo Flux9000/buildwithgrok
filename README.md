@@ -62,4 +62,4 @@ npm test
 | `css/style.css` | Design |
 | `tests/academy-integrity.mjs` | Integrity checks |
 
-Official product docs (version-exact flags): in Grok type `/docs`, or see `~/.grok/docs/user-guide/`.
+Official product docs (version-exact flags): see [docs.grok.com/build](https://docs.grok.com/build), in Grok type `/docs`, or read `~/.grok/docs/user-guide/` (default path when `GROK_HOME` is unset).
