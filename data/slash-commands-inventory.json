@@ -1,37 +1,38 @@
 {
   "source": {
-    "grokVersion": "1.0.13",
-    "docs": "~/.grok/docs/user-guide/04-slash-commands.md",
+    "grokVersion": "2.0.9",
+    "docs": "https://docs.grok.com/build/modes-and-commands",
     "relatedDocs": [
-      "~/.grok/docs/user-guide/17-sessions.md",
-      "~/.grok/docs/user-guide/23-dashboard.md",
-      "~/.grok/docs/user-guide/22-permissions-and-safety.md"
+      "https://docs.grok.com/build/features/sessions",
+      "https://docs.grok.com/build/features/dashboard",
+      "https://docs.grok.com/build/features/permissions",
+      "https://docs.grok.com/build/features/workflows",
+      "https://docs.grok.com/build/settings/reference"
     ],
-    "changelog": "~/.grok/CHANGELOG.md",
-    "binary": "~/.grok/bin/grok → ~/.grok/downloads/grok-1.0.13-macos-aarch64 (strings corroboration only)",
-    "captured": "2026-09-03",
-    "previousPin": "1.0.0"
+    "changelog": "https://grok.com/product/build/changelog",
+    "captured": "2026-12-04",
+    "previousPin": "1.0.13"
   },
   "notes": [
-    "Official user-guide lists shell + pager builtins with aliases.",
-    "Some pager commands appear in the binary menu but are abbreviated in the public guide (/help, /find, /jump, /timeline, /dashboard, /tasks, /queue, /recap, /share, /debug, /gboom).",
-    "/auto only appears when the auto permission-mode feature is enabled.",
-    "/memory /flush /dream require memory enabled; /remember is always available.",
+    "Reconciled against official Grok Build docs (docs.grok.com/build) and changelog (grok.com/product/build/changelog) on 2026-12-04 (latest TUI release 2.0.9, Dec 3, 2026).",
+    "Some pager commands appear in the binary menu but are abbreviated in the public web docs (/help, /find, /jump, /timeline, /dashboard, /tasks, /queue, /recap, /share, /debug, /gboom).",
+    "/auto-review (earlier /auto) only appears when the auto permission-mode feature is enabled.",
+    "Cross-session memory ([memory] enabled) is default on in docs.grok.com/build/settings/reference; /memory, /flush, and /dream require memory enabled; /remember is always available.",
     "/goal appears when goal mode is enabled for the session.",
     "Fullscreen-only (hidden in minimal): /find, /jump, /timeline, /theme, /tutorial, /dashboard.",
-    "Minimal-only: /expand. /edit-prompt works in either render mode (1.0.9+).",
-    "/workflows opens the extensions-modal Workflows catalog (not fullscreen-gated). Live runs are /workflow runs.",
-    "/plugin is an alias of /plugins (1.0.9+).",
-    "Skills with user-invocable:true also appear as /skill-name (not listed here).",
-    "1.0.13 vs academy 1.0.0 pin: /edit-prompt either mode; /plugin alias; /plugins update subcommand; /workflows catalog vs /workflow runs; in-place /minimal|/fullscreen; /feedback message prefills pane (immediate send only in --minimal); Never allow on permission prompts; [ui] permission_mode default is configurable.",
-    "Binary census: /cd [path] remains a real shell/menu command even though it is not a ### heading in 04-slash-commands.md on 1.0.13.",
-    "Shell-advertised /hooks-list|/hooks-trust|/hooks-add|/hooks-remove|/hooks-untrust remain real; pager folds most into /hooks modal (see 10-hooks.md).",
-    "Binary strings alone are noisy (path fragments, crypto, crates). Authority order: user-guide headings → product menu labels (name/name + description) → shell Usage: lines → raw strings."
+    "Minimal-only: /expand. /edit-prompt works in either render mode.",
+    "/workflows opens the extensions-modal Workflows catalog (not fullscreen-gated). Live runs are /workflow runs. Workflows in 2.0 are JavaScript modules (.js); legacy .rhai files are converted automatically.",
+    "/plugin is an alias of /plugins; /connectors is an alias of /mcps.",
+    "Skills with user-invocable: true also appear as /skill-name (not listed here). /resume-claude and /resume-codex are now documented as core TUI commands in docs.grok.com/build/modes-and-commands.",
+    "2.0.9 vs 1.0.13: unified 2.0 CLI, Grok 4.7 flagship, Auto (auto-review) default in TUI, Ctrl+C cancels turns (Esc never cancels), Ctrl+R opens session picker, /auto-review, /remote, /create-workflow, /learn, /density, /models, /resume-claude, /resume-codex, /mcps alias /connectors."
   ],
   "builtins": {
     "session": [
       { "cmd": "/new", "aliases": ["/clear"] },
       { "cmd": "/resume", "aliases": [] },
+      { "cmd": "/resume-claude", "aliases": [] },
+      { "cmd": "/resume-codex", "aliases": [] },
+      { "cmd": "/remote", "aliases": [], "framing": "Pair a phone or web browser to watch and steer the current session (Grok Build 2.0+)." },
       { "cmd": "/compact", "aliases": [] },
       { "cmd": "/context", "aliases": [] },
       { "cmd": "/session-info", "aliases": ["/status", "/info"] },
@@ -53,17 +54,19 @@
     ],
     "model_mode": [
       { "cmd": "/model", "aliases": ["/m"] },
+      { "cmd": "/models", "aliases": [] },
       { "cmd": "/effort", "aliases": [] },
       { "cmd": "/always-approve", "aliases": [] },
-      { "cmd": "/auto", "aliases": [], "gated": "feature auto permission-mode" },
+      { "cmd": "/auto-review", "aliases": [], "gated": "feature auto permission-mode", "framing": "Toggle Auto permission mode (classifier approves safe tools; earlier named /auto)." },
       { "cmd": "/plan", "aliases": [] },
       { "cmd": "/view-plan", "aliases": ["/show-plan", "/plan-view"] },
       { "cmd": "/multiline", "aliases": ["/ml"] },
       { "cmd": "/history", "aliases": [] },
       { "cmd": "/vim-mode", "aliases": [] },
-      { "cmd": "/minimal", "aliases": [], "framing": "Switch this session to experimental scrollback-native mode in place (no restart). Session-scoped; does not write config.toml." },
+      { "cmd": "/minimal", "aliases": [], "framing": "Switch this session to scrollback-native mode in place (no restart). Session-scoped; does not write config.toml." },
       { "cmd": "/fullscreen", "aliases": ["/full"], "framing": "Switch this session back to standard fullscreen TUI in place (no restart)." },
-      { "cmd": "/compact-mode", "aliases": [] }
+      { "cmd": "/compact-mode", "aliases": [] },
+      { "cmd": "/density", "aliases": [], "framing": "Switch output detail level: Detailed, Diff focus, Balanced, Grouped, or Compact." }
     ],
     "memory": [
       { "cmd": "/remember", "aliases": [] },
@@ -81,7 +84,7 @@
       { "cmd": "/hooks-add", "aliases": [], "gated": "shell-advertised; may be hidden from pager slash menu", "framing": "Add a custom hook file or directory (Usage: /hooks-add <path> or /hooks add <path>)." },
       { "cmd": "/hooks-remove", "aliases": [], "gated": "shell-advertised; may be hidden from pager slash menu", "framing": "Remove a custom hook path (Usage: /hooks-remove <path>)." },
       { "cmd": "/hooks-untrust", "aliases": [], "gated": "shell-advertised; may be hidden from pager slash menu", "framing": "Revoke project trust for hooks/folder-trust." },
-      { "cmd": "/mcps", "aliases": [] },
+      { "cmd": "/mcps", "aliases": ["/connectors"] },
       { "cmd": "/config-agents", "aliases": ["/agents"] },
       { "cmd": "/personas", "aliases": [] }
     ],
@@ -95,6 +98,8 @@
       { "cmd": "/deep-research", "aliases": [] },
       { "cmd": "/workflow", "aliases": [], "framing": "Launch or manage a saved workflow by display name. Bare /workflow prints a text overview. /workflow runs is the live run dashboard (fullscreen pane; text overview in minimal). Named launches accept --agent-budget N and --effort LEVEL." },
       { "cmd": "/workflows", "aliases": [], "framing": "Opens the extensions modal on the Workflows catalog tab (built-ins, project .grok/workflows/, user ~/.grok/workflows/). Not the live run list — that is /workflow runs." },
+      { "cmd": "/create-workflow", "aliases": [], "framing": "Create a new JavaScript workflow from a plain-English description." },
+      { "cmd": "/learn", "aliases": [], "framing": "Turn a completed session into a reusable workflow or skill." },
       { "cmd": "/dashboard", "aliases": ["/agents-dashboard", "/sessions"], "gated": "fullscreen only" },
       { "cmd": "/tasks", "aliases": [] },
       { "cmd": "/queue", "aliases": [] }

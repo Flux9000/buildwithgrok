@@ -1,5 +1,5 @@
 /**
- * Cross-lesson 1.0.13 product facts (keyboard, memory, headless, git).
+ * Cross-lesson 2.0.9 product facts (keyboard, memory, headless, git).
  * Complements slash-accuracy-unit.mjs (inventory/encyclopedia).
  * Run: node tests/module-accuracy-unit.mjs
  */
@@ -45,9 +45,9 @@ const captured = String(inv.source.captured || "");
 
 assert(!/Ctrl\+S[\s\S]{0,80}session picker/i.test(keys), "keyboard does not teach Ctrl+S as session picker");
 assert(/stash/i.test(keys) && /Ctrl\+S/.test(keys), "keyboard teaches Ctrl+S as draft stash");
-assert(/F3/.test(keys) && /\/resume/.test(keys), "keyboard teaches F3 /resume as session picker");
+assert(/Ctrl\+R/.test(keys) && /\/resume/.test(keys), "keyboard teaches Ctrl+R /resume as session picker");
 assert(/stash/i.test(cheat) && /Ctrl\+S/.test(cheat), "cheatsheet Ctrl+S is stash");
-assert(/F3/.test(cheat), "cheatsheet mentions F3");
+assert(/Ctrl\+R/.test(cheat), "cheatsheet mentions Ctrl+R");
 
 assert(!/--experimental-memory/.test(sessions), "sessions does not teach --experimental-memory");
 assert(/GROK_MEMORY=1/.test(sessions), "sessions teaches GROK_MEMORY=1");
@@ -71,9 +71,9 @@ assert(
 assert(start.includes(`bash -s ${pin}`), `getting started pin example is ${pin}`);
 assert(!/bash -s 0\.1\.42/.test(start), "getting started does not recommend 0.1.42");
 
-assert(/Ask<\/strong>\s*\(default\)/.test(safety), "safety teaches Ask as default");
+assert(/Auto<\/strong>\s*\(default in Terminal UI\)/.test(safety), "safety teaches Auto as TUI default");
 assert(/Never allow/.test(safety), "safety teaches Never allow");
-assert(/Ask mode \(default\)/.test(first), "first session teaches Ask as default");
+assert(/Auto mode \(default in the Terminal UI\)/.test(first), "first session teaches Auto as TUI default");
 assert(/Never allow/.test(first), "first session teaches Never allow");
 assert(/either render mode|in either/i.test(slash), "encyclopedia: /edit-prompt either mode");
 assert(/catalog/i.test(wf) && /\/workflow runs/.test(wf), "workflows lesson: catalog vs /workflow runs");
@@ -104,7 +104,7 @@ if (installed) {
 
 assert(/grok clone/.test(git), "day-2 git mentions grok clone");
 assert(/in place/i.test(tui) && /\/minimal/.test(tui), "TUI lesson: /minimal switches in place");
-assert(/F3/.test(dash) || /session picker/.test(dash), "dashboard distinguishes resume picker");
+assert(/Ctrl\+R/.test(dash) || /session picker/.test(dash), "dashboard distinguishes resume picker");
 assert(/status_line/.test(cfg), "config mentions optional status line");
 assert(/https:\/\//.test(mcp) && /HTTP/.test(mcp), "MCP lesson: http(s) URL is HTTP server");
 

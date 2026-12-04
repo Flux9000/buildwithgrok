@@ -57,7 +57,7 @@ grok logout</code></pre></div>
 
 <h2>While learning — safe defaults</h2>
 <ul class="clean-list">
-  <li>Stay in permission <strong>ask</strong> mode</li>
+  <li>Keep <strong>Always-approve</strong> off (stay in Auto <code>auto-review</code> or Ask permission mode)</li>
   <li>Put verification in every real task</li>
   <li>Use <code>@</code> when you know the file</li>
   <li>Prefer small slices over mega-prompts</li>
@@ -67,13 +67,16 @@ grok logout</code></pre></div>
 <h2>Keys (plain English)</h2>
 <div class="pre-wrap"><pre><code>Enter     send message
 Tab       switch history ↔ typing box
-Esc       cancel work / close menus (careful with double-Esc)
-Ctrl+N    new session
+Ctrl+C    cancel running turn (clears non-empty prompt draft first)
+Esc       close menus; when idle, Esc Esc clears draft or opens rewind (never cancels a turn)
+Ctrl+N    new session (press twice)
 Ctrl+O    toggle always-approve (keep off at first)
-Shift+Tab cycle Normal / Plan / Auto (when enabled) / Always-approve
+Shift+Tab cycle Agent / Plan / Ask (read-only) / Auto (when available) / Always-approve
 Ctrl+P    command palette
 Ctrl+S    stash / restore the prompt draft (not the session list)
-F3        session picker (/resume)
+Ctrl+R    session picker (/resume)
+F2        settings (also Ctrl+,)
+Ctrl+Q    quit (press twice; also Ctrl+D)
 Ctrl+\    agent dashboard
 @         attach file
 /         slash commands</code></pre></div>
@@ -88,17 +91,17 @@ Ctrl+\    agent dashboard
 
 <input class="filter-box" id="cmd-filter" type="search" placeholder="Filter quick list…" />
 <div class="cmd-group">
-<div class="cmd-item"><h3>Session</h3><p>/new /resume /compact /context /session-info /fork /rewind (/undo) /rename /copy /export /delete /cd /find /jump /timeline /recap /share /quit /home</p></div>
-<div class="cmd-item"><h3>Modes</h3><p>/model /effort /always-approve /auto (gated) /plan /view-plan /multiline /vim-mode /minimal /fullscreen /compact-mode</p></div>
-<div class="cmd-item"><h3>Memory</h3><p>/remember (always) · /memory /flush /dream (need memory enabled)</p></div>
-<div class="cmd-item"><h3>Extensions</h3><p>/skills /plugins (/plugin) /marketplace /hooks (/hooks-list · /hooks-trust · /hooks-add · /hooks-remove · /hooks-untrust shell) /mcps /config-agents /personas /workflows (catalog)</p></div>
-<div class="cmd-item"><h3>Automation &amp; multi-session</h3><p>/loop /goal (gated) /deep-research /workflow (/workflow runs = live runs) /dashboard (/agents-dashboard, /sessions) /tasks /queue</p></div>
+<div class="cmd-item"><h3>Session</h3><p>/new /resume /resume-claude /resume-codex /remote /compact /context /session-info /fork /rewind (/undo) /rename /copy /export /delete /cd /find /jump /timeline /recap /share /quit /home</p></div>
+<div class="cmd-item"><h3>Modes</h3><p>/model /models /effort /always-approve /auto-review (gated; earlier /auto) /plan /view-plan /multiline /vim-mode /minimal /fullscreen /compact-mode /density</p></div>
+<div class="cmd-item"><h3>Memory</h3><p>/remember (always) · /memory /flush /dream (cross-session memory is on by default)</p></div>
+<div class="cmd-item"><h3>Extensions</h3><p>/skills /plugins (/plugin) /marketplace /hooks (/hooks-list · /hooks-trust · /hooks-add · /hooks-remove · /hooks-untrust shell) /mcps (/connectors) /config-agents /personas /workflows (catalog)</p></div>
+<div class="cmd-item"><h3>Automation &amp; multi-session</h3><p>/loop /goal (gated) /deep-research /workflow (/workflow runs = live runs) /create-workflow /learn /dashboard (/agents-dashboard, /sessions) /tasks /queue</p></div>
 <div class="cmd-item"><h3>Help &amp; account</h3><p>/help /docs /tutorial (/onboarding, /tour) /doctor /theme /settings /timestamps /btw /login /logout /usage /privacy /feedback /import-claude /release-notes /debug /announcements /transcript /edit-prompt /expand (minimal)</p></div>
 <div class="cmd-item" data-easter-egg="gboom"><h3>Hidden / fun</h3><p><code>/gboom</code> — easter-egg mini overlay (graphics terminal). Not a learning path. See <a href="05-slash-commands.html#hidden">Slash Commands → Hidden</a>.</p></div>
 </div>
 
 <div class="callout tip"><div class="mark">Version truth</div><div>
-<p>Reconciled for Grok <strong>1.0.13</strong>. If something here disagrees with your install, trust in-app <code>/docs</code>, <code>/release-notes</code>, and <code>~/.grok/docs/user-guide/</code>. Inventory file: <code>data/slash-commands-inventory.json</code>.</p>
+<p>Reconciled for Grok Build <strong>2.0.9</strong> (checked 4 December 2026). If something here disagrees with your install, trust <a href="https://docs.grok.com/build">docs.grok.com/build</a>, in-app <code>/docs</code>, and <code>/release-notes</code>. Inventory file: <code>data/slash-commands-inventory.json</code>.</p>
 </div></div>
 
         
@@ -108,7 +111,7 @@ Ctrl+\    agent dashboard
 <tbody>
 <tr><td>Many sessions overview</td><td><code>/dashboard</code> · aliases <code>/sessions</code>, <code>/agents-dashboard</code> · <code>grok dashboard</code></td></tr>
 <tr><td>Delete this session</td><td><code>/delete</code> (confirm) · resume list <kbd>d</kbd> <kbd>y</kbd> · dashboard <kbd>Ctrl+X</kbd> twice</td></tr>
-<tr><td>Undo turns / files</td><td><code>/rewind</code> or <code>/undo</code></td></tr>
+<tr><td>Undo conversation turns (leaves files on disk)</td><td><code>/rewind</code> or <code>/undo</code> (use git to revert files)</td></tr>
 <tr><td>Recurring check</td><td><code>/loop 10m …</code></td></tr>
 <tr><td>Long shell job</td><td>Background · <kbd>Ctrl+B</kbd> · tasks pane</td></tr>
 <tr><td>Multi-hour migration</td><td><code>/goal</code></td></tr>

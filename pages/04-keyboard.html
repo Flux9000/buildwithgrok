@@ -67,10 +67,11 @@
 <tbody>
 <tr><td><kbd>Enter</kbd></td><td>Send your message (or queue it if Grok is already working)</td></tr>
 <tr><td><kbd>Tab</kbd></td><td>Switch between typing box and history</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>Stop the current work / close some menus (see table below)</td></tr>
-<tr><td><kbd>Ctrl+N</kbd></td><td>Start a new empty session</td></tr>
+<tr><td><kbd>Ctrl+C</kbd></td><td>Cancel the running turn (if the focused prompt has text, the first press clears the text instead)</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close open menus/overlays; when idle, <kbd>Esc</kbd> twice clears your draft or opens rewind (never cancels a running turn)</td></tr>
+<tr><td><kbd>Ctrl+N</kbd></td><td>Start a new empty session (press twice)</td></tr>
 <tr><td><kbd>Ctrl+O</kbd></td><td>Toggle “always approve tools” (YOLO). Leave this off while learning</td></tr>
-<tr><td><kbd>Shift+Tab</kbd></td><td>Cycle modes: normal work → plan-first → auto (when enabled) → always-approve</td></tr>
+<tr><td><kbd>Shift+Tab</kbd></td><td>Cycle modes: Agent → Plan → Ask (read-only) → Auto (when available) → Always-approve</td></tr>
 <tr><td><kbd>Ctrl+P</kbd> or <kbd>?</kbd></td><td>Open the command palette (searchable list of actions)</td></tr>
 <tr><td><code>@</code></td><td>Attach a file (not a Ctrl chord—just type the character)</td></tr>
 <tr><td><code>/</code></td><td>Open slash commands</td></tr>
@@ -81,14 +82,14 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Situation</th><th>Key</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>Grok is working on a turn</td><td><kbd>Esc</kbd></td><td>Usually <strong>cancels</strong> that work. Your half-typed draft is often kept</td></tr>
-<tr><td>Grok is working; you typed a draft</td><td><kbd>Ctrl+C</kbd> once</td><td>Often <strong>clears the draft</strong> first, without cancelling</td></tr>
-<tr><td>Draft already empty; turn still running</td><td><kbd>Ctrl+C</kbd> again</td><td>Cancels the turn</td></tr>
-<tr><td>Idle; you typed text; prompt focused</td><td>Esc twice quickly</td><td>Clears the prompt</td></tr>
-<tr><td>Idle; prompt empty; you have history</td><td>Esc twice quickly</td><td>May open <strong>rewind</strong> (same as <code>/rewind</code> / <code>/undo</code>)—not “go back focus”</td></tr>
+<tr><td>Grok is working; prompt empty (or unfocused)</td><td><kbd>Ctrl+C</kbd></td><td><strong>Cancels</strong> the running turn</td></tr>
+<tr><td>Grok is working; prompt focused with draft text</td><td><kbd>Ctrl+C</kbd> once</td><td><strong>Clears the draft</strong> first, without cancelling; press <kbd>Ctrl+C</kbd> again to cancel the turn</td></tr>
+<tr><td>Grok is working on a turn</td><td><kbd>Esc</kbd></td><td>Does <strong>not</strong> cancel the turn—shows a hint to press <kbd>Ctrl+C</kbd> (and double-Esc does not clear or rewind while busy)</td></tr>
+<tr><td>Idle; you typed text; prompt focused</td><td><kbd>Esc</kbd> twice quickly</td><td>Clears the prompt</td></tr>
+<tr><td>Idle; prompt empty; you have history</td><td><kbd>Esc</kbd> twice quickly</td><td>Opens <strong>rewind</strong> (same as <code>/rewind</code> / <code>/undo</code>)—not “go back focus”</td></tr>
 </tbody></table></div>
 <div class="callout warn"><div class="mark">Beginner tip</div><div>
-<p>If you only wanted to stop Grok, press Esc once and wait. Avoid mashing Esc repeatedly or you might open rewind by mistake.</p>
+<p>To stop Grok mid-work, press <kbd>Ctrl+C</kbd> (not <kbd>Esc</kbd>). When Grok is idle, avoid mashing <kbd>Esc</kbd> repeatedly or you may open rewind by mistake.</p>
 </div></div>
 
 <h2 id="scroll">Moving in history</h2>
@@ -109,7 +110,9 @@
 <tr><td><kbd>Ctrl+T</kbd></td><td>Toggle the to-do list pane</td></tr>
 <tr><td><kbd>Ctrl+G</kbd></td><td>Full TUI: toggle <strong>tasks</strong> pane (background work). Minimal mode: may mean “edit draft in external editor” instead—use <code>/tasks</code> or the palette if the chord conflicts</td></tr>
 <tr><td><kbd>Ctrl+S</kbd> (or <kbd>Alt+S</kbd>)</td><td>Stash the current draft (text/images) so you can send something else; empty prompt restores it. Not the session picker.</td></tr>
-<tr><td><kbd>F3</kbd></td><td>Session picker (same idea as <code>/resume</code>)—open an old chat</td></tr>
+<tr><td><kbd>Ctrl+R</kbd></td><td>Session picker (same as <code>/resume</code>)—open an old chat (when scrollback is focused and mouse-reporting toggle is enabled, toggles mouse capture instead)</td></tr>
+<tr><td><kbd>F2</kbd> (or <kbd>Ctrl+,</kbd>)</td><td>Open Settings</td></tr>
+<tr><td><kbd>Ctrl+Q</kbd> / <kbd>Ctrl+D</kbd></td><td>Quit Grok Build (press twice)</td></tr>
 <tr><td>Empty prompt + <kbd>↑</kbd></td><td>If follow-ups are queued, select those first; otherwise browse prompts you sent earlier</td></tr>
 <tr><td><kbd>Ctrl+.</kbd> or <kbd>Ctrl+X</kbd></td><td>Keyboard shortcuts help (Ctrl+X is the reliable fallback on many terminals)</td></tr>
 </tbody></table></div>
