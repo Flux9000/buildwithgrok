@@ -111,18 +111,18 @@
 <p>Want the desktop app instead? That's the Grok Build desktop app (formerly Cursor) — see <a href="cursor-is-now-grok-build.html#desktop-vs-terminal">Desktop app vs terminal</a>, or <a href="grok-build-install.html#which">Desktop or Terminal? Install Grok Build</a> for install steps on every platform. Coming from Cursor? Use the <a href="coming-from-cursor.html">migration checklist</a>.</p>
 </div></div>
 
-<h3>macOS, Linux, or Windows Git Bash</h3>
-<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/install.sh | bash</code></pre></div>
+<h3>macOS, Linux, or Windows Git Bash / WSL</h3>
+<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/unified/install.sh | bash</code></pre></div>
 <p>What this means, piece by piece:</p>
 <ul>
   <li><code>curl</code> downloads a file from the internet.</li>
-  <li>The URL is the official install script.</li>
+  <li>The URL is the official unified install script (Grok Build 2.0+).</li>
   <li><code>| bash</code> means “run that script.”</li>
 </ul>
 
 <h3>Windows PowerShell (if you prefer PowerShell)</h3>
-<div class="pre-wrap"><pre><code>irm https://x.ai/cli/install.ps1 | iex</code></pre></div>
-<p>The PowerShell installer also adds Grok’s folder to your User PATH so the <code>grok</code> command is found later. You may need to <strong>close and reopen</strong> the terminal after install.</p>
+<div class="pre-wrap"><pre><code>irm https://x.ai/cli/unified/install.ps1 | iex</code></pre></div>
+<p>The PowerShell installer adds Grok’s folder to your User PATH so the <code>grok</code> command is found later, and from release 2.0.9 it also includes Git. You may need to <strong>close and reopen</strong> the terminal after install.</p>
 
 <div class="you-will-see"><strong>What success looks like</strong>
 <p>The script prints progress and finishes without a scary red error. Then you can run version check (next section). If the terminal says <code>command not found: grok</code>, close the terminal completely, open a new one, and try again. PATH updates often need a new window.</p>
@@ -136,8 +136,8 @@
 </ul>
 </div>
 
-<p>Optional: install a specific version (only if a tutorial asks for one—this academy is written for <strong>1.0.13</strong>):</p>
-<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/install.sh | bash -s 1.0.13</code></pre></div>
+<p>Optional: install a specific version (only if a tutorial asks for one—this academy is checked against <strong>2.0.9</strong>):</p>
+<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/unified/install.sh | bash -s 2.0.9</code></pre></div>
 
 <p>Later, to update to the newest version anytime:</p>
 <div class="pre-wrap"><pre><code>grok update</code></pre></div>
@@ -296,7 +296,7 @@ cat hi.js</code></pre></div>
         <div class="wrap narrow">
           <div>
             <h3>Build With Grok</h3>
-            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <a href="https://docs.grok.com/build">docs.grok.com/build</a>, in-app <code>/docs</code>, and <code>~/.grok/docs/user-guide/</code> (default when <code>GROK_HOME</code> is unset).</p>
           </div>
           <div class="footer-links">
             <a href="../index.html">Home</a>

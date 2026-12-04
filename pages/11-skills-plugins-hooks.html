@@ -61,21 +61,21 @@ user-invocable: true
 2. Ask what project folder we are in
 3. Stop — do not edit files</code></pre></div>
 <p>If <code>user-invocable: true</code> (the usual default when you create a skill), you can also run it like <code>/hello-skill</code> from the slash menu.</p>
-<div class="callout tip"><div class="mark">Important on Grok Build 1.0.13</div><div>
-<p><strong>Not every skill is a slash command.</strong> Some bundled specialist skills ship with <code>user-invocable: false</code>. Grok can still load them when your task matches (game art pipelines, office-doc helpers, and similar), but they <strong>do not</strong> appear as <code>/skill-name</code> in the <code>/</code> menu. On recent installs that often includes bundled names like <code>game-asset-core</code>, <code>game-tilesets</code>, <code>docx</code>, <code>pdf</code>, and <code>pptx</code>—unless you override them with your own copy under <code>~/.grok/skills/</code>.</p>
+<div class="callout tip"><div class="mark">Important on Grok Build 2.0.9</div><div>
+<p><strong>Visibility frontmatter matters.</strong> By default, a skill has <code>user-invocable: true</code> so it appears as <code>/skill-name</code>. Per <a href="https://docs.grok.com/build/features/skills-plugins-marketplaces">Skills, plugins, and marketplaces</a>, setting <code>user-invocable: false</code> hides a skill from <strong>both you and the model</strong> (only the literal <code>true</code> counts; <code>yes</code> is treated as false). To keep a skill slash-only so the model cannot auto-load it on its own, set <code>disable-model-invocation: true</code>.</p>
 <p>If a skill you expected as <code>/something</code> is missing, check its <code>SKILL.md</code> frontmatter and trust in-product <code>/skills</code> / <code>/help</code> for <em>your</em> build. Built-in commands always win over a skill with the same name; use <code>/user:name</code> or <code>/local:name</code> when you need to force a skill scope.</p>
 </div></div>
 <p>Project skills can live in <code>.grok/skills/</code> inside a repo so teammates share them.</p>
 
 <h2>Coming from Claude, Cursor, or Codex?</h2>
-<p>Official product onboarding (<code>/tutorial</code>) points at skills that <strong>continue a recent session</strong> from another agent tool—when those skills are installed and invocable on your machine:</p>
+<p>Grok Build includes session-resume and settings-import commands for moving from other coding CLIs:</p>
 <ul class="clean-list">
-  <li><code>/resume-claude</code> — pick up a recent Claude Code session</li>
-  <li><code>/resume-codex</code> — pick up a recent Codex session</li>
-  <li><code>/resume-cursor</code> — pick up a recent Cursor session</li>
+  <li><code>/resume-claude [session]</code> — pick up a recent Claude Code session (core TUI command in <a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>)</li>
+  <li><code>/resume-codex [session]</code> — pick up a recent Codex session (core TUI command)</li>
+  <li><code>/resume-cursor</code> — pick up a recent Cursor session (when available via Cursor compatibility / skills)</li>
 </ul>
-<p>These are <strong>skills</strong> (not core session builtins like <code>/resume</code>). If they are missing from your menu, install or enable them via <code>/skills</code>, or ask Grok to help migrate settings with <code>/import-claude</code> (Claude settings import) and project rules/MCP discovery. For a full inventory of what Grok found in a repo, run <code>grok inspect</code> from a normal terminal when your install supports it.</p>
-<p>Moving from the Cursor app or Cursor CLI? The <a href="coming-from-cursor.html">Coming from Cursor checklist</a> covers what keeps working and what to change. The Grok Build 2.0 announcement also lists <code>/import-claude</code>, <code>/resume-claude</code>, and <code>/resume-codex</code>: see <a href="grok-build-tui-whats-new.html#bring-setup">What’s New in the TUI (2.0)</a>.</p>
+<p>You can also import Claude Code settings with <code>/import-claude</code>, and run <code>grok inspect</code> from a normal terminal to see every rule, skill, agent, hook, and MCP server Grok loaded in a repo.</p>
+<p>Moving from the Cursor app or Cursor CLI? The <a href="coming-from-cursor.html">Coming from Cursor checklist</a> covers what keeps working and what to change. See also <a href="grok-build-tui-whats-new.html#bring-setup">What’s New in the TUI (2.0)</a>.</p>
 
 <h2>Plugins = packs of extras</h2>
 <p>A <strong>plugin</strong> is an installable bundle that may include skills, commands, hooks, agents, and MCP connections. A <strong>marketplace</strong> is a catalog of plugins (like an app store listing).</p>
@@ -109,7 +109,7 @@ user-invocable: true
     </fieldset>
     <fieldset>
       <legend>3. A skill with <code>user-invocable: false</code>…</legend>
-      <label><input type="radio" name="sk3" value="right" /> Can still guide Grok, but usually does not appear as <code>/skill-name</code> in the menu</label>
+      <label><input type="radio" name="sk3" value="right" /> Is hidden from both you and the model (use <code>disable-model-invocation: true</code> for slash-only)</label>
       <label><input type="radio" name="sk3" value="wrong" /> Is deleted from your computer</label>
     </fieldset>
     <button type="submit" class="btn btn-primary">Check answers</button>

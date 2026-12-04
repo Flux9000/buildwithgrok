@@ -60,8 +60,7 @@
 <div class="pre-wrap"><pre><code>/loop 10m Run the project tests if present and report pass or fail only.
 /loop 1h Summarize new git commits since yesterday in 5 bullets.</code></pre></div>
 <ul>
-  <li>Minimum interval typically <strong>60 seconds</strong></li>
-  <li>Jobs expire after a limited lifetime (on the order of days)</li>
+  <li>The interval can be any length, such as <code>30s</code>, <code>10m</code>, or <code>2h</code> (leave it out and the agent sets its own pace)</li>
   <li>Don’t spawn dozens of loops—they share your attention and quotas</li>
 </ul>
 <p>If <code>/loop</code> does not appear in your slash menu, your version may not enable it yet. Check <code>/docs</code>, or skip this feature for now.</p>
@@ -80,9 +79,8 @@
 <div class="pre-wrap"><pre><code>/goal Migrate tests to the new folder layout without breaking npm test
 /goal status
 /goal pause
-/goal resume
-/goal clear</code></pre></div>
-<p>Goals are for multi-hour migrations—not typos. Completion should require evidence, not vibes.</p>
+/goal resume</code></pre></div>
+<p>Goals are for multi-hour migrations—not typos. Completion should require evidence, not vibes. A goal can’t be removed—use <code>/goal pause</code> to stop it.</p>
 
 <h2 id="workflow">Workflows &amp; deep research</h2>
 <p><code>/workflows</code> opens a <strong>catalog</strong> of saved scripts (built-ins, project <code>.grok/workflows/</code>, user <code>~/.grok/workflows/</code>). <code>/workflow &lt;name&gt;</code> launches one (optional <code>--agent-budget N</code> / <code>--effort LEVEL</code>). <code>/workflow runs</code> is the live <strong>run</strong> dashboard—not the catalog. <code>/deep-research</code> starts structured research with verification; follow it in <code>/workflow runs</code>.</p>

@@ -62,11 +62,11 @@
 <div class="pre-wrap"><pre><code><span class="comment"># ~/.grok/config.toml  (create the file if missing)</span>
 [ui]
 vim_mode = false
-<span class="comment"># permission_mode = "ask"   # default for new interactive sessions; also "auto" or "always-approve"</span>
+<span class="comment"># permission_mode = "auto"  # default in the Terminal UI; also "ask" or "always-approve"</span>
 <span class="comment"># screen_mode = "fullscreen"  # or "minimal"</span>
 
 [models]
-<span class="comment"># default = "grok-4.6"</span>
+<span class="comment"># default = "grok-4.7"</span>
 
 [session]
 auto_compact_threshold_percent = 85</code></pre></div>
@@ -76,7 +76,7 @@ auto_compact_threshold_percent = 85</code></pre></div>
 <p>Run <code>/theme</code> and arrow through previews. Minimal mode uses your terminal’s colors instead of fancy themes.</p>
 
 <h2>Models</h2>
-<p>A <strong>model</strong> is the AI engine behind answers. List them with <code>grok models</code> in a normal terminal, or <code>/model</code> inside Grok (example: <code>/model grok-4.6</code>). Stick to defaults until you have a reason to switch (speed, cost, special features). Advanced: custom / self-hosted endpoints live in config—see in-product <code>/docs</code> (Custom Models) when you need them.</p>
+<p>A <strong>model</strong> is the AI engine behind answers. List them with <code>grok models</code> in a normal terminal, or <code>/model</code> inside Grok (example: <code>/model grok-4.7</code>). Stick to defaults until you have a reason to switch (speed, cost, special features). Advanced: custom / self-hosted endpoints live in config—see in-product <code>/docs</code> (Custom Models) when you need them.</p>
 
 <h2>Optional status line</h2>
 <p>Grok can show a thin status row (model, context %, folder) at the bottom of the screen. It is <strong>off by default</strong>. Turn it on in <code>~/.grok/config.toml</code> with <code>[ui.status_line]</code> (built-in items, or a script). Details: in-product <code>/docs</code> → Status Line. Skip until you miss that info.</p>

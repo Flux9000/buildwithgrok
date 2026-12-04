@@ -130,8 +130,8 @@
   <dd>A view of what changed in a file: lines added and removed. When Grok edits code, you can read the diff to understand the change.</dd>
   <dt>Headless mode</dt>
   <dd>Running Grok with a single prompt from the command line (often <code>grok -p "…"</code>) without the interactive full-screen UI. Used for scripts and automation.</dd>
-  <dt>Ask / Auto / Always-approve</dt>
-  <dd><strong>Ask</strong> (default) pauses before many edits and shell commands. <strong>Auto</strong> (when enabled) lets safer tools run and still asks for riskier ones. <strong>Always-approve</strong> (sometimes called YOLO) skips most prompts—faster, riskier; only on computers and projects you trust. Cycle with Shift+Tab; toggle always-approve with Ctrl+O.</dd>
+  <dt>Auto / Ask / Always-approve</dt>
+  <dd><strong>Auto</strong> (default in the Terminal UI; status shows <code>auto-review</code>) lets a classifier auto-approve safe tools while still asking for riskier ones. <strong>Ask permission mode</strong> (default when auto is unavailable) pauses before edits and shell commands. Separately, read-only <strong>Ask mode</strong> in the <code>Shift+Tab</code> cycle answers questions without editing files or running shell commands. <strong>Always-approve</strong> (YOLO) skips most prompts—faster, riskier; only on computers and projects you trust. Cycle modes with <kbd>Shift+Tab</kbd>; toggle always-approve with <kbd>Ctrl+O</kbd>.</dd>
 </dl>
 
 <h2 id="dev-words">Software project words</h2>
@@ -161,10 +161,11 @@
 </dl>
 
 <h2 id="sources">Sources</h2>
-<p>Grok Build terms on this page come from these official pages, checked 1 December 2026:</p>
+<p>Grok Build terms on this page come from these official pages, checked 4 December 2026:</p>
 <ul>
   <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: brand family, Agents Window, Projects, Apps, Agents SDK, computer use, @Build.</li>
   <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: Grok Build 2.0, Remote Control, cloud send.</li>
+  <li><a href="https://docs.grok.com/build/features/permissions">Permissions</a> and <a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>: Auto (<code>auto-review</code>), Ask, and Always-approve.</li>
   <li><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>: what a cloud agent is.</li>
   <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing">Pricing and plans (help)</a>: The X Subscription and legacy plans.</li>
 </ul>
@@ -185,7 +186,7 @@
         <div class="wrap narrow">
           <div>
             <h3>Build With Grok</h3>
-            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <code>~/.grok/docs/user-guide/</code> and in-app <code>/docs</code>.</p>
+            <p>Written so you do not need prior Grok or terminal expertise. Official detail: <a href="https://docs.grok.com/build">docs.grok.com/build</a>, in-app <code>/docs</code>, and <code>~/.grok/docs/user-guide/</code> (default when <code>GROK_HOME</code> is unset).</p>
           </div>
           <div class="footer-links">
             <a href="../index.html">Home</a>

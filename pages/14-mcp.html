@@ -66,11 +66,11 @@
 </ol>
 
 <div class="pre-wrap"><pre><code><span class="comment"># Common CLI shape (check grok mcp --help if a flag differs)</span>
-grok mcp add &lt;name&gt; -- …     <span class="comment"># register a server</span>
-grok mcp add docs https://example.com/mcp   <span class="comment"># bare http(s) URL = HTTP server, not a shell command</span>
+grok mcp add &lt;name&gt; -- …                      <span class="comment"># register a local stdio server</span>
+grok mcp add --transport http docs https://example.com/mcp   <span class="comment"># HTTP MCP server</span>
 grok mcp list
-grok mcp doctor              <span class="comment"># diagnose startup failures</span>
-<span class="comment"># In TUI: /mcps</span></code></pre></div>
+grok mcp doctor                               <span class="comment"># diagnose startup failures</span>
+<span class="comment"># In TUI: /mcps (alias /connectors)</span></code></pre></div>
 
 <h2 id="config">Config shapes</h2>
 <p><strong>User-wide</strong> (<code>~/.grok/config.toml</code>) vs <strong>project</strong> (<code>.grok/config.toml</code> — MCP is one of the things project config may hold):</p>

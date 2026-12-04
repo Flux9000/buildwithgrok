@@ -69,14 +69,14 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Mode</th><th>Plain English</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><strong>Ask</strong> (default)</td><td>Often pauses before edits and shell</td><td>Learning; untrusted folders</td></tr>
-<tr><td><strong>Auto</strong></td><td>Grok auto-allows safer actions and still asks for riskier ones</td><td>When you want fewer prompts but not full auto. If <code>/auto</code> is missing from your menu, stay on Ask</td></tr>
-<tr><td><strong>Always-approve</strong></td><td>Skips ordinary prompts</td><td>Trusted machine + project + good git/tests</td></tr>
-<tr><td><strong>acceptEdits</strong> (advanced)</td><td>Edits freer; shell may still ask</td><td>Heavy local refactors you’ll review in git</td></tr>
+<tr><td><strong>Auto</strong> (default in Terminal UI)</td><td>A classifier auto-approves safe actions while dangerous or uncertain ones still prompt you. Status shows <code>auto-review</code></td><td>Everyday interactive work; toggle with <code>/auto-review</code> or <kbd>Shift+Tab</kbd> when available</td></tr>
+<tr><td><strong>Ask</strong> (default when Auto is unavailable)</td><td>Prompts before edits and shell commands not already allowed</td><td>Learning when you want to inspect every tool call; untrusted folders</td></tr>
+<tr><td><strong>Always-approve</strong></td><td>Skips ordinary prompts (<code>deny</code> rules and <code>PreToolUse</code> hooks still apply)</td><td>Trusted machine + project + good git/tests</td></tr>
+<tr><td><strong>acceptEdits</strong> / <strong>dontAsk</strong> (headless &amp; enterprise)</td><td><code>acceptEdits</code> auto-approves file edits while still prompting for shell; <code>dontAsk</code> silently denies anything without an explicit allow rule</td><td>Heavy local refactors or locked-down CI/enterprise runs</td></tr>
 </tbody></table></div>
-<p><strong>How to change:</strong> <kbd>Shift+Tab</kbd> cycles <strong>Normal → Plan → Auto (when enabled) → Always-approve</strong> (watch the UI indicator). Also: <code>/always-approve</code>, <code>/auto</code> (only if that feature appears in your menu), <kbd>Ctrl+O</kbd> (toggle always-approve), <code>/settings</code>, or launch with <code>grok --always-approve</code> / <code>--yolo</code> (CLI flags—not a <code>/yolo</code> slash command). The <em>default</em> for new interactive sessions is Ask; you can change it in <code>/settings</code> or <code>[ui] permission_mode</code> in config. Running <code>/always-approve</code> or <code>/auto</code> while the other is active <strong>switches</strong> modes; running the mode you are already in turns it back off (back to Ask).</p>
+<p><strong>How to change:</strong> <kbd>Shift+Tab</kbd> cycles <strong>Agent → Plan → Ask (read-only) → Auto (when available) → Always-approve</strong> (watch the status indicator; read-only <strong>Ask mode</strong> refuses file edits and shell commands and is separate from Ask permission mode). Also: <code>/auto-review</code> (earlier <code>/auto</code>), <code>/always-approve</code>, <kbd>Ctrl+O</kbd> (toggle always-approve), <code>/settings</code>, or launch with <code>grok --always-approve</code> / <code>--yolo</code> (CLI flags—not a <code>/yolo</code> slash command). Configure your default in <code>/settings</code> or <code>[ui] permission_mode</code> (<code>"auto"</code>, <code>"ask"</code>, or <code>"always-approve"</code>) in <code>~/.grok/config.toml</code>.</p>
 <div class="callout warn"><div class="mark">Beginner rule</div><div>
-<p>Stay on <strong>Ask</strong> until you finish a ship walkthrough. Never Always-approve on folders with production secrets or untrusted downloads.</p>
+<p>Keep <strong>Always-approve</strong> off (stay in Auto or Ask permission mode) until you finish a ship walkthrough. Never turn on Always-approve on folders with production secrets or untrusted downloads.</p>
 </div></div>
 
 <h2 id="rules">Allow / deny rules</h2>
@@ -105,7 +105,7 @@ grok --sandbox strict      <span class="comment"># untrusted code; tighter reads
 
 <h2 id="practice">Practice</h2>
 <ol class="steps">
-  <li>In Ask mode, request a harmless file edit and <strong>read</strong> the permission dialog before accepting.</li>
+  <li>In <strong>Ask permission mode</strong> (not read-only Ask mode), request a harmless file edit and <strong>read</strong> the permission dialog before accepting.</li>
   <li>Deliberately deny one prompt, then ask Grok to explain what it wanted to run.</li>
   <li>Say out loud which of the three layers you just used (mode, rule, or sandbox).</li>
 </ol>
@@ -128,8 +128,8 @@ grok --sandbox strict      <span class="comment"># untrusted code; tighter reads
       <label><input type="radio" name="q2" value="right" /> False — sandbox is a separate OS layer</label>
     </fieldset>
     <fieldset>
-      <legend>3. Best mode while learning?</legend>
-      <label><input type="radio" name="q3" value="right" /> Ask (default)</label>
+      <legend>3. Best approach while learning?</legend>
+      <label><input type="radio" name="q3" value="right" /> Keep Always-approve off (Auto or Ask permission mode)</label>
       <label><input type="radio" name="q3" value="wrong" /> Always-approve on untrusted folders</label>
     </fieldset>
     <button type="submit" class="btn btn-primary">Check answers</button>

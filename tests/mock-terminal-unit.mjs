@@ -51,13 +51,20 @@ assert(
 );
 const resumeItem = api.TUI_HOME.menu.find((m) => /Resume session/i.test(m.label));
 assert(!!resumeItem, "TUI menu includes Resume session");
-assert(/^f3$/i.test(String(resumeItem.keys || "")), "welcome Resume session key is F3 not Ctrl+S");
+assert(/^ctrl\+r$/i.test(String(resumeItem.keys || "")), "welcome Resume session key is Ctrl+R (not F3 or Ctrl+S)");
+assert(
+  api.TUI_HOME.menu.findIndex((m) => /Resume session/i.test(m.label)) <
+    api.TUI_HOME.menu.findIndex((m) => /New worktree/i.test(m.label)),
+  "welcome menu lists Resume session above New worktree"
+);
 assert(
   !api.TUI_HOME.menu.some((m) => /ctrl\+s/i.test(String(m.keys || ""))),
   "welcome TUI home does not bind Ctrl+S (stash is in-session only)"
 );
-assert(/Grok 4\.6 is here/i.test(api.TUI_HOME.announce), "TUI announce Grok 4.6");
-assert(/\bask\b/i.test(api.TUI_HOME.statusModel), "TUI home status is Ask (interactive default)");
+assert(/Grok 4\.7 is here/i.test(api.TUI_HOME.announce), "TUI announce Grok 4.7");
+assert(/Grok 4\.7/i.test(api.TUI_HOME.statusModel), "TUI home status shows Grok 4.7");
+assert(/auto-review/i.test(api.TUI_HOME.statusModel), "TUI home status shows auto-review (TUI default)");
+assert(/2\.0\.9/.test(api.TUI_HOME.footer), "TUI footer shows Grok Build 2.0.9");
 assert(
   !/always-approve/i.test(api.TUI_HOME.statusModel),
   "TUI home status does not show always-approve as the default"

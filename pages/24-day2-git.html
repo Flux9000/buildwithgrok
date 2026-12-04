@@ -69,7 +69,7 @@
   <li>Stop Grok from “helpfully” rewriting history or committing junk</li>
 </ul>
 <p>If you have never installed git, do that first on your machine, then come back. This lesson assumes <code>git --version</code> works in a terminal.</p>
-<p>Advanced (skip on day 2): <code>grok clone &lt;url&gt;</code> can fetch a repo through Grove (NFS on macOS, FUSE on Linux) when <code>[clone] enabled = true</code> in Grove config. Default is a shallow checkout of the selected branch; pass <code>--full-history</code> for a complete clone. Ordinary <code>git clone</code> is still the beginner path.</p>
+<p>Advanced (skip on day 2): <code>grok clone &lt;url&gt;</code> can fetch a repo through Grove (NFS on macOS, FUSE on Linux, ProjFS on Windows) when enabled via <code>[clone] enabled = true</code> (or <code>[cli] grove = true</code>) in <code>~/.grok/config.toml</code>. Default is a shallow depth-1 checkout of the selected branch; pass <code>--full-history</code> for a complete clone. Ordinary <code>git clone</code> is still the beginner path.</p>
 
 <h2 id="words">Words you need (plain English)</h2>
 <div class="table-wrap"><table>
@@ -104,7 +104,7 @@
 </ul>
 </div>
 </div>
-<p class="why">Stay on <strong>Ask</strong> permission mode while learning git. If Grok wants a destructive command, deny it and say: “Only status, diff, and a normal commit—no force or reset.”</p>
+<p class="why">Keep <strong>Always-approve</strong> off (stay in <strong>Auto</strong> or switch to <strong>Ask permission mode</strong> in <code>/settings</code>—not read-only Ask mode) while learning git. If Grok wants a destructive command, deny it and say: “Only status, diff, and a normal commit—no force or reset.”</p>
 
 <div class="prompt-pair">
   <div class="prompt-box bad"><div class="label">Do not send</div>
@@ -158,7 +158,7 @@ git commit -m "Add restart button and win message"</code></pre></div>
     <div class="pre-wrap"><pre><code>git init
 git status</code></pre></div>
   </li>
-  <li>Start Grok in that folder. Stay on <strong>Ask</strong> mode.</li>
+  <li>Start Grok in that folder. Keep <strong>Always-approve</strong> off (use <strong>Auto</strong> or <strong>Ask permission mode</strong> so Grok still checks risky commands; do not switch to read-only Ask mode, which refuses shell commands).</li>
   <li>Send the “Goal: Help me prepare a safe git commit…” prompt above (copy the whole box).</li>
   <li>Read Grok’s summary. Open the real <code>git diff</code> yourself. Confirm no secrets.</li>
   <li>If the draft message is good, reply: “Yes—stage only these files: …” and list them. Approve the commit command when Grok proposes it. If anything looks wrong, say “No commit. Stop.”</li>
