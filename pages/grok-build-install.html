@@ -108,12 +108,12 @@
 <ul>
   <li><strong>An account.</strong> You sign in the first time you open either one. The TUI docs call it a SpaceXSI account; you can use an API key instead for scripts.</li>
   <li><strong>Desktop app systems:</strong> macOS 12 (Monterey) or later on Apple silicon or Intel; Windows 10 or later; Linux (Debian/Ubuntu or RHEL/Fedora packages, or a portable AppImage).</li>
-  <li><strong>TUI systems:</strong> macOS (Apple silicon or Intel) or Linux (x86_64 or arm64). On Windows, use PowerShell, Git Bash, or WSL.</li>
+  <li><strong>TUI systems:</strong> macOS (Apple silicon or Intel) or Linux (x86_64 or arm64, glibc 2.28+; Alpine/musl is not supported). On Windows, use PowerShell, Git Bash, or WSL.</li>
   <li>A terminal and a project folder (for the TUI), and permission to install software. Work computers may need IT approval.</li>
 </ul>
 
 <h2 id="desktop">Install the desktop app</h2>
-<p>Download it from <a href="https://grok.com/product/download#build">grok.com/product/download</a> or <a href="https://cursor.com/download">cursor.com/download</a>. On 1 December 2026 both pages listed version 3.32 as the latest.</p>
+<p>Download it from <a href="https://grok.com/product/download#build">grok.com/product/download</a> or <a href="https://cursor.com/download">cursor.com/download</a>. On 4 December 2026 both pages listed version 3.32 as the latest.</p>
 
 <h3>macOS</h3>
 <ol class="steps">
@@ -149,20 +149,21 @@ sudo dnf install cursor</code></pre></div>
 <p><strong>AppImage (portable):</strong> download the <code>.AppImage</code> file (x64 or ARM64), then:</p>
 <div class="pre-wrap"><pre><code>chmod +x Cursor-*.AppImage
 ./Cursor-*.AppImage</code></pre></div>
-<p class="why">The package and file names still say <code>cursor</code>. That is how the official pages list them on 1 December 2026.</p>
+<p class="why">The package and file names still say <code>cursor</code>. That is how the official pages list them on 4 December 2026.</p>
 
 <div class="you-will-see"><strong>What you will see</strong>
 <p>The app opens and asks you to sign in. Once a folder is open, press <kbd>Cmd+Shift+P</kbd> (Mac) or <kbd>Ctrl+Shift+P</kbd> (Windows and Linux) and run <strong>Open Agents Window</strong> to reach the agent-first view. <strong>Open IDE</strong> takes you back to the editor.</p>
 </div>
 
 <h2 id="tui">Install the Grok Build TUI</h2>
-<p>Run the command for your system. It downloads the latest stable release and adds <code>grok</code> to your <code>PATH</code>.</p>
+<p>Run the command for your system. It downloads the latest stable unified release (2.0+) and adds <code>grok</code> to your <code>PATH</code>.</p>
 
 <h3>macOS or Linux (on Windows: Git Bash or WSL)</h3>
-<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/install.sh | bash</code></pre></div>
+<div class="pre-wrap"><pre><code>curl -fsSL https://x.ai/cli/unified/install.sh | bash</code></pre></div>
 
 <h3>Windows PowerShell</h3>
-<div class="pre-wrap"><pre><code>irm https://x.ai/cli/install.ps1 | iex</code></pre></div>
+<div class="pre-wrap"><pre><code>irm https://x.ai/cli/unified/install.ps1 | iex</code></pre></div>
+<p class="why">From release 2.0.9, the Windows 2.0 installer includes Git so you don’t have to install it separately.</p>
 
 <p>Then start it in your project folder:</p>
 <div class="pre-wrap"><pre><code>cd your-project
@@ -170,32 +171,32 @@ grok</code></pre></div>
 <p>If your shell can’t find <code>grok</code>, open a new terminal window. Update any time with <code>grok update</code>. The beginner walkthrough of these steps is in <a href="01-getting-started.html#install">Getting Started</a>.</p>
 
 <div class="callout warn"><div class="mark">Other install lines you may see</div><div>
-<p>Two official pages show different install lines from the ones above. They are listed below so you recognize them. This academy uses the docs’ commands.</p>
+<p>Some official pages show alternate install lines from the ones above. They are listed below so you recognize them. This academy uses the current unified commands from <a href="https://docs.grok.com/build/overview">docs.grok.com/build/overview</a> (which <a href="https://cursor.com/download">cursor.com/download</a> also displays).</p>
 </div></div>
-<p>The grok.com download page shows this CLI installer. The docs don’t say yet how it differs from the commands above.</p>
+<p>The grok.com download page shows this CLI installer. The docs don’t say yet how it differs from the unified commands above.</p>
 <div class="pre-wrap"><pre><code>curl -fsSL https://grok.com/product/build/install.sh | bash</code></pre></div>
-<p>cursor.com/download still shows this line. It installs the legacy Cursor CLI (<code>cursor-agent</code>), not <code>grok</code>.</p>
+<p>Self-hosted machine docs still use this line to install the legacy Cursor CLI (<code>cursor-agent</code>) for worker setups, not <code>grok</code>.</p>
 <div class="pre-wrap"><pre><code>curl https://cursor.com/install -fsS | bash</code></pre></div>
 
 <h2 id="tui-2">Get the new Grok Build CLI (2.0)</h2>
-<p>The new TUI features (third-party models, agent messaging, workflows, Remote Control, and cloud send) are in the new Grok Build CLI, whose version starts with <code>2.</code>. Check yours:</p>
+<p>The new TUI features (third-party models, agent messaging, workflows, Remote Control, and cloud send) are in the unified Grok Build CLI, whose version starts with <code>2.</code>. Check yours:</p>
 <div class="pre-wrap"><pre><code>grok --version</code></pre></div>
-<p>On 30 November 2026 the TUI release notes listed 1.0.96 as the latest stable release, so a stable install may still print a version that starts with <code>1.</code>. To move to 2.0:</p>
+<p>As of 3 December 2026 the TUI release notes list <strong>2.0.9</strong> as the latest release. Fresh installs via the unified scripts above already give you 2.0; if you installed earlier, <code>grok --version</code> may still print a <code>1.x</code> version. To move to 2.0:</p>
 
 <div class="table-wrap">
 <table>
 <thead><tr><th>You have</th><th>Run</th></tr></thead>
 <tbody>
 <tr><td>Nothing yet (macOS or Linux)</td><td><code>curl -fsSL https://x.ai/cli/unified/install.sh | bash</code></td></tr>
-<tr><td>The Grok CLI (<code>grok</code>)</td><td><code>grok update --channel unified</code></td></tr>
-<tr><td>The Cursor CLI (<code>agent</code>)</td><td><code>cursor-agent update --channel grok</code></td></tr>
-<tr><td>Windows, no CLI yet</td><td><strong>Not yet documented.</strong> The docs give the 2.0 installer for macOS and Linux only.</td></tr>
+<tr><td>Nothing yet (Windows PowerShell)</td><td><code>irm https://x.ai/cli/unified/install.ps1 | iex</code></td></tr>
+<tr><td>The legacy Grok CLI (<code>grok</code> 1.x)</td><td><code>grok update --channel unified</code></td></tr>
+<tr><td>The legacy Cursor CLI (<code>agent</code>)</td><td><code>cursor-agent update --channel grok</code></td></tr>
 </tbody>
 </table>
 </div>
 
 <div class="callout tip"><div class="mark">Changed your mind?</div><div>
-<p>To go back to the legacy Grok CLI, set <code>channel = "stable"</code> and <code>build = "legacy"</code> under <code>[cli]</code> in <code>~/.grok/config.toml</code>, then run <code>grok update</code>. To go back to the legacy Cursor CLI, run <code>cursor-agent update --channel cursor</code>. Either way, your settings, sessions, and sign-ins stay on disk.</p>
+<p>If you updated from the legacy Grok CLI, go back with <code>grok update --legacy-stable</code> (if that prints <code>unexpected argument</code>, run <code>grok update --stable</code>). If you installed 2.0 directly with the unified script on macOS or Linux, run <code>curl -fsSL https://x.ai/cli/install.sh | bash &amp;&amp; grok update --legacy-stable</code>. To go back to the legacy Cursor CLI, run <code>cursor-agent update --channel cursor</code>. Either way, your settings, sessions, and sign-ins stay on disk.</p>
 <p>On teams managed by an organization, an admin has to unify your plans before you switch.</p>
 </div></div>
 
@@ -234,16 +235,16 @@ grok</code></pre></div>
 </div>
 
 <h2 id="sources">Sources</h2>
-<p>Checked live on 1 December 2026.</p>
+<p>Checked live on 4 December 2026.</p>
 <ul>
-  <li><a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Download and install Grok Build</a>: two surfaces, which to pick, desktop install steps, TUI install commands.</li>
+  <li><a href="https://docs.grok.com/build/agents-window/help/getting-started/install">Download and install Grok Build</a>: two surfaces, which to pick, desktop install steps, unified TUI install commands (macOS, Linux, Windows PowerShell).</li>
   <li><a href="https://docs.grok.com/build/agents-window/get-started/quickstart">Agents Window quickstart</a>: OS versions, Linux apt/dnf/AppImage commands, Cmd/Ctrl+I.</li>
   <li><a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>: Open Agents Window / Open IDE, Agents Window vs editor.</li>
-  <li><a href="https://docs.grok.com/build/overview">Terminal UI overview</a>: TUI install, requirements, sign-in table, first question, <code>/usage</code>, <code>grok update</code>.</li>
-  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: 2.0 install and update commands, going back, admin unification note.</li>
+  <li><a href="https://docs.grok.com/build/overview">Terminal UI overview</a>: unified TUI install, glibc 2.28+ requirement, sign-in table, first question, <code>/usage</code>, <code>grok update</code>.</li>
+  <li><a href="https://docs.grok.com/build/whats-new">The new Grok Build CLI</a>: 2.0 install and update commands, <code>grok update --legacy-stable</code>, admin unification note.</li>
   <li><a href="https://grok.com/product/download#build">grok.com/product/download</a>: desktop downloads, version 3.32, CLI installer line, web and iOS links.</li>
-  <li><a href="https://cursor.com/download">cursor.com/download</a>: desktop downloads, legacy CLI installer line.</li>
-  <li><a href="https://grok.com/product/build/changelog">Grok Build release notes</a>: TUI 1.0.96 as latest stable on 30 Nov 2026.</li>
+  <li><a href="https://cursor.com/download">cursor.com/download</a>: desktop downloads, unified CLI installer line.</li>
+  <li><a href="https://grok.com/product/build/changelog">Grok Build release notes</a>: TUI 2.0.9 as latest release on 3 Dec 2026; Windows 2.0 installer includes Git.</li>
   <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/computer-use">Computer use</a>: <code>cursor.com/install</code> installs <code>cursor-agent</code>.</li>
   <li><a href="https://docs.grok.com/build/agents-window/help/ai-features/mobile-app">Grok Build for iOS help</a>: devices, no Android yet, no editor in the app.</li>
   <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: web runs on the new Agents Window foundation; TUI runs Cursor’s agent harness.</li>

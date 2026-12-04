@@ -73,15 +73,15 @@
 
 <h2 id="checklist">Migration checklist</h2>
 <ol class="steps">
-  <li><strong>Get the current desktop app</strong><p>Download from <a href="https://grok.com/product/download#build">grok.com/product/download</a> or <a href="https://cursor.com/download">cursor.com/download</a> (version 3.32 on 1 Dec 2026). See <a href="grok-build-install.html#desktop">install steps</a>.</p></li>
+  <li><strong>Get the current desktop app</strong><p>Download from <a href="https://grok.com/product/download#build">grok.com/product/download</a> or <a href="https://cursor.com/download">cursor.com/download</a> (version 3.32 on 4 Dec 2026). See <a href="grok-build-install.html#desktop">install steps</a>.</p></li>
   <li><strong>Try the new Agents Window (open beta)</strong><p><kbd>Cmd+Shift+P</kbd> / <kbd>Ctrl+Shift+P</kbd> → <strong>Open Agents Window</strong>. <strong>Open IDE</strong> takes you back. Details: <a href="grok-build-desktop-features.html#agents-window">Agents Window</a>.</p></li>
   <li><strong>Switch your @Cursor mentions to @Build from 7 December</strong><p>Slack, GitHub, Linear, Jira, and other apps. Update team docs, runbooks, and saved snippets. <a href="#build-mention">Details below</a>.</p></li>
   <li><strong>Leave CLI and API automations alone</strong><p>Scripts that call <code>agent</code> keep working as written.</p></li>
   <li><strong>Cursor CLI user? Try the new Grok Build CLI</strong><p>Run <code>cursor-agent update --channel grok</code>, then check <code>grok --version</code> starts with <code>2.</code>. <a href="#cli">Details below</a>.</p></li>
-  <li><strong>Coming from Claude Code or Codex too?</strong><p>In the TUI, <code>/import-claude</code> brings over Claude Code permissions, environment variables, MCP servers, and hooks. The announcement also lists <code>/resume-claude</code> and <code>/resume-codex</code> for earlier sessions (not yet in the command reference). See <a href="grok-build-tui-whats-new.html#bring-setup">TUI 2.0</a>.</p></li>
+  <li><strong>Coming from Claude Code or Codex too?</strong><p>In the TUI, <code>/import-claude</code> brings over Claude Code permissions, environment variables, MCP servers, and hooks. <code>/resume-claude</code> and <code>/resume-codex</code> pick up earlier sessions (both are documented in the TUI command reference). See <a href="grok-build-tui-whats-new.html#bring-setup">TUI 2.0</a>.</p></li>
   <li><strong>Decide on billing (optional)</strong><p>Stay on your legacy plan, or switch to the X Subscription at <a href="https://cursor.com/unify">cursor.com/unify</a>. Switching is permanent. <a href="#billing">Details below</a>.</p></li>
   <li><strong>Update bookmarks</strong><p>Docs now live at <a href="https://docs.grok.com/build">docs.grok.com/build</a> and pricing at <a href="https://grok.com/pricing">grok.com/pricing</a>. <a href="#links">Full list</a>.</p></li>
-  <li><strong>Optional: join the workshop</strong><p>The announcement invites you to a <a href="https://luma.com/n347hljj">workshop on 3 December</a>.</p></li>
+  <li><strong>Past event: launch workshop</strong><p>The 30 November announcement invited users to a <a href="https://luma.com/n347hljj">launch workshop held on 3 December 2026</a>.</p></li>
 </ol>
 
 <h2 id="build-mention">Dec 7: @Cursor becomes @Build</h2>
@@ -136,10 +136,10 @@ grok --version</code></pre></div>
 </tbody>
 </table>
 </div>
-<p class="why">Redirects were checked by opening each link on 1 December 2026.</p>
+<p class="why">Redirects were checked by opening each link on 4 December 2026.</p>
 
 <h2 id="sources">Sources</h2>
-<p>Checked live on 1 December 2026.</p>
+<p>Checked live on 4 December 2026.</p>
 <ul>
   <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: what keeps working, @Build from Dec 7, <code>agent</code> automations, Cursor CLI users’ new capabilities, workshop.</li>
   <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Forum announcement</a>: same, plus forum names and links may shift.</li>
@@ -153,6 +153,7 @@ grok --version</code></pre></div>
   <li><a href="https://docs.grok.com/x-subscription/unify-accounts">How to unify accounts</a>: cursor.com/unify steps, permanence, App Store note.</li>
   <li><a href="https://grok.com/product/download#build">grok.com/product/download</a>, <a href="https://cursor.com/download">cursor.com/download</a>, <a href="https://cursor.com/changelog">cursor.com/changelog</a>, <a href="https://grok.com/product/build/changelog">Grok Build release notes</a>.</li>
   <li><a href="https://docs.grok.com/build/agents-window/agent/agents-window">Agents Window</a>: open and close commands.</li>
+  <li><a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>: <code>/import-claude</code>, <code>/resume-claude</code>, <code>/resume-codex</code>.</li>
 </ul>
 
 <div class="callout tip"><div class="mark">What to do next</div><div>

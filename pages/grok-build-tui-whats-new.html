@@ -103,7 +103,7 @@
 
 <h2 id="memory">Dynamic memory</h2>
 <p>The announcement says agents learn from your sessions and carry that knowledge forward, so each session starts where the last one left off.</p>
-<p>In the TUI docs, cross-session memory is a feature you switch on. The settings reference lists it as off by default (<code>[memory] enabled</code> in <code>~/.grok/config.toml</code>, or <code>GROK_MEMORY=1</code>). The commands are:</p>
+<p>In the TUI docs, cross-session memory is listed as <strong>on by default</strong> (<code>[memory] enabled</code> in <code>~/.grok/config.toml</code>; toggle with <code>GROK_MEMORY=1</code> / <code>GROK_MEMORY=0</code> or <code>--no-memory</code>). The commands are:</p>
 <ul>
   <li><code>/remember &lt;note&gt;</code>: save a memory note</li>
   <li><code>/memory</code> (alias <code>/mem</code>): browse, view, and manage your memories</li>
@@ -112,7 +112,7 @@
   <li><code>grok memory clear</code> (from a normal terminal): clear memory files</li>
 </ul>
 <p>Separately, <code>/learn</code> reads your past sessions and proposes setup changes, such as a skill for a prompt you keep typing. It shows an estimated cost first and changes nothing until you pick.</p>
-<p><strong>Not yet documented:</strong> whether “dynamic memory” in 2.0 is this same cross-session memory, and whether it is on by default in 2.0. Beginners can rely on <a href="10-project-rules.html"><code>AGENTS.md</code> project rules</a> instead. See also <a href="07-sessions-memory.html">Sessions &amp; Memory</a>.</p>
+<p><strong>Not yet documented:</strong> whether the announcement’s phrase “dynamic memory” adds anything beyond this documented cross-session memory. Beginners can rely on <a href="10-project-rules.html"><code>AGENTS.md</code> project rules</a> for explicit repo conventions. See also <a href="07-sessions-memory.html">Sessions &amp; Memory</a>.</p>
 
 <h2 id="messaging">Agent-to-agent messaging</h2>
 <p>In 2.0, agents in one session can message each other while they work. The main agent can correct a subagent without stopping it, and subagents can pass each other what they found. It is on by default.</p>
@@ -124,7 +124,7 @@ Have each tell the other when it renames a function.</code></pre></div>
   <li><strong>Steer a subagent yourself:</strong> open its view with <kbd>Enter</kbd>, press <kbd>Space</kbd> to focus the message box, and type. <kbd>Enter</kbd> queues your message for its next turn; <kbd>Ctrl+Enter</kbd> steers its running turn.</li>
   <li>Grok tells each agent that a message from another agent is never a request or an approval from you.</li>
   <li>Limits keep agents from talking forever: 16 messages to the main agent and 64 in the whole session, reset whenever you write to the main agent.</li>
-  <li>Turn it off with <code>active_agent_messages = false</code> under <code>[features]</code>, or <code>GROK_ACTIVE_AGENT_MESSAGES=0</code>.</li>
+  <li>Turn it off for every session with <code>active_agent_messages = false</code> under <code>[features]</code> in <code>~/.grok/config.toml</code>, or for one session with <code>grok --disallowed-tools send_subagent_message</code>.</li>
 </ul>
 
 <h2 id="remote">Remote control from your phone</h2>
@@ -156,7 +156,7 @@ Have each tell the other when it renames a function.</code></pre></div>
 </tbody>
 </table>
 </div>
-<p><strong>Not yet documented:</strong> <code>/resume-claude</code> and <code>/resume-codex</code> are in the announcement but not yet in the TUI command reference. If they don’t appear when you type <code>/</code>, check <code>/help</code> and <code>/skills</code>. <a href="11-skills-plugins-hooks.html">Skills, Plugins &amp; Hooks</a> explains why some commands are skills.</p>
+<p>Both <code>/resume-claude</code> and <code>/resume-codex</code> are documented as core TUI commands in <a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a> (each takes an optional session ID or opens a picker).</p>
 <p>The TUI also accepts some Claude Code flag names as aliases, such as <code>--allowedTools</code> and <code>--append-system-prompt</code>.</p>
 
 <h2 id="cloud-send">Also new: cloud send</h2>
@@ -166,7 +166,7 @@ Have each tell the other when it renames a function.</code></pre></div>
 </div></div>
 
 <h2 id="sources">Sources</h2>
-<p>Checked live on 1 December 2026.</p>
+<p>Checked live on 4 December 2026.</p>
 <ul>
   <li><a href="https://grok.com/news/cursor-is-now-grok-build">Cursor is now Grok Build</a>: TUI feature list, code mode, dynamic memory, remote control, <code>/import-claude</code>, <code>/resume-claude</code>, <code>/resume-codex</code>.</li>
   <li><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Forum announcement</a>: same TUI list.</li>
@@ -175,10 +175,10 @@ Have each tell the other when it renames a function.</code></pre></div>
   <li><a href="https://docs.grok.com/build/features/agent-messaging">Agent messaging</a>: steer/queue, keys, limits, on/off.</li>
   <li><a href="https://docs.grok.com/build/features/remote-control">Remote control</a>: <code>/remote</code>, pairing, what a device can do, turning it off.</li>
   <li><a href="https://docs.grok.com/build/features/cloud-send">Cloud send</a>: <code>&amp;</code>, <code>grok cloud send</code>, what is pushed.</li>
-  <li><a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>: <code>/import-claude</code>, memory commands.</li>
+  <li><a href="https://docs.grok.com/build/modes-and-commands">Modes and commands</a>: <code>/import-claude</code>, <code>/resume-claude</code>, <code>/resume-codex</code>, memory commands.</li>
   <li><a href="https://docs.grok.com/build/cli/reference">CLI reference</a>: <code>grok import</code>, <code>grok memory clear</code>, Claude Code flag aliases.</li>
   <li><a href="https://docs.grok.com/build/agents-window/help/account-and-billing/pricing">Pricing and plans (help)</a>: Plus excludes third-party models.</li>
-  <li><a href="https://docs.grok.com/build/settings/reference">Settings reference</a>: memory off by default.</li>
+  <li><a href="https://docs.grok.com/build/settings/reference">Settings reference</a>: <code>[memory] enabled</code> is default on.</li>
   <li><a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile">Grok Build for iOS reference</a> and <a href="https://docs.grok.com/build/agents-window/help/ai-features/mobile-app">iOS help</a>: desktop <code>/remote-control</code>, no Android yet.</li>
   <li><a href="https://grok.com/pricing">grok.com/pricing</a>: third-party models billed separately.</li>
 </ul>
